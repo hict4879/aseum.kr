@@ -58,6 +58,13 @@ nav a[aria-current=page]{color:var(--mute)}
   .mnav a{display:flex;align-items:center;min-height:52px;font-size:16px;text-decoration:none;border-bottom:1px solid var(--line)}
   .mnav .ms{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:6px 0 10px 14px;border-bottom:1px solid var(--line)}
   .mnav .ms a{font-size:13px;min-height:42px;border:0;color:var(--mute)}
+  .mnav .ms[hidden]{display:none}
+  .mnav .ms .msall{grid-column:1/-1;color:var(--ink)}
+  .mexp{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0;background:none;border:0;border-bottom:1px solid var(--line);font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}
+  .mexp i{position:relative;width:12px;height:12px;margin-right:4px}
+  .mexp i::before,.mexp i::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:currentColor;transition:transform .25s}
+  .mexp i::after{transform:rotate(90deg)}
+  .mexp[aria-expanded=true] i::after{transform:rotate(0)}
 }
 </style>
 <header id="hdr"><div class="bar">
@@ -75,8 +82,8 @@ nav a[aria-current=page]{color:var(--mute)}
 </div></header>
 <div class="mnav" id="mnav">
   <a href="#home"><span lang="en">Home</span><span lang="ko">홈</span></a>
-  <a href="#works"><span lang="en">Paintings — all series</span><span lang="ko">작품 — 전체 시리즈</span></a>
-  <div class="ms" id="msub"></div>
+  <button class="mexp" id="mexp" aria-expanded="false" aria-controls="msub"><span><span lang="en">Paintings</span><span lang="ko">작품</span></span><i aria-hidden="true"></i></button>
+  <div class="ms" id="msub" hidden></div>
   <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
   <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a>
   <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
@@ -413,7 +420,8 @@ $$('[data-back]').forEach(b=>b.addEventListener('click',goBack));
 
 // menu
 const mnav=$('mnav');
-function closeMenu(){mnav.classList.remove('open');$('mb').setAttribute('aria-expanded',false)}
+function closeMenu(){mnav.classList.remove('open');$('mb').setAttribute('aria-expanded',false);$('msub').hidden=true;$('mexp').setAttribute('aria-expanded',false)}
+$('mexp').addEventListener('click',()=>{const o=$('msub').hidden;$('msub').hidden=!o;$('mexp').setAttribute('aria-expanded',o)});
 $('mb').addEventListener('click',()=>{const o=mnav.classList.toggle('open');$('mb').setAttribute('aria-expanded',o)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 mnav.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash)closeMenu()});
@@ -428,7 +436,7 @@ document.querySelectorAll('.logo,[data-home]').forEach(a=>a.addEventListener('cl
 function renderMenus(){
   const l=seriesList();
   $('sub').innerHTML=l.map(s=>`<a href="#s-${esc(s.id)}"><span>${esc(T(s.en,s.ko))}</span><small>${inSeries(s.id).length}</small></a>`).join('');
-  $('msub').innerHTML=l.map(s=>`<a href="#s-${esc(s.id)}">${esc(T(s.en,s.ko))}</a>`).join('');
+  $('msub').innerHTML=`<a class="msall" href="#works">${T('All series','전체 시리즈')}</a>`+l.map(s=>`<a href="#s-${esc(s.id)}">${esc(T(s.en,s.ko))}</a>`).join('');
 }
 function renderIndex(){
   const l=seriesList().filter(s=>inSeries(s.id).length);
