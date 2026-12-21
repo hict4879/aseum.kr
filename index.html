@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASEUM</title>
+<title>ASEUM 아세움 — Painter | Official Website</title>
+<meta name="description" content="Official website of ASEUM (아세움, Park Kyo-eun 박교은), a Korean contemporary painter who paints cats as a mirror of modern life. Paintings, exhibitions, projects and books.">
+<link rel="canonical" href="https://aseum.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASEUM">
+<meta property="og:title" content="ASEUM 아세움 — Painter">
+<meta property="og:description" content="고양이를 통해 현대인의 감정과 세계를 그리는 화가 아세움(박교은)의 공식 홈페이지 · Official website of Korean painter ASEUM">
+<meta property="og:image" content="https://aseum.kr/h/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aseum.kr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" as="image" href="/h/studio.webp" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"ASEUM","alternateName":["아세움","박교은","Park Kyo-eun"],"jobTitle":"Painter","url":"https://aseum.kr/","image":"https://aseum.kr/img/image177.webp","nationality":"South Korea","sameAs":["https://www.instagram.com/aseum_art/"]}</script>
 <meta name="claude:search" content="Bilingual (English and Korean) website of a painter of cats with its own admin page. The first screen is a full-screen photo of the artist painting a green diptych, with quick links over it. Paintings open as a grid of series covers, then each series as its own tidy page with a large artwork view; also books, projects, exhibitions by year, biography and contact. An admin view lets editors change artworks, series, exhibitions and the home photo. White minimal gallery style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -27,6 +40,53 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;color:var(--mute);font-size:12px}
 .back:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* ===== additions: home info, now, notes, inquiry, news, sns ===== */
+.hinfo{padding-top:56px;padding-bottom:40px}
+.hint{max-width:640px;margin:0;font-size:15px;line-height:1.8;color:var(--ink)}
+.hh{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:56px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+html[data-lang=ko] .hh{letter-spacing:.02em;font-size:12.5px}
+.nowl{display:grid;gap:28px}
+.nw{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:start}
+.nw .po{display:block;width:100%;border:0;padding:0;background:var(--soft);cursor:zoom-in}
+.nw .po img{width:100%;height:auto}
+.nw .st0{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+html[data-lang=ko] .nw .st0{letter-spacing:.02em;font-size:11px}
+.nw h3{font-size:16px;font-weight:600;margin:6px 0 8px;line-height:1.35}
+.nw p{margin:0;font-size:13px;color:var(--mute);line-height:1.7}
+.nw .ph2{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.nw .ph2 button{border:0;padding:0;background:var(--soft);cursor:zoom-in}.nw .ph2 img{width:64px;height:64px;object-fit:cover}
+.tl{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;font-size:12px;letter-spacing:.06em;color:var(--ink);text-underline-offset:4px}
+@media(max-width:600px){.nw{grid-template-columns:110px minmax(0,1fr);gap:16px}}
+.snote{max-width:680px;margin:-10px 0 30px;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.snote p{margin:0 0 10px}
+.lact{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.lact button,.lact a{min-height:36px;display:inline-flex;align-items:center;padding:0;border:0;background:none;font-size:11px;letter-spacing:.08em;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);cursor:pointer}
+.lact button:hover,.lact a:hover{text-decoration-color:var(--ink)}
+.cwork{margin:0;padding:12px 14px;background:var(--soft);font-size:12.5px;line-height:1.6}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.7}
+.news li b{font-weight:400;color:var(--mute);font-size:11.5px;white-space:nowrap}
+.news li i{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-right:8px}
+.news li a{color:inherit}
+.news li p{margin:2px 0 0;color:var(--mute)}
+.sns{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.sns a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-decoration:none}
+.sns a:hover{opacity:.5}
+#csns{margin-top:28px}
+#foot{display:grid;justify-items:center;gap:4px;padding:30px 20px 40px;color:var(--mute);font-size:12px;border-top:1px solid var(--line);margin-top:20px}
+#home #foot{border:0}
+.st .aintro{font-size:14px;line-height:1.85;margin:0 0 40px;padding-bottom:28px;border-bottom:1px solid var(--line);color:var(--mute)}
+.cvdl a{display:inline-flex;align-items:center;min-height:40px;margin-right:18px;font-size:12px;letter-spacing:.06em;color:var(--ink);text-underline-offset:4px}
+.pcard{display:block}
+.pc .pv{position:relative;display:block;width:100%;border:0;padding:0;background:var(--soft);cursor:pointer}
+.pc .pv img{width:100%;aspect-ratio:1.4;object-fit:cover}
+.pc .pv::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;margin:-12px 0 0 -8px;border-left:20px solid rgba(255,255,255,.95);border-top:12px solid transparent;border-bottom:12px solid transparent;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+.pc p{margin:-8px 0 14px;font-size:12px;line-height:1.7;color:var(--ink)}
+.pc .tl{margin:-10px 0 14px}
+.vf{position:relative;aspect-ratio:16/9;background:var(--soft)}.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bk .lks{display:flex;flex-wrap:wrap;gap:0 16px}
 </style>
 </head>
 <body>
@@ -94,7 +154,7 @@ nav a[aria-current=page]{color:var(--mute)}
 <main>
 <!-- HOME: photo only -->
 <style>
-#home{position:relative;height:calc(100svh - 68px);min-height:420px}
+#home .hero{position:relative;height:calc(100svh - 68px);min-height:420px}
 #home .ph{position:absolute;inset:0 32px 32px;display:block;overflow:hidden;background:#eeeeec}
 #home .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:hin 1.4s cubic-bezier(.2,.6,.2,1) both}
 @keyframes hin{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:none}}
@@ -102,9 +162,10 @@ nav a[aria-current=page]{color:var(--mute)}
 .quick{position:absolute;left:calc(20px + 6%);top:30%;display:flex;flex-direction:column;align-items:flex-start;gap:0;pointer-events:none}
 .quick a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:clamp(14px,1.05vw,16px);font-weight:500;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.35),0 2px 14px rgba(0,0,0,.25);text-underline-offset:6px;text-decoration-thickness:1px}
 .quick a:hover,.quick a:focus-visible{text-decoration-line:underline}
-@media(max-width:960px){#home{height:calc(100svh - 60px)}#home .ph{inset:0}.quick{left:24px;top:37.85%;transform:translateY(-50%)}.quick a{min-height:34px;font-size:14px;letter-spacing:.06em}}
+@media(max-width:960px){#home .hero{height:calc(100svh - 60px)}#home .ph{inset:0}.quick{left:24px;top:37.85%;transform:translateY(-50%)}.quick a{min-height:34px;font-size:14px;letter-spacing:.06em}}
 </style>
 <section class="view on" id="home">
+ <div class="hero">
   <a class="ph" href="#s-nature" aria-label="Cat as Nature series"><img id="homeimg" src="/h/studio.webp" alt="ASEUM painting in the studio" fetchpriority="high"></a>
   <div class="quick">
     <a href="#works"><span lang="en">Paintings</span><span lang="ko">작품</span></a>
@@ -113,6 +174,11 @@ nav a[aria-current=page]{color:var(--mute)}
     <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
     <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
   </div>
+ </div>
+ <div class="wrap hinfo">
+  <p class="hint" id="hintro"></p>
+  <div id="hnow" hidden><h2 class="hh"><span lang="en">Current &amp; upcoming</span><span lang="ko">현재 · 예정 전시</span></h2><div class="nowl" id="hnowl"></div></div>
+ </div>
 </section>
 
 <!-- SERIES INDEX -->
@@ -151,6 +217,7 @@ nav a[aria-current=page]{color:var(--mute)}
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">All series</span><span lang="ko">전체 시리즈</span></button>
   <h1 class="ttl" id="stitle"></h1>
   <p class="meta" id="smeta"></p>
+  <div class="snote" id="snote" hidden></div>
   <div class="wgrid" id="wgrid"></div>
   <div class="sn" id="snav"></div>
 </div></section>
@@ -168,18 +235,7 @@ nav a[aria-current=page]{color:var(--mute)}
 <section class="view" id="books"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Books</span><span lang="ko">책</span></h1>
-  <div class="bk">
-    <article><div class="cv"><img src="/img/image110.webp" alt="Mission Nyangpossible" loading="lazy"></div><div class="d">2026.08.08</div>
-      <h3><span lang="en">Mission Nyangpossible</span><span lang="ko">미션 냥파서블</span></h3>
-      <p><span lang="en">A picture book written and illustrated by ASEUM.</span><span lang="ko">아세움 작가가 그린 동화책.</span></p>
-      <a class="lnk" href="#s-mission"><span lang="en">Original paintings →</span><span lang="ko">동화책 원화 보기 →</span></a></article>
-    <article><div class="cv"><img src="/img/image132.webp" alt="Essay book" loading="lazy"></div><div class="d">2025.08.05</div>
-      <h3><span lang="en">Everyone Has a Cat But Me</span><span lang="ko">나만 없어 고양이</span></h3>
-      <p><span lang="en">Essays on what cats taught the artist about living.</span><span lang="ko">고양이에게서 배운 삶의 태도를 담은 에세이집.</span></p></article>
-    <article><div class="cv"><img src="/img/image133.webp" alt="Book cover" loading="lazy"></div><div class="d">2025.12</div>
-      <h3><span lang="en">Not Cancer, but Knowing: We Chose Hope</span><span lang="ko">암이 아닌 앎. 우리는 희망을 선택했다</span></h3>
-      <p><span lang="en">CAN DREAM X ASEUM · co-author.</span><span lang="ko">CAN DREAM X ASEUM · 저자로 참여.</span></p></article>
-  </div>
+  <div class="bk" id="bkl"></div>
 </div></section>
 
 <!-- PROJECTS -->
@@ -196,12 +252,7 @@ html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:13px}
 <section class="view" id="projects"><div class="wrap pt pj">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Projects</span><span lang="ko">프로젝트</span></h1>
-  <h2><span lang="en">Media art</span><span lang="ko">미디어 아트</span></h2><div class="pg" id="media"></div>
-  <h2><span lang="en">Art products &amp; collaborations</span><span lang="ko">미술상품 · 협업</span></h2><div class="pg" id="collab"></div>
-  <h2><span lang="en">Press</span><span lang="ko">언론</span></h2><div class="pg" id="press"></div>
-  <h2><span lang="en">Interview video</span><span lang="ko">인터뷰 영상</span></h2>
-  <div class="vid"><div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/Nt5VC779S2A?rel=0" title="ASEUM artist interview — LBMA Star E&amp;M" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <b><span lang="en">Artist interview</span><span lang="ko">아세움 작가 인터뷰</span></b><small>LBMA Star E&amp;M</small></div>
+  <div id="pjl"></div>
 </div></section>
 
 <!-- EXHIBITIONS -->
@@ -227,12 +278,14 @@ html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
 <section class="view" id="exhibitions"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Exhibitions</span><span lang="ko">전시 이력</span></h1>
+  <div id="exnow" hidden><h2 class="selh"><span lang="en">Current &amp; upcoming</span><span lang="ko">현재 · 예정 전시</span></h2><div class="nowl" id="exnowl"></div></div>
   <div id="selwrap" hidden>
     <h2 class="selh"><span lang="en">Selected exhibitions</span><span lang="ko">주요 전시</span></h2>
     <div class="selg" id="selg"></div>
     <h2 class="selh"><span lang="en">All exhibitions</span><span lang="ko">전체 전시 이력</span></h2>
   </div>
   <div id="exl"></div>
+  <div id="newswrap" hidden><div class="cvs"><h2><span lang="en">News</span><span lang="ko">소식</span></h2><ul class="news" id="newsl"></ul></div></div>
 </div></section>
 
 <!-- ABOUT -->
@@ -257,7 +310,7 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
   <h1 class="ttl"><span lang="en">About</span><span lang="ko">작가 소개</span></h1>
   <div class="ab">
     <div>
-      <img src="/img/image177.webp" alt="Portrait of ASEUM" loading="lazy">
+      <img id="aimg" src="/img/image177.webp" alt="Portrait of ASEUM (Park Kyo-eun)" loading="lazy">
       <dl class="prof">
         <dt><span lang="en">Artist</span><span lang="ko">작가</span></dt><dd><span lang="en">ASEUM (Park Kyo-eun)</span><span lang="ko">아세움 (박교은)</span></dd>
         <dt><span lang="en">Born</span><span lang="ko">출생</span></dt><dd><span lang="en">1986, South Korea</span><span lang="ko">1986, 대한민국</span></dd>
@@ -265,9 +318,12 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
       </dl>
       <h2><span lang="en">Awards</span><span lang="ko">수상</span></h2>
       <ul class="aw" id="aw"></ul>
+      <div class="cvdl" id="cvdl" hidden><h2>CV</h2><div id="cvl"></div></div>
     </div>
     <div class="st">
+      <p class="aintro" id="aintro"></p>
       <h2 class="sth">Artist Statement</h2>
+      <div id="stmt">
       <div lang="en">
         <p>To me, the cat is another way of looking at life.</p>
         <p>In the dark moments of my life, cats offered deep comfort and insight through the smallest gestures. Their way of being fully present, of keeping themselves within relationships, of living flexibly by their own rhythm, led me to look at human life anew.</p>
@@ -289,6 +345,7 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
         <p>내가 그리고자 하는 것은 차이가 없는 세계가 아니라, 차이가 경계가 되지 않는 세계이다. 서로 다른 존재가 각자의 고유함을 잃지 않고 공존하며, 존재하는 것만으로도 충분할 수 있는 세계이다.</p>
         <p>그림은 현실을 닮을 수도 있지만, 현실이 아직 품지 못한 모습을 담아낼 수도 있다.</p>
         <p>나는 고양이를 통해 그 가능성을 그린다.</p>
+      </div>
       </div>
     </div>
   </div>
@@ -312,19 +369,23 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
   <h1 class="ttl"><span lang="en">Contact</span><span lang="ko">문의</span></h1>
   <p><span lang="en">For purchases, exhibitions and collaborations, please leave a message.</span><span lang="ko">작품 구매, 전시, 협업 문의를 남겨 주세요.</span></p>
   <div class="mail"><a href="mailto:aseum.art@gmail.com" id="mlink">aseum.art@gmail.com</a><button type="button" id="mcopy"><span lang="en">Copy</span><span lang="ko">복사</span></button></div>
-  <p class="mnote"><span lang="en">Tap the address to write an email, or use the form below.</span><span lang="ko">주소를 누르면 메일 쓰기 화면이 열려요. 아래 양식을 써도 돼요.</span></p>
-  <form id="cf">
-    <label><span><span lang="en">Name</span><span lang="ko">이름</span></span><input id="cn" required autocomplete="name"></label>
-    <label><span><span lang="en">Email or phone</span><span lang="ko">이메일 또는 연락처</span></span><input id="cc" autocomplete="email"></label>
-    <label><span><span lang="en">Message</span><span lang="ko">내용</span></span><textarea id="cm" required></textarea></label>
-    <button type="submit"><span lang="en">WRITE EMAIL</span><span lang="ko">메일로 보내기</span></button>
-    <div id="sent" role="status" style="min-height:1.5em;color:var(--mute);font-size:14px"></div>
+  <p class="mnote"><span lang="en">Or send a message directly with the form below.</span><span lang="ko">아래 양식으로 바로 보내셔도 됩니다.</span></p>
+  <form id="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="contact">
+    <p hidden><label>Leave empty <input name="bot-field"></label></p>
+    <input type="hidden" name="artwork" id="cw">
+    <p class="cwork" id="cwork" hidden></p>
+    <label><span><span lang="en">Name</span><span lang="ko">이름</span></span><input id="cn" name="name" required autocomplete="name"></label>
+    <label><span><span lang="en">Email or phone</span><span lang="ko">이메일 또는 연락처</span></span><input id="cc" name="contact" required autocomplete="email"></label>
+    <label><span><span lang="en">Message</span><span lang="ko">내용</span></span><textarea id="cm" name="message" required></textarea></label>
+    <button type="submit" id="csend"><span lang="en">SEND</span><span lang="ko">보내기</span></button>
+    <div id="sent" role="status" style="min-height:1.5em;color:var(--mute);font-size:13px"></div>
   </form>
 </div></section>
 
 </main>
 
-<footer id="foot" style="padding:30px 20px 40px;text-align:center;color:var(--mute);font-size:13px">© 2026 ASEUM</footer>
+<footer id="foot"><div class="sns" id="fsns"></div><div>© 2026 ASEUM 아세움</div></footer>
 
 
 <style>
@@ -372,7 +433,7 @@ dialog::backdrop{background:var(--bg)}
   <div class="lb">
     <div class="lbt"><button class="back" id="lback"><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button><a class="lblogo" href="#home" data-home>ASEUM</a><span id="dpos"></span></div>
     <div class="pic" id="pic"><img id="dimg" alt=""></div>
-    <div class="cap"><b id="dt"></b><span id="dm"></span></div>
+    <div class="cap"><b id="dt"></b><span id="dm"></span><div class="lact" id="lact"></div></div>
   </div>
   <button class="arr" id="lp" aria-label="Previous">‹</button><button class="arr" id="ln" aria-label="Next">›</button>
 </dialog>
@@ -384,7 +445,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let L='en';try{const s=localStorage.getItem('aseum-lang');if(s==='ko'||s==='en')L=s}catch(e){}
 const T=(en,ko)=>L==='ko'?(ko||en):(en||ko);
 const okUrl=u=>typeof u==='string'&&(/^\/(?!\/)/.test(u)||/^https:\/\//.test(u));
-const S={series:[],works:[],ex:[],sel:[],photo:null};
+const S={series:[],works:[],ex:[],sel:[],photo:null,now:[],news:[],projects:[],books:[],home:{},about:{},links:{}};
+const paras=t=>String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');
+const ytId=u=>{const m=/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/.exec(u||'');return m?m[1]:''};
+const safeHref=u=>okUrl(u)||/^mailto:/.test(u||'')?u:'';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=d=>String(d||'').slice(0,10).replace(/-/g,'.');
+const setMeta=(t,d)=>{document.title=t;const m=document.querySelector('meta[name=description]');if(m&&d)m.content=d};
 const imgAt=(u,w)=>{if(!okUrl(u))return '';const m=/^\/img\/(.+)\.webp$/.exec(u);if(m)return w<=600?'/t/'+m[1]+'.webp':u;if(/^\/uploads\//.test(u))return '/.netlify/images?url='+encodeURIComponent(u)+'&w='+w;return u};
 const vis=()=>S.works.filter(w=>!w.hidden);
 const sorted=a=>[...a].sort((x,y)=>(x.order??0)-(y.order??0));
@@ -399,17 +466,27 @@ const yrs=a=>{const y=[...new Set(a.map(w=>w.y).filter(Boolean))].sort();return 
 // ---------- routing with back ----------
 const SIMPLE=['home','works','books','projects','exhibitions','about','contact'];
 let depth=0,curSeries=null;
+let curView='home';
+function updMeta(v){v=v||curView;curView=v;
+  const NM={home:['ASEUM 아세움 — Painter | Official Website'],works:['Paintings — ASEUM','작품 — 아세움'],books:['Books — ASEUM','책 — 아세움'],projects:['Projects — ASEUM','프로젝트 — 아세움'],exhibitions:['Exhibitions & CV — ASEUM','전시 이력 — 아세움'],about:['About ASEUM (Park Kyo-eun)','작가 소개 — 아세움(박교은)'],contact:['Contact — ASEUM','문의 — 아세움']};
+  if(v==='series'){const s=S.series.find(x=>x.id===curSeries);if(s)setMeta(T(s.en,s.ko)+' — ASEUM '+T('paintings','작품'),T(s.note_en,s.note_ko)||'')}
+  else{const n=NM[v]||NM.home;setMeta(n.length>1?T(n[0],n[1]):n[0])}
+}
 function route(){
   const h=location.hash.slice(1);let v='home';
+  let openW=null;
   if(h.startsWith('s-')&&S.series.some(s=>s.id===h.slice(2))){v='series';curSeries=h.slice(2)}
+  else if(h.startsWith('w-')){const w=S.works.find(x=>x.id===h.slice(2)&&!x.hidden);if(w){v='series';curSeries=w.s;openW=w.id}}
   else if(SIMPLE.includes(h))v=h;
   $$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
   const navKey=v==='series'?'works':v;
   $$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('foot').hidden=v==='home';
+  $('foot').hidden=false;
   closeMenu();if($('dlg').open)$('dlg').close();
   if(v==='series')renderSeries();
   window.scrollTo(0,0);
+  updMeta(v);
+  if(openW){const j=list.findIndex(w=>w.id===openW);if(j>=0)setTimeout(()=>show(j),30)}
 }
 addEventListener('hashchange',()=>{depth++;route()});
 function goBack(){
@@ -449,31 +526,94 @@ function renderSeries(){
   list=inSeries(s.id);
   $('stitle').textContent=T(s.en,s.ko);
   $('smeta').textContent=T(`${list.length} works · ${yrs(list)}`,`작품 ${list.length}점 · ${yrs(list)}`);
-  $('wgrid').innerHTML=list.map((w,j)=>`<button class="wk" data-j="${j}"><div class="im"><img src="${esc(thumb(w))}" alt="" loading="lazy"></div><b>${esc(T(w.en,w.ko))}</b><small>${esc(w.y||'')}</small></button>`).join('');
+  const nt=T(s.note_en,s.note_ko);$('snote').hidden=!nt;$('snote').innerHTML=nt?paras(nt):'';
+  $('wgrid').innerHTML=list.map((w,j)=>`<button class="wk" data-j="${j}"><div class="im"><img src="${esc(thumb(w))}" alt="${esc(T(w.alten||w.en,w.altko||w.ko))}" loading="lazy"></div><b>${esc(T(w.en,w.ko))}</b><small>${esc(w.y||'')}</small></button>`).join('');
   const l=seriesList().filter(x=>inSeries(x.id).length),k=l.findIndex(x=>x.id===s.id);
   const p=l[(k-1+l.length)%l.length],n=l[(k+1)%l.length];
   $('snav').innerHTML=`<a href="#s-${esc(p.id)}">← ${esc(T(p.en,p.ko))}</a><a href="#s-${esc(n.id)}">${esc(T(n.en,n.ko))} →</a>`;
 }
 function show(j){
   if(!list.length)return;cur=(j+list.length)%list.length;const w=list[cur];
-  $('dimg').src=big(w);$('dimg').alt=T(w.en,w.ko);
+  $('dimg').src=big(w);$('dimg').alt=T(w.alten||w.en,w.altko||w.ko);
   $('dt').textContent=T(w.en,w.ko);$('dm').textContent=w.capt??cap(w);$('dpos').textContent=`${cur+1} / ${list.length}`;
+  let a='';
+  if(w.id&&!w.capt){
+    a+=`<button type="button" data-act="share">${T('Share','공유')}</button>`;
+    if(w.inq!==false)a+=`<button type="button" data-act="inq">${T('Inquire about this artwork','작품 문의')}</button>`;
+    if(safeHref(w.gal))a+=`<a href="${esc(w.gal)}" target="_blank" rel="noopener">${esc(T(w.galen||'View at gallery',w.galko||'갤러리에서 보기'))} ↗</a>`;
+  }
+  $('lact').innerHTML=a;
   if(!$('dlg').open)$('dlg').showModal();
 }
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wk');if(b)show(+b.dataset.j)});
 $('lback').addEventListener('click',()=>$('dlg').close());
+$('lact').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const w=list[cur];if(!w)return;
+  if(b.dataset.act==='share'){const url=location.origin+'/#w-'+w.id,title=T(w.en,w.ko)+' — ASEUM';
+    try{if(navigator.share){await navigator.share({title,url});return}}catch(err){if(err&&err.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(url);b.textContent=T('Link copied','링크 복사됨')}catch(err){prompt(T('Copy this link','이 링크를 복사하세요'),url)}}
+  if(b.dataset.act==='inq'){const info=T(w.en,w.ko)+' — '+cap(w);$('dlg').close();$('cw').value=info+' (#w-'+w.id+')';
+    $('cwork').hidden=false;$('cwork').textContent=T('Artwork: ','문의 작품: ')+info;
+    if(!$('cm').value.trim())$('cm').value=T('Hello, I would like to ask about this artwork.\n\n','안녕하세요, 이 작품에 대해 문의드립니다.\n\n');
+    location.hash='contact'}});
 $('lp').addEventListener('click',()=>show(cur-1));$('ln').addEventListener('click',()=>show(cur+1));
 $('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 let tx=null;$('pic').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 $('pic').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));tx=null});
 
-function renderStatic(){
-  const card=([i,e,k,se,sk])=>`<div class="pc"><img src="/img/${i}.webp" alt="${esc(T(e,k))}" loading="lazy"><b>${esc(T(e,k))}</b><small>${esc(T(se,sk))}</small></div>`;
-  $('media').innerHTML=[['image136','ON:RE — ASEUM X NODEV','ON:RE — ASEUM X NODEV','Gwangju Design Biennale media facade, 2025','광주디자인비엔날레 미디어 파사드, 2025'],['image137','ON:RE, three-sided video','ON:RE 3면 영상','Media facade, 2025','미디어 파사드, 2025'],['image141','Desert & Cat V1','사막과 고양이 V1','Video art, 2023','영상 작업, 2023'],['image142','Desert & Cat V2','사막과 고양이 V2','Video art, 2023','영상 작업, 2023'],['image143','Media art in space','미디어 아트 공간 적용','Application','공간 적용 시뮬레이션']].map(card).join('');
-  $('collab').innerHTML=[['image146','Art phone cases','아트 휴대폰 케이스','De Art82 X ASEUM','De Art82 X ASEUM'],['image148','ASEUM goods','아세움 굿즈','De Art82 X ASEUM','De Art82 X ASEUM'],['image150','Street cat awareness campaign','길고양이 인식개선 캠페인','CAN DREAM X ASEUM','CAN DREAM X ASEUM'],['image154','Sticker photo app artwork','스티커 사진 앱 아트워크','Vpoca X ASEUM','Vpoca X ASEUM'],['image156','Collaboration photo frames','콜라보 포토 프레임','PHOTOISM X ASEUM','PHOTOISM X ASEUM']].map(card).join('');
-  $('press').innerHTML=[['image159','ART EFFECT, cover','ART EFFECT 표지','August 2024','2024년 8월호'],['image161','Yaongi Newspaper, cover','야옹이신문 표지','',''],['image167','Yaongi Newspaper cover exhibition','야옹이신문 표지 전시회','','']].map(card).join('');
-  const A=[['2009','Korea Illustration Exhibition — Special Prize, Korea Illustration Association','한국일러스트 展 — 한국일러스트협회 특별상'],['2023','2nd Art Korea Grand Exhibition — Jury Chair Prize','제2회 아트코리아대전 展 — 심사위원장상'],['2023','K-ARTIST PRIZE — Special Selection','K-ARTIST PRIZE 공모 展 — 특선'],['2023','2nd K-Women ART Painting Competition — Selected','제2회 K-Women ART 회화공모 展 — 입선'],['2024','12th GPBA — Commendation, Chair of the National Assembly Culture, Sports and Tourism Committee','제12회 GPBA 국회 문화체육관광위원장 표창'],['2025','International Prize, The New Great Masters in New York','뉴욕의 새로운 거장들 국제상'],['2025','7th Indépendant KOREA International Art Festival with CHINA — Press & Culture Award','제7회 앙데팡당 KOREA 국제 예술제 with CHINA — 언론문화상'],['2025','Art Korea — Grand Prize, Young Artist (Fine Art)','아트코리아 미술부문 청년작가 대상']];
-  $('aw').innerHTML=A.map(([y,e,k])=>`<li><b>${y}</b><span>${esc(T(e,k))}</span></li>`).join('');
+function snsHtml(){const k=S.links||{};const l=[];
+  if(safeHref(k.instagram))l.push(['Instagram',k.instagram]);if(safeHref(k.youtube))l.push(['YouTube',k.youtube]);
+  (k.others||[]).forEach(o=>{if(o&&safeHref(o.url))l.push([o.label||'Link',o.url])});
+  return l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}
+function nowCard(x,k,pfx){const t=today(),cur=(!x.start||x.start<=t);const st=cur?T('Current','현재 전시'):T('Upcoming','예정 전시');
+  const dates=[fmtD(x.start),fmtD(x.end)].filter(Boolean).join(' – ');
+  const ph=(x.photos||[]).filter(okUrl);
+  return `<article class="nw">${okUrl(x.poster)?`<button class="po" data-${pfx}="${k}" data-i="0"><img src="${esc(imgAt(x.poster,600))}" alt="${esc(T(x.title_en,x.title_ko))} poster" loading="lazy"></button>`:'<span></span>'}
+  <div><div class="st0">${st}</div><h3>${esc(T(x.title_en,x.title_ko))}</h3>
+  <p>${esc(T(x.venue_en,x.venue_ko))}${dates?'<br>'+esc(dates):''}${T(x.hours_en,x.hours_ko)?'<br>'+esc(T(x.hours_en,x.hours_ko)):''}</p>
+  ${T(x.text_en,x.text_ko)?`<p style="margin-top:10px;color:var(--ink)">${esc(T(x.text_en,x.text_ko))}</p>`:''}
+  ${safeHref(x.link)?`<a class="tl" href="${esc(x.link)}" target="_blank" rel="noopener">${T('Details','자세히 보기')} ↗</a>`:''}
+  ${ph.length?`<div class="ph2">${ph.map((p,i)=>`<button data-${pfx}="${k}" data-i="${i+(okUrl(x.poster)?1:0)}"><img src="${esc(imgAt(p,300))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div></article>`}
+function nowList(){const t=today();return [...S.now].filter(x=>!x.hidden&&(!x.end||x.end>=t)).sort((a,b)=>String(a.start||'').localeCompare(String(b.start||''))||((a.order??0)-(b.order??0)))}
+function renderNow(){const l=nowList();
+  ['h','ex'].forEach(p=>{const box=$(p==='h'?'hnow':'exnow'),el=$(p+'nowl');box.hidden=!l.length;el.innerHTML=l.map((x,k)=>nowCard(x,k,'n')).join('');
+    el.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=l[+b.dataset.n];const ps=[x.poster,...(x.photos||[])].filter(okUrl);
+      list=ps.map(q=>({img:q,en:x.title_en,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)}));show(+b.dataset.i||0)}});
+  $('hintro').textContent=T(S.home.intro_en,S.home.intro_ko)||'';}
+function renderNews(){const l=[...S.news].filter(x=>!x.hidden).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  $('newswrap').hidden=!l.length;
+  const K={exhibition:['Exhibition','전시'],interview:['Interview','인터뷰'],award:['Award','수상'],book:['Publication','출간'],press:['Press','언론'],other:['News','소식']};
+  $('newsl').innerHTML=l.map(x=>{const k=K[x.kind]||K.other,ti=esc(T(x.title_en,x.title_ko)),tx=T(x.text_en,x.text_ko);
+    return `<li><b>${esc(fmtD(x.date))}</b><span><i>${T(k[0],k[1])}</i>${safeHref(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${ti} ↗</a>`:ti}${tx?`<p>${esc(tx)}</p>`:''}</span></li>`}).join('')}
+function renderProjects(){
+  const G=[['media','Media art','미디어 아트'],['collab','Art products & collaborations','미술상품 · 협업'],['press','Press','언론'],['video','Video','영상']];
+  const all=[...S.projects].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
+  $('pjl').innerHTML=G.map(([c,en,ko])=>{const l=all.filter(x=>(x.category||'media')===c);if(!l.length)return'';
+    return `<h2>${esc(T(en,ko))}</h2><div class="${c==='video'?'':'pg'}">${l.map(x=>{const yt=ytId(x.video),t=esc(T(x.title_en,x.title_ko));
+      let m='';
+      if(okUrl(x.image)&&yt)m=`<button class="pv" data-yt="${yt}" aria-label="${T('Play video','영상 재생')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
+      else if(yt)m=`<div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${t}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+      else if(okUrl(x.image))m=`<img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy">`;
+      const tx=T(x.text_en,x.text_ko);
+      return `<div class="pc"${c==='video'?' style="max-width:720px"':''}>${m}<b>${t}</b><small>${esc(T(x.sub_en,x.sub_ko))}</small>${tx?`<p>${esc(tx)}</p>`:''}${safeHref(x.link)?`<a class="tl" href="${esc(x.link)}" target="_blank" rel="noopener">${T('More','더 보기')} ↗</a>`:''}</div>`}).join('')}</div>`}).join('');
+}
+$('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;const d=document.createElement('div');d.className='vf';
+  d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?rel=0&autoplay=1" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
+function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
+  $('bkl').innerHTML=l.map(x=>{const t=esc(T(x.title_en,x.title_ko));
+    const lk=[];if(x.originals&&S.series.some(s=>s.id===x.originals))lk.push(`<a class="lnk" href="#s-${esc(x.originals)}">${T('Original paintings →','원화 보기 →')}</a>`);
+    (x.buy||[]).forEach(b=>{if(b&&safeHref(b.url))lk.push(`<a class="lnk" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.label||T('Buy','구매'))} ↗</a>`)});
+    return `<article><div class="cv">${okUrl(x.cover)?`<img src="${esc(imgAt(x.cover,900))}" alt="${t}" loading="lazy">`:''}</div><div class="d">${esc(x.date||'')}</div><h3>${t}</h3><p>${esc(T(x.text_en,x.text_ko))}</p>${lk.length?`<div class="lks">${lk.join('')}</div>`:''}</article>`}).join('')}
+function renderAbout(){const a=S.about||{};
+  if(okUrl(a.photo))$('aimg').src=imgAt(a.photo,900);
+  $('aintro').textContent=T(a.intro_en,a.intro_ko)||'';
+  const st=T(a.statement_en,a.statement_ko);if(st)$('stmt').innerHTML=paras(st);
+  const A=(a.awards||[]).slice().sort((x,y)=>(+x.year||0)-(+y.year||0));
+  $('aw').innerHTML=A.map(x=>`<li><b>${esc(x.year)}</b><span>${esc(T(x.text_en,x.text_ko))}</span></li>`).join('');
+  const cv=[];if(okUrl(a.cv_ko))cv.push(`<a href="${esc(a.cv_ko)}" target="_blank" rel="noopener" download>${T('CV (Korean, PDF)','이력서 (한국어 PDF)')} ↓</a>`);
+  if(okUrl(a.cv_en))cv.push(`<a href="${esc(a.cv_en)}" target="_blank" rel="noopener" download>${T('CV (English, PDF)','이력서 (영문 PDF)')} ↓</a>`);
+  $('cvdl').hidden=!cv.length;$('cvl').innerHTML=cv.join('');
+  $('fsns').innerHTML=snsHtml();
+  const em=(S.links&&S.links.email)||MAIL;$('mlink').textContent=em;$('mlink').href='mailto:'+em;
 }
 function renderEx(){
   const ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
@@ -490,32 +630,35 @@ function renderSel(){
 }
 
 const MAIL='aseum.art@gmail.com';
-$('cf').addEventListener('submit',e=>{e.preventDefault();
-  const n=$('cn').value.trim(),c=$('cc').value.trim(),m=$('cm').value.trim();
-  const sub=T('Inquiry from ','문의 - ')+n,body=m+'\n\n'+n+(c?' / '+c:'');
-  const url='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
-  try{const a=document.createElement('a');a.href=url;a.click()}catch(err){}
-  $('sent').textContent=T('Your email app should open with this message. Press send there to finish. If nothing opened, write to '+MAIL+'.','메일 앱이 열리면 거기서 보내기를 눌러 주세요. 아무것도 열리지 않으면 '+MAIL+'로 직접 보내 주세요.');
-});
+$('cf').addEventListener('submit',async e=>{e.preventDefault();const f=$('cf'),btn=$('csend');
+  btn.disabled=true;$('sent').style.color='var(--mute)';$('sent').textContent=T('Sending…','보내는 중…');
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+    if(!r.ok)throw new Error(r.status);
+    f.reset();$('cw').value='';$('cwork').hidden=true;$('sent').style.color='var(--ink)';
+    $('sent').textContent=T('Thank you. Your message has been sent. We will reply soon.','감사합니다. 문의가 정상적으로 전송되었습니다. 곧 답변드리겠습니다.');
+  }catch(err){$('sent').style.color='#b3261e';
+    $('sent').innerHTML=T('Sorry, the message could not be sent. Please try again, or email ','전송에 실패했습니다. 다시 시도하시거나 이메일로 보내 주세요: ')+`<a href="mailto:${MAIL}">${MAIL}</a>`;
+  }finally{btn.disabled=false}});
 $('mcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);$('mcopy').textContent=T('Copied','복사됨')}catch(e){$('mcopy').textContent=MAIL}});
 
 function renderAll(){
   document.documentElement.lang=L;document.documentElement.dataset.lang=L;
   $$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
   if(okUrl(S.photo))$('homeimg').src=S.photo;
-  renderMenus();renderIndex();renderEx();renderSel();renderStatic();
+  renderMenus();renderIndex();renderEx();renderSel();renderNow();renderNews();renderProjects();renderBooks();renderAbout();
   if($('series').classList.contains('on'))renderSeries();
   if($('dlg').open&&list.length)show(Math.min(cur,list.length-1));
 }
-$$('.lg button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('aseum-lang',L)}catch(e){}renderAll()}));
+$$('.lg button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('aseum-lang',L)}catch(e){}renderAll();updMeta()}));
 
 // ---------- data (data.json, built from the admin content) ----------
 fetch('/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  S.series=(d.series||[]).map(s=>({id:s.id,en:s.name_en,ko:s.name_ko,cover:s.cover||'',order:+s.order||0}));
-  S.works=(d.works||[]).map(w=>({id:w.id,s:w.series,en:w.title_en,ko:w.title_ko,y:w.year,sz:w.size_ko,szen:w.size_en,m:w.medium,img:w.image,order:w.order??999,hidden:!!w.hidden}));
+  S.series=(d.series||[]).map(s=>({id:s.id,en:s.name_en,ko:s.name_ko,cover:s.cover||'',order:+s.order||0,note_en:s.note_en||'',note_ko:s.note_ko||''}));
+  S.works=(d.works||[]).map(w=>({id:w.id,s:w.series,en:w.title_en,ko:w.title_ko,y:w.year,sz:w.size_ko,szen:w.size_en,m:w.medium,img:w.image,order:w.order??999,hidden:!!w.hidden,inq:w.inquire!==false,gal:w.gallery_url||'',galen:w.gallery_label_en||'',galko:w.gallery_label_ko||'',alten:w.alt_en||'',altko:w.alt_ko||''}));
   S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,kind:e.kind||'group',order:+e.order||0}));
   S.sel=d.selected||[];
   S.photo=d.home&&d.home.photo||null;
+  S.now=d.now||[];S.news=d.news||[];S.projects=d.projects||[];S.books=d.books||[];S.home=d.home||{};S.about=d.about||{};S.links=d.links||{};
   renderAll();route();
 }).catch(()=>{$('loaderr').hidden=false});
 renderAll();route();
