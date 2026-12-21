@@ -349,7 +349,8 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:var(--bg)}
 .lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:10px 70px 22px}
-.lbt{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.lbt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:52px}.lbt .back{justify-self:start}.lbt #dpos{justify-self:end}
+.lblogo{font-size:13px;font-weight:500;letter-spacing:.22em;text-decoration:none;color:var(--ink);padding:12px 8px}
 .lbt span{color:var(--mute);font-size:13px}
 .lb .pic{position:relative;min-height:0}
 .lb .pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}
@@ -361,7 +362,7 @@ dialog::backdrop{background:var(--bg)}
 </style>
 <dialog id="dlg" aria-label="Artwork">
   <div class="lb">
-    <div class="lbt"><button class="back" id="lback"><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button><span id="dpos"></span></div>
+    <div class="lbt"><button class="back" id="lback"><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button><a class="lblogo" href="#home" data-home>ASEUM</a><span id="dpos"></span></div>
     <div class="pic" id="pic"><img id="dimg" alt=""></div>
     <div class="cap"><b id="dt"></b><span id="dm"></span></div>
   </div>
@@ -415,9 +416,12 @@ function closeMenu(){mnav.classList.remove('open');$('mb').setAttribute('aria-ex
 $('mb').addEventListener('click',()=>{const o=mnav.classList.toggle('open');$('mb').setAttribute('aria-expanded',o)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 mnav.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash)closeMenu()});
-document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();closeMenu();
+function goHome(e){if(e)e.preventDefault();closeMenu();
   const fm=$('fmenu');if(fm){fm.classList.remove('open');$('fbtn').setAttribute('aria-expanded',false)}
-  if(location.hash==='#home')route();else location.hash='home'});
+  if($('dlg').open)$('dlg').close();
+  if(location.hash==='#home')route();else location.hash='home';
+  setTimeout(()=>{if(!$('home').classList.contains('on'))route()},60)}
+document.querySelectorAll('.logo,[data-home]').forEach(a=>a.addEventListener('click',goHome));
 
 // ---------- public render ----------
 function renderMenus(){
