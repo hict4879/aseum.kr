@@ -79,7 +79,9 @@ html[data-lang=ko] .nw .st0{letter-spacing:.02em;font-size:11px}
 #csns{margin:14px 0 26px}
 #foot{display:grid;justify-items:center;gap:4px;padding:30px 20px 40px;color:var(--mute);font-size:12px;border-top:1px solid var(--line);margin-top:20px}
 #foot[hidden]{display:none}
-.st .aintro{font-size:14px;line-height:1.85;margin:0 0 40px;padding-bottom:28px;border-bottom:1px solid var(--line);color:var(--mute)}
+#about .aintro{max-width:720px;font-size:15px;line-height:1.9;margin:6px 0 36px;color:#444;word-break:keep-all}
+#about .aintro:empty{display:none}
+@media(max-width:760px){#about .aintro{font-size:14.5px;margin-bottom:28px}}
 .cvdl a{display:inline-flex;align-items:center;min-height:40px;margin-right:18px;font-size:12px;letter-spacing:.06em;color:var(--ink);text-underline-offset:4px}
 .pcard{display:block}
 .pc .pv{position:relative;display:block;width:100%;border:0;padding:0;background:var(--soft);cursor:pointer}
@@ -316,6 +318,7 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 <section class="view" id="about"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">About</span><span lang="ko">작가 소개</span></h1>
+  <p class="aintro" id="aintro"></p>
   <div class="ab">
     <div>
       <img id="aimg" src="/img/image177.webp" alt="Portrait of ASEUM (Park Kyo-eun)" loading="lazy">
@@ -329,7 +332,6 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
       <div class="cvdl" id="cvdl" hidden><h2>CV</h2><div id="cvl"></div></div>
     </div>
     <div class="st">
-      <p class="aintro" id="aintro"></p>
       <h2 class="sth">Artist Statement</h2>
       <div id="stmt">
       <div lang="en">
