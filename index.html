@@ -414,6 +414,10 @@ const mnav=$('mnav');
 function closeMenu(){mnav.classList.remove('open');$('mb').setAttribute('aria-expanded',false)}
 $('mb').addEventListener('click',()=>{const o=mnav.classList.toggle('open');$('mb').setAttribute('aria-expanded',o)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+mnav.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash)closeMenu()});
+document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();closeMenu();
+  const fm=$('fmenu');if(fm){fm.classList.remove('open');$('fbtn').setAttribute('aria-expanded',false)}
+  if(location.hash==='#home')route();else location.hash='home'});
 
 // ---------- public render ----------
 function renderMenus(){
