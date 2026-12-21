@@ -1,6 +1,7 @@
 {
   "year": 2025,
+  "kind": "group",
   "text_ko": "헤쳐모여 (라이트 갤러리, 서울)",
   "text_en": "Hechyeo Moyeo (Light Gallery, Seoul)",
-  "order": 19
+  "order": 10
 }

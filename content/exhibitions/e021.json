@@ -1,6 +1,7 @@
 {
   "year": 2025,
-  "text_ko": "4월 International Art Exhibition in Rome (로마, 이탈리아)",
-  "text_en": "Apr International Art Exhibition in Rome (Rome, Italy)",
-  "order": 21
+  "kind": "group",
+  "text_ko": "International Art Exhibition in Rome (로마, 이탈리아)",
+  "text_en": "International Art Exhibition in Rome (Rome, Italy)",
+  "order": 8
 }

@@ -1,6 +1,7 @@
 {
   "year": 2026,
-  "text_ko": "3월 소노펫전 (퍼블릭 갤러리, 홍천)",
-  "text_en": "Mar Sonopet Exhibition (Public Gallery, Hongcheon)",
-  "order": 3
+  "kind": "group",
+  "text_ko": "소노펫전 (퍼블릭 갤러리, 홍천)",
+  "text_en": "Sonopet Exhibition (Public Gallery, Hongcheon)",
+  "order": 8
 }

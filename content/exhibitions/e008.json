@@ -1,6 +1,7 @@
 {
   "year": 2026,
-  "text_ko": "6월 조형아트서울 (팬덤어스 갤러리, 코엑스 서울)",
-  "text_en": "Jun Johyeong Art Seoul, COEX (Fandom Us Gallery, Seoul)",
-  "order": 8
+  "kind": "fair",
+  "text_ko": "조형아트서울 (팬덤어스 갤러리, 코엑스 서울)",
+  "text_en": "Johyeong Art Seoul, COEX (Fandom Us Gallery, Seoul)",
+  "order": 3
 }

@@ -1,6 +1,7 @@
 {
   "year": 2026,
-  "text_ko": "3월 고양이 페어 (손끗, 인천)",
-  "text_en": "Mar Cat Fair (Sonkkeut, Incheon)",
-  "order": 5
+  "kind": "fair",
+  "text_ko": "고양이 페어 (손끗, 인천)",
+  "text_en": "Cat Fair (Sonkkeut, Incheon)",
+  "order": 6
 }

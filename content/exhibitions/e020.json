@@ -1,6 +1,7 @@
 {
   "year": 2025,
-  "text_ko": "4월 ARTEXPO New York (뉴욕, 미국)",
-  "text_en": "Apr ARTEXPO New York (New York, USA)",
-  "order": 20
+  "kind": "fair",
+  "text_ko": "ARTEXPO New York (뉴욕, 미국)",
+  "text_en": "ARTEXPO New York (New York, USA)",
+  "order": 9
 }

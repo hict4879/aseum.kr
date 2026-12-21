@@ -1,6 +1,7 @@
 {
   "year": 2025,
-  "text_ko": "8월 뱅크아트페어 (세텍, 서울)",
-  "text_en": "Aug Bank Art Fair (SETEC, Seoul)",
-  "order": 25
+  "kind": "fair",
+  "text_ko": "뱅크아트페어 (세텍, 서울)",
+  "text_en": "Bank Art Fair (SETEC, Seoul)",
+  "order": 4
 }

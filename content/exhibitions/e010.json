@@ -1,6 +1,7 @@
 {
   "year": 2026,
-  "text_ko": "12월 3인 초대전 (아트문 갤러리, 서울)",
-  "text_en": "Dec Invitational Three-Person Exhibition (Art Moon Gallery, Seoul)",
-  "order": 10
+  "kind": "group",
+  "text_ko": "3인 초대전 (아트문 갤러리, 서울)",
+  "text_en": "Invitational Three-Person Exhibition (Art Moon Gallery, Seoul)",
+  "order": 1
 }

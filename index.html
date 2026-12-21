@@ -200,12 +200,13 @@ html[data-lang=ko] .selh{text-transform:none;letter-spacing:0;font-size:13px}
 .selc{border:0;padding:0;background:none;text-align:left;cursor:zoom-in}
 .selc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
 .selc b{display:block;font-size:13px;font-weight:600;margin-top:10px;line-height:1.35}.selc small{display:block;color:var(--mute);font-size:11px}
-.yr{display:grid;grid-template-columns:90px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
-.yr h2{font-size:13px;font-weight:600;line-height:22px;letter-spacing:.04em}
-.yr ul{list-style:none;margin:0;padding:0}.yr li{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:baseline;padding:0;font-size:12.5px;line-height:22px;margin-bottom:7px}.yr li b{font-weight:400;color:var(--mute);font-size:11.5px;letter-spacing:.02em}
-.yr li i{font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin-right:7px;vertical-align:1px}
-html[data-lang=ko] .yr li i{text-transform:none;font-size:11px;letter-spacing:0}
-@media(max-width:600px){.yr{grid-template-columns:1fr;gap:8px}}
+.cvs{margin-top:34px}
+.cvs h2{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--ink)}
+html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
+.cvs ul{list-style:none;margin:0;padding:0}
+.cvs li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 8px;font-size:12.5px;line-height:21px;padding:3px 0}
+.cvs li.ny{margin-top:10px}.cvs li:first-child{margin-top:6px}
+.cvs li b{font-weight:500;color:var(--mute);font-size:12px}
 </style>
 <section class="view" id="exhibitions"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
@@ -215,7 +216,6 @@ html[data-lang=ko] .yr li i{text-transform:none;font-size:11px;letter-spacing:0}
     <div class="selg" id="selg"></div>
     <h2 class="selh"><span lang="en">All exhibitions</span><span lang="ko">전체 전시 이력</span></h2>
   </div>
-  <div class="yj" id="yj"></div>
   <div id="exl"></div>
 </div></section>
 
@@ -451,11 +451,10 @@ function renderStatic(){
   $('aw').innerHTML=A.map(([y,e,k])=>`<li><b>${y}</b><span>${esc(T(e,k))}</span></li>`).join('');
 }
 function renderEx(){
-  const kind=t=>/개인/.test(t)?['Solo','개인전']:/페어|fair|Fair|FAIR|아트쇼|화랑미술제|EXPO|expo|Expo|엑스포|Dubai|SHOW|STAF/.test(t)?['Art fair','아트페어']:null;
   const ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
-  const ys=[...new Set(ex.map(e=>e.y))];
-  $('yj').innerHTML=ys.map(y=>`<a href="#exhibitions" data-y="${esc(y)}">${esc(y)}</a>`).join('');
-  $('exl').innerHTML=ys.map(y=>`<div class="yr" id="y${esc(y)}"><h2>${esc(y)}</h2><ul>${ex.filter(e=>e.y===y).map(e=>{const k=kind(e.ko||'');const t=T(e.en,e.ko),mm=/^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?|\d{1,2}\s?월)\s*/.exec(t||'');return `<li><b>${mm?esc(mm[1]):''}</b><span>${k?`<i>${T(...k)}</i>`:''}${esc(mm?t.slice(mm[0].length):t)}</span></li>`}).join('')}</ul></div>`).join('');
+  const G=[['solo','Solo Exhibitions','개인전'],['group','Group Exhibitions','단체전'],['fair','Art Fairs','아트페어'],['other','Projects & Talks','프로젝트 · 강연']];
+  $('exl').innerHTML=G.map(([k,en,ko])=>{const l=ex.filter(e=>(['solo','group','fair','other'].includes(e.kind)?e.kind:'group')===k);if(!l.length)return'';let py=null;
+    return `<div class="cvs"><h2>${esc(T(en,ko))}</h2><ul>${l.map(e=>{const y=e.y!==py?e.y:'';py=e.y;return `<li${y?' class="ny"':''}><b>${esc(y)}</b><span>${esc(T(e.en,e.ko))}</span></li>`}).join('')}</ul></div>`}).join('');
 }
 function renderSel(){
   const l=[...S.sel].sort((a,b)=>(b.year-a.year)||((a.order??0)-(b.order??0)));
@@ -464,7 +463,7 @@ function renderSel(){
   $('selg').onclick=e=>{const b=e.target.closest('.selc');if(!b)return;const x=l[+b.dataset.k];const ps=[x.cover,...(x.photos||[])].filter(okUrl);
     list=ps.map(p=>({img:p,en:x.title_en,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));show(0)};
 }
-$('yj').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('y'+a.dataset.y)?.scrollIntoView()});
+
 const MAIL='aseum.art@gmail.com';
 $('cf').addEventListener('submit',e=>{e.preventDefault();
   const n=$('cn').value.trim(),c=$('cc').value.trim(),m=$('cm').value.trim();
@@ -489,7 +488,7 @@ $$('.lg button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{lo
 fetch('/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   S.series=(d.series||[]).map(s=>({id:s.id,en:s.name_en,ko:s.name_ko,cover:s.cover||'',order:+s.order||0}));
   S.works=(d.works||[]).map(w=>({id:w.id,s:w.series,en:w.title_en,ko:w.title_ko,y:w.year,sz:w.size_ko,szen:w.size_en,m:w.medium,img:w.image,order:w.order??999,hidden:!!w.hidden}));
-  S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,order:+e.order||0}));
+  S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,kind:e.kind||'group',order:+e.order||0}));
   S.sel=d.selected||[];
   S.photo=d.home&&d.home.photo||null;
   renderAll();route();

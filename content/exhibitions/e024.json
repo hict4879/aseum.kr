@@ -1,6 +1,7 @@
 {
   "year": 2025,
-  "text_ko": "7월 애니멀 단체전 (인사 마루아트센터, 서울)",
-  "text_en": "Jul Animal Group Exhibition (Insa Maru Art Center, Seoul)",
-  "order": 24
+  "kind": "group",
+  "text_ko": "애니멀 단체전 (인사 마루아트센터, 서울)",
+  "text_en": "Animal Group Exhibition (Insa Maru Art Center, Seoul)",
+  "order": 5
 }

@@ -1,6 +1,7 @@
 {
   "year": 2025,
-  "text_ko": "4월 World Art Dubai (두바이, 아랍에미리트)",
-  "text_en": "Apr World Art Dubai (Dubai, UAE)",
-  "order": 22
+  "kind": "fair",
+  "text_ko": "World Art Dubai (두바이, 아랍에미리트)",
+  "text_en": "World Art Dubai (Dubai, UAE)",
+  "order": 7
 }

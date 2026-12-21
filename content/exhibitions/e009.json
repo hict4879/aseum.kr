@@ -1,6 +1,7 @@
 {
   "year": 2026,
-  "text_ko": "8월 동화책 출간 기념 초대 개인전 (이트리움 갤러리, 서울)",
-  "text_en": "Aug Invitational Solo Exhibition — Picture Book Launch (Itrium Gallery, Seoul)",
-  "order": 9
+  "kind": "solo",
+  "text_ko": "동화책 출간 기념 초대 개인전 (이트리움 갤러리, 서울)",
+  "text_en": "Invitational Solo Exhibition — Picture Book Launch (Itrium Gallery, Seoul)",
+  "order": 2
 }

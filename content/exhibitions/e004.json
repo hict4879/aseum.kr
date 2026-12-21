@@ -1,6 +1,7 @@
 {
   "year": 2026,
-  "text_ko": "3월 ARTAINAN전 (선재갤러리, 대만)",
-  "text_en": "Mar ARTAINAN Exhibition (Sunjae Gallery, Taiwan)",
-  "order": 4
+  "kind": "group",
+  "text_ko": "ARTAINAN전 (선재갤러리, 대만)",
+  "text_en": "ARTAINAN Exhibition (Sunjae Gallery, Taiwan)",
+  "order": 7
 }

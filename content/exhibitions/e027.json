@@ -1,6 +1,7 @@
 {
   "year": 2025,
-  "text_ko": "8월 2025 광주디자인비엔날레 미디어 파사드 (광주비엔날레 전시관, 광주)",
-  "text_en": "Aug Gwangju Design Biennale 2025 — Media Facade (Gwangju Biennale Hall, Gwangju)",
-  "order": 27
+  "kind": "other",
+  "text_ko": "2025 광주디자인비엔날레 미디어 파사드 (광주비엔날레 전시관, 광주)",
+  "text_en": "Gwangju Design Biennale 2025 — Media Facade (Gwangju Biennale Hall, Gwangju)",
+  "order": 2
 }

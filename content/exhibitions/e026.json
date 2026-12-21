@@ -1,6 +1,7 @@
 {
   "year": 2025,
-  "text_ko": "8월 고양이 에세이 출간 기념 초대 개인전 (용산 갤러리, 서울)",
-  "text_en": "Aug Invitational Solo Exhibition — Cat Essay Book Launch (Yongsan Gallery, Seoul)",
-  "order": 26
+  "kind": "solo",
+  "text_ko": "고양이 에세이 출간 기념 초대 개인전 (용산 갤러리, 서울)",
+  "text_en": "Invitational Solo Exhibition — Cat Essay Book Launch (Yongsan Gallery, Seoul)",
+  "order": 3
 }

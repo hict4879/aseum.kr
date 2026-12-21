@@ -1,6 +1,7 @@
 {
   "year": 2026,
-  "text_ko": "1월 초대 개인전 (와스 갤러리, 서울)",
-  "text_en": "Jan Invitational Solo Exhibition (WAS Gallery, Seoul)",
-  "order": 0
+  "kind": "solo",
+  "text_ko": "초대 개인전 (와스 갤러리, 서울)",
+  "text_en": "Invitational Solo Exhibition (WAS Gallery, Seoul)",
+  "order": 11
 }

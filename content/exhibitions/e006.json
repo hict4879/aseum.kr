@@ -1,6 +1,7 @@
 {
   "year": 2026,
-  "text_ko": "4월 COEX 화랑미술제 (미광화랑, 서울)",
-  "text_en": "Apr Hwarang Art Fair, COEX (Migwang Gallery, Seoul)",
-  "order": 6
+  "kind": "fair",
+  "text_ko": "COEX 화랑미술제 (미광화랑, 서울)",
+  "text_en": "Hwarang Art Fair, COEX (Migwang Gallery, Seoul)",
+  "order": 5
 }
