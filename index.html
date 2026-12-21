@@ -205,7 +205,7 @@ nav a[aria-current=page]{color:var(--mute)}
 <section class="view" id="works"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Paintings</span><span lang="ko">작품</span></h1>
-  <p class="meta" id="wmeta"></p>
+  <p class="meta" id="wmeta" hidden></p>
   <p id="loaderr" hidden style="color:var(--mute)"><span lang="en">The artworks could not be loaded. Please refresh the page.</span><span lang="ko">작품 정보를 불러오지 못했어요. 새로고침해 주세요.</span></p>
   <div class="sgrid" id="sgrid"></div>
 </div></section>
@@ -565,7 +565,7 @@ function renderMenus(){
 }
 function renderIndex(){
   const l=seriesList().filter(s=>inSeries(s.id).length);
-  $('wmeta').textContent=T(`${vis().length} works in ${l.length} series`,`${l.length}개 시리즈 · ${vis().length}점`);
+  $('wmeta').textContent='';
   $('sgrid').innerHTML=l.map(s=>{const ws=inSeries(s.id);const src=s.cover?imgAt(s.cover,600):thumb(ws[0]);return `<a class="scard" href="#s-${esc(s.id)}"><div class="im"><img src="${esc(src)}" alt="" loading="lazy"></div><b>${esc(T(s.en,s.ko))}</b><small>${T(ws.length+' works','작품 '+ws.length+'점')} · ${yrs(ws)}</small></a>`}).join('');
 }
 let list=[],cur=0;
