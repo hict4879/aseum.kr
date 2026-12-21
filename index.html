@@ -33,11 +33,12 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 
 <style>
 header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid transparent}
-header .bar{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px;height:72px}
-.logo{font-size:21px;font-weight:500;letter-spacing:.06em;text-decoration:none;margin-right:auto}
+header .bar{max-width:none;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:14px;height:68px}
+.logo{font-size:17px;font-weight:500;letter-spacing:.22em;text-decoration:none;margin-right:auto}
 nav{display:flex;align-items:center}
-nav>a,nav>.dd>a{display:flex;align-items:center;min-height:44px;padding:0 15px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-left:1px solid var(--ink)}
-nav>a:first-child{border-left:0}
+nav>a,nav>.dd>a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:.85;transition:opacity .2s}
+nav>a:hover,nav>.dd>a:hover{opacity:.45}
+
 html[data-lang=ko] nav>a,html[data-lang=ko] nav>.dd>a{text-transform:none;font-size:13px;letter-spacing:0}
 nav a[aria-current=page]{color:var(--mute)}
 .dd{position:relative}
@@ -45,13 +46,13 @@ nav a[aria-current=page]{color:var(--mute)}
 .dd:hover .sub,.dd:focus-within .sub{display:block}
 .sub a{display:flex;justify-content:space-between;gap:10px;padding:9px 18px;font-size:12px;text-decoration:none}
 .sub a:hover{background:var(--soft)}.sub small{color:var(--mute)}
-.lg{display:flex;gap:2px;font-size:13px}
-.lg button{background:none;border:0;min-width:40px;min-height:40px;cursor:pointer;color:var(--mute);font-weight:600;letter-spacing:.05em}
+.lg{display:flex;gap:0;font-size:11px;margin-left:18px}
+.lg button{background:none;border:0;min-width:40px;min-height:40px;cursor:pointer;color:var(--mute);font-weight:500;letter-spacing:.12em}
 .lg button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
-.mb{display:none;background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;font-size:13px;letter-spacing:.08em;font-weight:600}
+.mb{display:none;background:none;border:0;min-height:44px;padding:0 4px 0 14px;cursor:pointer;font-size:11px;letter-spacing:.14em;font-weight:500}
 .mnav{display:none}
 @media(max-width:960px){
-  header .bar{height:60px}.logo{font-size:18px}
+  header .bar{height:60px;padding:0 20px}.logo{font-size:15px}
   nav{display:none}.mb{display:block}
   .mnav.open{display:block;position:fixed;inset:60px 0 0 0;background:var(--bg);overflow:auto;padding:12px 20px 40px;z-index:29}
   .mnav a{display:flex;align-items:center;min-height:52px;font-size:16px;text-decoration:none;border-bottom:1px solid var(--line)}
@@ -86,9 +87,11 @@ nav a[aria-current=page]{color:var(--mute)}
 <main>
 <!-- HOME: photo only -->
 <style>
-#home{position:relative;height:calc(100svh - 72px);min-height:420px}
-#home .ph{position:absolute;inset:0 20px 20px;display:block;overflow:hidden;background:var(--soft)}
-#home .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+#home{position:relative;height:calc(100svh - 68px);min-height:420px}
+#home .ph{position:absolute;inset:0 32px 32px;display:block;overflow:hidden;background:#eeeeec}
+#home .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:hin 1.4s cubic-bezier(.2,.6,.2,1) both}
+@keyframes hin{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:none}}
+@media(min-width:961px){#home .quick{display:none}}
 .quick{position:absolute;left:calc(20px + 6%);top:30%;display:flex;flex-direction:column;align-items:flex-start;gap:0;pointer-events:none}
 .quick a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:clamp(14px,1.05vw,16px);font-weight:500;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.35),0 2px 14px rgba(0,0,0,.25);text-underline-offset:6px;text-decoration-thickness:1px}
 .quick a:hover,.quick a:focus-visible{text-decoration-line:underline}
