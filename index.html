@@ -351,21 +351,25 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 
 <!-- CONTACT -->
 <style>
-.ct .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:72px;margin-top:36px;padding-top:28px;border-top:1px solid var(--ink)}
-.ct .lead{margin:0 0 40px;font-size:14px;line-height:1.8;color:var(--ink);max-width:340px}
-.ct dl{margin:0;display:grid;gap:30px}
-.ct dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.ct .lead{margin:56px 0 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+html[data-lang=ko] .ct .lead{letter-spacing:.04em;font-size:13px}
+.ct .big{display:inline-block;font-size:clamp(26px,5vw,60px);font-weight:300;letter-spacing:-.015em;line-height:1.15;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s;padding-bottom:6px;overflow-wrap:anywhere}
+.ct .big:hover{background-size:100% 1px}
+.ct .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:72px;padding-top:22px;border-top:1px solid var(--line)}
+.ct dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
 html[data-lang=ko] .ct dt{letter-spacing:.04em;font-size:11.5px}
-.ct dd{margin:0;display:grid;gap:2px}
-.ct dd a{justify-self:start;font-size:15px;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s;padding:3px 0}
-.ct dd a:hover{background-size:100% 1px}
-.ct .sns{display:grid;gap:2px}
-.ct .sns a{display:inline;min-height:0;padding:3px 0;border:0;border-radius:0;font-size:15px;letter-spacing:0}
+.ct dd{margin:0;font-size:14px;line-height:1.9;color:var(--ink)}
+.ct dd a,.ct .tog{color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+.ct dd a:hover,.ct .tog:hover{background-size:100% 1px}
+.ct .sns{display:grid;gap:0}
+.ct .sns a{display:inline;justify-self:start;min-height:0;padding:0;border:0;border-radius:0;font-size:14px;letter-spacing:0}
 .ct .sns a svg{display:none}
-.ct .sns a::after{content:" ↗";font-size:12px;color:var(--mute)}
-.ct form{display:grid;gap:26px}
-.ct .fh{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 -4px}
-html[data-lang=ko] .ct .fh{letter-spacing:.04em;font-size:11.5px}
+.ct .sns a::after{content:" ↗";font-size:11px;color:var(--mute)}
+.ct .tog{border:0;padding:0;font:inherit;font-size:14px;cursor:pointer}
+.ct .tog i{display:inline-block;margin-left:6px;font-style:normal;transition:transform .3s}
+.ct .tog[aria-expanded=true] i{transform:rotate(45deg)}
+.ct form{display:grid;gap:26px;max-width:640px;margin-top:56px}
+.ct form[hidden]{display:none}
 .ct .f{position:relative;display:block}
 .ct .f input,.ct .f textarea{width:100%;padding:22px 0 10px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;line-height:1.6;border-radius:0;color:var(--ink);transition:border-color .2s}
 .ct .f textarea{min-height:120px;resize:vertical}
@@ -379,32 +383,29 @@ html[data-lang=ko] .ct .send{letter-spacing:.06em;font-size:13px}
 .ct .send:hover i{width:56px}
 .ct .send:disabled{opacity:.4;cursor:default}
 #sent{min-height:1.5em;font-size:13px;line-height:1.7;color:var(--mute)}
-@media(max-width:760px){.ct .cgrid{grid-template-columns:1fr;gap:56px;margin-top:24px}.ct .lead{margin-bottom:32px}}
+@media(max-width:760px){.ct .lead{margin-top:36px}.ct .cols{grid-template-columns:1fr;gap:30px;margin-top:48px}}
 </style>
 <section class="view" id="contact"><div class="wrap pt ct">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Contact</span><span lang="ko">문의</span></h1>
-  <div class="cgrid">
-    <div>
-      <p class="lead"><span lang="en">For enquiries about available works, exhibitions and collaborations, please get in touch.</span><span lang="ko">작품, 전시, 협업에 관한 문의는 아래로 연락해 주세요.</span></p>
-      <dl>
-        <div><dt><span lang="en">Email</span><span lang="ko">이메일</span></dt><dd><a href="mailto:aseum.art@gmail.com" id="mlink">aseum.art@gmail.com</a></dd></div>
-        <div><dt>Instagram</dt><dd class="sns" id="csns"></dd></div>
-      </dl>
-    </div>
-    <form id="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <p class="fh"><span lang="en">Send a message</span><span lang="ko">메시지 보내기</span></p>
-      <input type="hidden" name="form-name" value="contact">
-      <p hidden><label>Leave empty <input name="bot-field"></label></p>
-      <input type="hidden" name="artwork" id="cw">
-      <p class="cwork" id="cwork" hidden></p>
-      <label class="f"><input id="cn" name="name" required autocomplete="name" placeholder=" "><span class="fl"><span lang="en">Name</span><span lang="ko">이름</span></span></label>
-      <label class="f"><input id="cc" name="contact" required autocomplete="email" placeholder=" "><span class="fl"><span lang="en">Email or phone</span><span lang="ko">이메일 또는 연락처</span></span></label>
-      <label class="f"><textarea id="cm" name="message" required placeholder=" "></textarea><span class="fl"><span lang="en">Message</span><span lang="ko">내용</span></span></label>
-      <button type="submit" class="send" id="csend"><span lang="en">Send</span><span lang="ko">보내기</span><i aria-hidden="true"></i></button>
-      <div id="sent" role="status"></div>
-    </form>
-  </div>
+  <p class="lead"><span lang="en">Works · Exhibitions · Collaborations</span><span lang="ko">작품 · 전시 · 협업 문의</span></p>
+  <a class="big" href="mailto:aseum.art@gmail.com" id="mlink">aseum.art@gmail.com</a>
+  <dl class="cols">
+    <div><dt>Instagram</dt><dd class="sns" id="csns"></dd></div>
+    <div><dt><span lang="en">Enquiries</span><span lang="ko">안내</span></dt><dd><span lang="en">Prices and availability<br>are available on request.</span><span lang="ko">작품 가격과 소장 가능 여부는<br>문의 시 안내해 드립니다.</span></dd></div>
+    <div><dt><span lang="en">Message</span><span lang="ko">메시지</span></dt><dd><button type="button" class="tog" id="ftog" aria-expanded="false" aria-controls="cf"><span lang="en">Write a message</span><span lang="ko">메시지 남기기</span><i aria-hidden="true">+</i></button></dd></div>
+  </dl>
+  <form id="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="contact">
+    <p hidden><label>Leave empty <input name="bot-field"></label></p>
+    <input type="hidden" name="artwork" id="cw">
+    <p class="cwork" id="cwork" hidden></p>
+    <label class="f"><input id="cn" name="name" required autocomplete="name" placeholder=" "><span class="fl"><span lang="en">Name</span><span lang="ko">이름</span></span></label>
+    <label class="f"><input id="cc" name="contact" required autocomplete="email" placeholder=" "><span class="fl"><span lang="en">Email or phone</span><span lang="ko">이메일 또는 연락처</span></span></label>
+    <label class="f"><textarea id="cm" name="message" required placeholder=" "></textarea><span class="fl"><span lang="en">Message</span><span lang="ko">내용</span></span></label>
+    <button type="submit" class="send" id="csend"><span lang="en">Send</span><span lang="ko">보내기</span><i aria-hidden="true"></i></button>
+    <div id="sent" role="status"></div>
+  </form>
 </div></section>
 
 </main>
@@ -578,7 +579,7 @@ $('lact').addEventListener('click',async e=>{const b=e.target.closest('button');
   if(b.dataset.act==='inq'){const info=T(w.en,w.ko)+' — '+cap(w);$('dlg').close();$('cw').value=info+' (#w-'+w.id+')';
     $('cwork').hidden=false;$('cwork').textContent=T('Artwork: ','문의 작품: ')+info;
     if(!$('cm').value.trim())$('cm').value=T('Hello, I would like to ask about this artwork.\n\n','안녕하세요, 이 작품에 대해 문의드립니다.\n\n');
-    location.hash='contact'}});
+    location.hash='contact';setTimeout(()=>{openForm(false);$('cf').scrollIntoView({block:'start'})},80)}});
 $('lp').addEventListener('click',()=>show(cur-1));$('ln').addEventListener('click',()=>show(cur+1));
 $('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 let tx=null;$('pic').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
@@ -655,6 +656,8 @@ function renderSel(){
 }
 
 const MAIL='aseum.art@gmail.com';
+function openForm(focus){$('cf').hidden=false;$('ftog').setAttribute('aria-expanded',true);if(focus)setTimeout(()=>$('cn').focus({preventScroll:true}),50)}
+$('ftog').addEventListener('click',()=>{if($('cf').hidden){openForm(true);$('cf').scrollIntoView({behavior:'smooth',block:'start'})}else{$('cf').hidden=true;$('ftog').setAttribute('aria-expanded',false)}});
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=$('cf'),btn=$('csend');
   btn.disabled=true;$('sent').style.color='var(--mute)';$('sent').textContent=T('Sending…','보내는 중…');
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
