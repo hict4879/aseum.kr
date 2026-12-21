@@ -1,6 +1,11 @@
 {
   "email": "aseum.art@gmail.com",
-  "instagram": "https://www.instagram.com/aseum_art/",
+  "instagram": "https://www.instagram.com/aseum_/",
   "youtube": "",
-  "others": []
+  "others": [
+    {
+      "label": "Instagram @aseum_art_",
+      "url": "https://www.instagram.com/aseum_art_/"
+    }
+  ]
 }
