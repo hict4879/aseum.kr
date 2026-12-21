@@ -451,7 +451,7 @@ function renderStatic(){
   $('aw').innerHTML=A.map(([y,e,k])=>`<li><b>${y}</b><span>${esc(T(e,k))}</span></li>`).join('');
 }
 function renderEx(){
-  const kind=t=>/개인/.test(t)?['Solo','개인전']:/페어|fair|Fair|FAIR|아트쇼|화랑미술제|EXPO|expo|Dubai|SHOW|STAF/.test(t)?['Art fair','아트페어']:null;
+  const kind=t=>/개인/.test(t)?['Solo','개인전']:/페어|fair|Fair|FAIR|아트쇼|화랑미술제|EXPO|expo|Expo|엑스포|Dubai|SHOW|STAF/.test(t)?['Art fair','아트페어']:null;
   const ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
   const ys=[...new Set(ex.map(e=>e.y))];
   $('yj').innerHTML=ys.map(y=>`<a href="#exhibitions" data-y="${esc(y)}">${esc(y)}</a>`).join('');
