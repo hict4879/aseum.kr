@@ -351,35 +351,60 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 
 <!-- CONTACT -->
 <style>
-.ct{max-width:640px}
-.ct form{display:grid;gap:14px;margin-top:20px}
-.ct label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-.ct input,.ct textarea{min-height:46px;padding:10px 0;border:0;border-bottom:1px solid var(--ink);background:none;font-size:16px;border-radius:0}
-.ct textarea{min-height:120px;resize:vertical}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 4px}
-.mail a{font-size:16px;font-weight:600;color:var(--ink);text-underline-offset:5px;overflow-wrap:anywhere}
-.mail button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;border-radius:999px;cursor:pointer;font-size:13px}
-.mnote{color:var(--mute);font-size:12px;margin:0 0 8px}
-.ct button[type=submit]{justify-self:start;min-height:48px;padding:0 34px;border:1px solid var(--ink);background:none;cursor:pointer;font-size:13px;letter-spacing:.08em;font-weight:600;margin-top:8px}
+.ct .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:72px;margin-top:36px;padding-top:28px;border-top:1px solid var(--ink)}
+.ct .lead{margin:0 0 40px;font-size:14px;line-height:1.8;color:var(--ink);max-width:340px}
+.ct dl{margin:0;display:grid;gap:30px}
+.ct dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+html[data-lang=ko] .ct dt{letter-spacing:.04em;font-size:11.5px}
+.ct dd{margin:0;display:grid;gap:2px}
+.ct dd a{justify-self:start;font-size:15px;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s;padding:3px 0}
+.ct dd a:hover{background-size:100% 1px}
+.ct .sns{display:grid;gap:2px}
+.ct .sns a{display:inline;min-height:0;padding:3px 0;border:0;border-radius:0;font-size:15px;letter-spacing:0}
+.ct .sns a svg{display:none}
+.ct .sns a::after{content:" ↗";font-size:12px;color:var(--mute)}
+.ct form{display:grid;gap:26px}
+.ct .fh{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 -4px}
+html[data-lang=ko] .ct .fh{letter-spacing:.04em;font-size:11.5px}
+.ct .f{position:relative;display:block}
+.ct .f input,.ct .f textarea{width:100%;padding:22px 0 10px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;line-height:1.6;border-radius:0;color:var(--ink);transition:border-color .2s}
+.ct .f textarea{min-height:120px;resize:vertical}
+.ct .f input:focus,.ct .f textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.ct .f span.fl{position:absolute;left:0;top:22px;font-size:14px;color:var(--mute);pointer-events:none;transition:top .2s,font-size .2s,letter-spacing .2s}
+.ct .f input:focus+span.fl,.ct .f input:not(:placeholder-shown)+span.fl,.ct .f textarea:focus+span.fl,.ct .f textarea:not(:placeholder-shown)+span.fl{top:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.ct .send{justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+html[data-lang=ko] .ct .send{letter-spacing:.06em;font-size:13px}
+.ct .send i{display:inline-block;width:40px;height:1px;background:currentColor;position:relative;transition:width .3s}
+.ct .send i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.ct .send:hover i{width:56px}
+.ct .send:disabled{opacity:.4;cursor:default}
+#sent{min-height:1.5em;font-size:13px;line-height:1.7;color:var(--mute)}
+@media(max-width:760px){.ct .cgrid{grid-template-columns:1fr;gap:56px;margin-top:24px}.ct .lead{margin-bottom:32px}}
 </style>
 <section class="view" id="contact"><div class="wrap pt ct">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Contact</span><span lang="ko">문의</span></h1>
-  <p><span lang="en">For purchases, exhibitions and collaborations, please leave a message.</span><span lang="ko">작품 구매, 전시, 협업 문의를 남겨 주세요.</span></p>
-  <div class="mail"><a href="mailto:aseum.art@gmail.com" id="mlink">aseum.art@gmail.com</a><button type="button" id="mcopy"><span lang="en">Copy</span><span lang="ko">복사</span></button></div>
-  <div class="sns" id="csns"></div>
-  <p class="mnote"><span lang="en">Or send a message directly with the form below.</span><span lang="ko">아래 양식으로 바로 보내셔도 됩니다.</span></p>
-  <form id="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="contact">
-    <p hidden><label>Leave empty <input name="bot-field"></label></p>
-    <input type="hidden" name="artwork" id="cw">
-    <p class="cwork" id="cwork" hidden></p>
-    <label><span><span lang="en">Name</span><span lang="ko">이름</span></span><input id="cn" name="name" required autocomplete="name"></label>
-    <label><span><span lang="en">Email or phone</span><span lang="ko">이메일 또는 연락처</span></span><input id="cc" name="contact" required autocomplete="email"></label>
-    <label><span><span lang="en">Message</span><span lang="ko">내용</span></span><textarea id="cm" name="message" required></textarea></label>
-    <button type="submit" id="csend"><span lang="en">SEND</span><span lang="ko">보내기</span></button>
-    <div id="sent" role="status" style="min-height:1.5em;color:var(--mute);font-size:13px"></div>
-  </form>
+  <div class="cgrid">
+    <div>
+      <p class="lead"><span lang="en">For enquiries about available works, exhibitions and collaborations, please get in touch.</span><span lang="ko">작품, 전시, 협업에 관한 문의는 아래로 연락해 주세요.</span></p>
+      <dl>
+        <div><dt><span lang="en">Email</span><span lang="ko">이메일</span></dt><dd><a href="mailto:aseum.art@gmail.com" id="mlink">aseum.art@gmail.com</a></dd></div>
+        <div><dt>Instagram</dt><dd class="sns" id="csns"></dd></div>
+      </dl>
+    </div>
+    <form id="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <p class="fh"><span lang="en">Send a message</span><span lang="ko">메시지 보내기</span></p>
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave empty <input name="bot-field"></label></p>
+      <input type="hidden" name="artwork" id="cw">
+      <p class="cwork" id="cwork" hidden></p>
+      <label class="f"><input id="cn" name="name" required autocomplete="name" placeholder=" "><span class="fl"><span lang="en">Name</span><span lang="ko">이름</span></span></label>
+      <label class="f"><input id="cc" name="contact" required autocomplete="email" placeholder=" "><span class="fl"><span lang="en">Email or phone</span><span lang="ko">이메일 또는 연락처</span></span></label>
+      <label class="f"><textarea id="cm" name="message" required placeholder=" "></textarea><span class="fl"><span lang="en">Message</span><span lang="ko">내용</span></span></label>
+      <button type="submit" class="send" id="csend"><span lang="en">Send</span><span lang="ko">보내기</span><i aria-hidden="true"></i></button>
+      <div id="sent" role="status"></div>
+    </form>
+  </div>
 </div></section>
 
 </main>
@@ -560,7 +585,7 @@ let tx=null;$('pic').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},
 $('pic').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));tx=null});
 
 function snsHtml(){const k=S.links||{};const l=[];
-  if(safeHref(k.instagram))l.push(['Instagram @'+(k.instagram.match(/instagram\.com\/([^\/?#]+)/)||[,'aseum_art'])[1],k.instagram]);if(safeHref(k.youtube))l.push(['YouTube',k.youtube]);
+  if(safeHref(k.instagram))l.push(['Instagram @'+(k.instagram.match(/instagram\.com\/([^\/?#]+)/)||[,'aseum_'])[1],k.instagram]);if(safeHref(k.youtube))l.push(['YouTube',k.youtube]);
   (k.others||[]).forEach(o=>{if(o&&safeHref(o.url))l.push([o.label||'Link',o.url])});
   const ig='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>';
   return l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${/instagram\.com/.test(u)?ig:''}<span>${esc(t.replace(/^Instagram\s*/,''))}</span></a>`).join('')}
@@ -639,7 +664,6 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=$('cf'),b
   }catch(err){$('sent').style.color='#b3261e';
     $('sent').innerHTML=T('Sorry, the message could not be sent. Please try again, or email ','전송에 실패했습니다. 다시 시도하시거나 이메일로 보내 주세요: ')+`<a href="mailto:${MAIL}">${MAIL}</a>`;
   }finally{btn.disabled=false}});
-$('mcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);$('mcopy').textContent=T('Copied','복사됨')}catch(e){$('mcopy').textContent=MAIL}});
 
 function renderAll(){
   document.documentElement.lang=L;document.documentElement.dataset.lang=L;
