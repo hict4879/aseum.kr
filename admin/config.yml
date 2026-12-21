@@ -1,0 +1,130 @@
+backend:
+  name: github
+  repo: hict4879/aseum.kr
+  branch: main
+  commit_messages:
+    create: "추가: {{collection}} {{slug}}"
+    update: "수정: {{collection}} {{slug}}"
+    delete: "삭제: {{collection}} {{slug}}"
+    uploadMedia: "사진 올림: {{path}}"
+    deleteMedia: "사진 삭제: {{path}}"
+
+locale: ko
+site_url: https://aseum.kr
+display_url: https://aseum.kr
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: works
+    label: 작품
+    label_singular: 작품
+    description: 그림을 추가하거나 고쳐요. 저장하면 1~2분 뒤 사이트에 반영돼요.
+    folder: content/works
+    extension: json
+    format: json
+    create: true
+    slug: "w-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: title_ko
+    summary: "{{title_ko}} · {{year}}"
+    sortable_fields: [year, title_ko, order]
+    view_groups:
+      - { label: 시리즈별, field: series }
+      - { label: 연도별, field: year }
+    fields:
+      - { label: 작품 사진, name: image, widget: image, hint: "JPG·PNG 사진을 올려 주세요." }
+      - { label: 작품명 (한글), name: title_ko, widget: string }
+      - { label: 작품명 (영어), name: title_en, widget: string, required: false }
+      - label: 시리즈
+        name: series
+        widget: relation
+        collection: series
+        value_field: "{{slug}}"
+        search_fields: [name_ko, name_en]
+        display_fields: [name_ko]
+      - { label: 제작 연도, name: year, widget: number, value_type: int }
+      - { label: 크기 (한글), name: size_ko, widget: string, required: false, hint: "예: 60×60cm (20호)" }
+      - { label: 크기 (영어), name: size_en, widget: string, required: false, hint: "예: 60×60cm (No.20)" }
+      - label: 재료
+        name: medium
+        widget: select
+        default: canvas
+        options:
+          - { label: 캔버스에 아크릴, value: canvas }
+          - { label: 종이에 아크릴, value: paper }
+      - { label: 순서, name: order, widget: number, value_type: int, default: 999, required: false, hint: "시리즈 안에서 작은 숫자가 먼저 나와요." }
+      - { label: 사이트에서 숨기기, name: hidden, widget: boolean, default: false, required: false }
+
+  - name: series
+    label: 시리즈
+    label_singular: 시리즈
+    description: 시리즈 이름과 대표 사진, 순서를 정해요.
+    folder: content/series
+    extension: json
+    format: json
+    create: true
+    slug: "{{name_en}}"
+    identifier_field: name_ko
+    summary: "{{name_ko}} ({{name_en}})"
+    sortable_fields: [order, name_ko]
+    fields:
+      - { label: 시리즈 이름 (한글), name: name_ko, widget: string }
+      - { label: 시리즈 이름 (영어), name: name_en, widget: string }
+      - { label: 대표 사진, name: cover, widget: image, required: false, hint: "비워 두면 시리즈의 첫 작품이 대표 사진이 돼요." }
+      - { label: 순서, name: order, widget: number, value_type: int, default: 99, hint: "작은 숫자가 먼저 나와요." }
+
+  - name: selected
+    label: 대표 전시 (사진)
+    label_singular: 대표 전시
+    description: 전시 페이지 맨 위에 사진과 함께 크게 나오는 전시예요.
+    folder: content/selected
+    extension: json
+    format: json
+    create: true
+    slug: "s-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: title_ko
+    summary: "{{year}} · {{title_ko}}"
+    sortable_fields: [year, order]
+    fields:
+      - { label: 전시명 (한글), name: title_ko, widget: string }
+      - { label: 전시명 (영어), name: title_en, widget: string, required: false }
+      - { label: 장소 (한글), name: venue_ko, widget: string, hint: "예: 이트리움 갤러리, 서울" }
+      - { label: 장소 (영어), name: venue_en, widget: string, required: false, hint: "예: Itrium Gallery, Seoul" }
+      - { label: 기간, name: dates, widget: string, required: false, hint: "예: 2026.8.8 – 8.20" }
+      - { label: 연도, name: year, widget: number, value_type: int }
+      - { label: 대표 사진, name: cover, widget: image }
+      - label: 전시장 사진
+        name: photos
+        widget: list
+        required: false
+        field: { label: 사진, name: photo, widget: image }
+      - { label: 순서, name: order, widget: number, value_type: int, default: 0, required: false, hint: "같은 해 안에서 작은 숫자가 먼저 나와요." }
+
+  - name: exhibitions
+    label: 전시 이력 (목록)
+    label_singular: 전시
+    description: 연도별 전시 이력 목록이에요.
+    folder: content/exhibitions
+    extension: json
+    format: json
+    create: true
+    slug: "e-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: text_ko
+    summary: "{{year}} · {{text_ko}}"
+    sortable_fields: [year, order]
+    view_groups:
+      - { label: 연도별, field: year }
+    fields:
+      - { label: 연도, name: year, widget: number, value_type: int }
+      - { label: 내용 (한글), name: text_ko, widget: string, hint: "예: 3월 초대 개인展 (OO 갤러리, 서울)" }
+      - { label: 내용 (영어), name: text_en, widget: string, required: false }
+      - { label: 순서, name: order, widget: number, value_type: int, default: 0, required: false, hint: "같은 해 안에서 작은 숫자가 먼저 나와요." }
+
+  - name: site
+    label: 첫 화면
+    files:
+      - label: 첫 화면 사진
+        name: home
+        file: content/site/home.json
+        fields:
+          - { label: 첫 화면 사진, name: photo, widget: image, hint: "가로로 긴 사진이 잘 어울려요." }

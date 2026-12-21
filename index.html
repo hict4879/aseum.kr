@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASEUM</title>
+<meta name="claude:search" content="Bilingual (English and Korean) website of a painter of cats with its own admin page. The first screen is a full-screen photo of the artist painting a green diptych, with quick links over it. Paintings open as a grid of series covers, then each series as its own tidy page with a large artwork view; also books, projects, exhibitions by year, biography and contact. An admin view lets editors change artworks, series, exhibitions and the home photo. White minimal gallery style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#1a1a1a,#ededed);--mute:light-dark(#757575,#9a9a9a);--line:light-dark(#e6e6e6,#2a2a2a);--soft:light-dark(#f5f5f3,#1c1c1c);--ac:#e2682a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Open Sans","Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+html[data-lang=ko] body{font-family:"Gowun Dodum","Open Sans",system-ui,sans-serif}
+html[data-lang=en] [lang=ko],html[data-lang=ko] [lang=en]{display:none!important}
+h1,h2,h3{margin:0;line-height:1.2}
+a{color:inherit}img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.view{display:none}.view.on{display:block}
+.pt{padding-top:28px;padding-bottom:96px}
+.ttl{font-size:28px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin:6px 0 8px}
+html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
+.meta{color:var(--mute);font-size:14px;margin:0 0 26px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;color:var(--mute);font-size:14px}
+.back:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid transparent}
+header .bar{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px;height:72px}
+.logo{font-size:28px;letter-spacing:.01em;text-decoration:none;margin-right:auto}
+nav{display:flex;align-items:center}
+nav>a,nav>.dd>a{display:flex;align-items:center;min-height:44px;padding:0 15px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-left:1px solid var(--ink)}
+nav>a:first-child{border-left:0}
+html[data-lang=ko] nav>a,html[data-lang=ko] nav>.dd>a{text-transform:none;font-size:15px;letter-spacing:0}
+nav a[aria-current=page]{color:var(--mute)}
+.dd{position:relative}
+.dd .sub{display:none;position:absolute;top:100%;left:0;width:280px;background:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.12);padding:8px 0;z-index:5}
+.dd:hover .sub,.dd:focus-within .sub{display:block}
+.sub a{display:flex;justify-content:space-between;gap:10px;padding:9px 18px;font-size:14px;text-decoration:none}
+.sub a:hover{background:var(--soft)}.sub small{color:var(--mute)}
+.lg{display:flex;gap:2px;font-size:13px}
+.lg button{background:none;border:0;min-width:40px;min-height:40px;cursor:pointer;color:var(--mute);font-weight:600;letter-spacing:.05em}
+.lg button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.mb{display:none;background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;font-size:13px;letter-spacing:.08em;font-weight:600}
+.mnav{display:none}
+@media(max-width:960px){
+  header .bar{height:60px}.logo{font-size:23px}
+  nav{display:none}.mb{display:block}
+  .mnav.open{display:block;position:fixed;inset:60px 0 0 0;background:var(--bg);overflow:auto;padding:12px 20px 40px;z-index:29}
+  .mnav a{display:flex;align-items:center;min-height:52px;font-size:19px;text-decoration:none;border-bottom:1px solid var(--line)}
+  .mnav .ms{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:6px 0 10px 14px;border-bottom:1px solid var(--line)}
+  .mnav .ms a{font-size:15px;min-height:42px;border:0;color:var(--mute)}
+}
+</style>
+<header id="hdr"><div class="bar">
+  <a class="logo" href="#home">ASEUM</a>
+  <nav id="nav">
+    <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
+    <div class="dd"><a href="#works"><span lang="en">Paintings</span><span lang="ko">작품</span></a><div class="sub" id="sub"></div></div>
+    <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
+    <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a>
+    <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
+    <a href="#contact"><span lang="en">Contact</span><span lang="ko">문의</span></a>
+  </nav>
+  <div class="lg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ko" aria-pressed="false">KO</button></div>
+  <button class="mb" id="mb" aria-expanded="false" aria-controls="mnav"><span lang="en">MENU</span><span lang="ko">메뉴</span></button>
+</div></header>
+<div class="mnav" id="mnav">
+  <a href="#home"><span lang="en">Home</span><span lang="ko">홈</span></a>
+  <a href="#works"><span lang="en">Paintings — all series</span><span lang="ko">작품 — 전체 시리즈</span></a>
+  <div class="ms" id="msub"></div>
+  <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
+  <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a>
+  <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
+  <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
+  <a href="#contact"><span lang="en">Contact</span><span lang="ko">문의</span></a>
+</div>
+
+<main>
+<!-- HOME: photo only -->
+<style>
+#home{position:relative;height:calc(100svh - 72px);min-height:420px}
+#home .ph{position:absolute;inset:0 20px 20px;display:block;overflow:hidden;background:var(--soft)}
+#home .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.quick{position:absolute;left:calc(20px + 6%);top:30%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
+.quick a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:clamp(18px,1.7vw,24px);font-weight:600;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.35),0 2px 14px rgba(0,0,0,.25);text-underline-offset:6px;text-decoration-thickness:1px}
+.quick a:hover,.quick a:focus-visible{text-decoration-line:underline}
+@media(max-width:960px){#home{height:calc(100svh - 60px)}#home .ph{inset:0}.quick{left:22px;top:24%}.quick a{min-height:42px;font-size:19px}}
+</style>
+<section class="view on" id="home">
+  <a class="ph" href="#s-nature" aria-label="Cat as Nature series"><img id="homeimg" src="/h/studio.webp" alt="ASEUM painting in the studio" fetchpriority="high"></a>
+  <div class="quick">
+    <a href="#works"><span lang="en">Paintings</span><span lang="ko">작품</span></a>
+    <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
+    <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
+    <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
+  </div>
+</section>
+
+<!-- SERIES INDEX -->
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+@media(max-width:860px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
+.scard{display:block;text-decoration:none}
+.scard .im{aspect-ratio:1;background:var(--soft);position:relative;overflow:hidden}
+.scard img{position:absolute;inset:10%;width:80%;height:80%;object-fit:contain;transition:transform .5s}
+.scard:hover img{transform:scale(1.05)}
+.scard b{display:block;margin-top:10px;font-size:15px;font-weight:600;line-height:1.35}
+.scard small{color:var(--mute);font-size:13px}
+</style>
+<section class="view" id="works"><div class="wrap pt">
+  <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
+  <h1 class="ttl"><span lang="en">Paintings</span><span lang="ko">작품</span></h1>
+  <p class="meta" id="wmeta"></p>
+  <p id="loaderr" hidden style="color:var(--mute)"><span lang="en">The artworks could not be loaded. Please refresh the page.</span><span lang="ko">작품 정보를 불러오지 못했어요. 새로고침해 주세요.</span></p>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<!-- SERIES DETAIL -->
+<style>
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}
+@media(max-width:860px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}}
+.wk{border:0;padding:0;background:none;text-align:left;cursor:zoom-in}
+.wk .im{aspect-ratio:1;background:var(--soft);position:relative;overflow:hidden}
+.wk img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.wk:hover .im{background:light-dark(#efeeea,#222)}
+.wk b{display:block;margin-top:8px;font-size:14px;font-weight:600;line-height:1.35}
+.wk small{color:var(--mute);font-size:12px}
+.sn{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.sn a{text-decoration:none;color:var(--mute);min-height:44px;display:flex;align-items:center}.sn a:hover{color:var(--ink)}
+</style>
+<section class="view" id="series"><div class="wrap pt">
+  <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">All series</span><span lang="ko">전체 시리즈</span></button>
+  <h1 class="ttl" id="stitle"></h1>
+  <p class="meta" id="smeta"></p>
+  <div class="wgrid" id="wgrid"></div>
+  <div class="sn" id="snav"></div>
+</div></section>
+
+<!-- BOOKS -->
+<style>
+.bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:20px}
+.bk .cv{aspect-ratio:4/5;background:var(--soft);position:relative}
+.bk .cv img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain}
+.bk .d{color:var(--mute);font-size:13px;margin-top:16px}
+.bk h3{font-size:19px;font-weight:600;margin:2px 0 6px}.bk p{margin:0;color:var(--mute);font-size:15px}
+.bk .lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--ac);font-weight:600;text-decoration:none}
+@media(max-width:760px){.bk{grid-template-columns:1fr;gap:36px}}
+</style>
+<section class="view" id="books"><div class="wrap pt">
+  <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
+  <h1 class="ttl"><span lang="en">Books</span><span lang="ko">책</span></h1>
+  <div class="bk">
+    <article><div class="cv"><img src="/img/image110.webp" alt="Mission Nyangpossible" loading="lazy"></div><div class="d">2026.08.08</div>
+      <h3><span lang="en">Mission Nyangpossible</span><span lang="ko">미션 냥파서블</span></h3>
+      <p><span lang="en">A picture book written and illustrated by ASEUM.</span><span lang="ko">아세움 작가가 그린 동화책.</span></p>
+      <a class="lnk" href="#s-mission"><span lang="en">Original paintings →</span><span lang="ko">동화책 원화 보기 →</span></a></article>
+    <article><div class="cv"><img src="/img/image132.webp" alt="Essay book" loading="lazy"></div><div class="d">2025.08.05</div>
+      <h3><span lang="en">Everyone Has a Cat But Me</span><span lang="ko">나만 없어 고양이</span></h3>
+      <p><span lang="en">Essays on what cats taught the artist about living.</span><span lang="ko">고양이에게서 배운 삶의 태도를 담은 에세이집.</span></p></article>
+    <article><div class="cv"><img src="/img/image133.webp" alt="Book cover" loading="lazy"></div><div class="d">2025.12</div>
+      <h3><span lang="en">Not Cancer, but Knowing: We Chose Hope</span><span lang="ko">암이 아닌 앎. 우리는 희망을 선택했다</span></h3>
+      <p><span lang="en">CAN DREAM X ASEUM · co-author.</span><span lang="ko">CAN DREAM X ASEUM · 저자로 참여.</span></p></article>
+  </div>
+</div></section>
+
+<!-- PROJECTS -->
+<style>
+.pj h2{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:40px 0 14px;color:var(--mute)}
+html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:16px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+@media(max-width:760px){.pg{grid-template-columns:1fr 1fr;gap:16px 10px}}
+.pc img{width:100%;aspect-ratio:1.4;object-fit:cover;background:var(--soft)}
+.pc b{display:block;font-size:15px;font-weight:600;margin-top:10px}.pc small{display:block;color:var(--mute);font-size:13px;margin-bottom:14px}
+</style>
+<section class="view" id="projects"><div class="wrap pt pj">
+  <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
+  <h1 class="ttl"><span lang="en">Projects</span><span lang="ko">프로젝트</span></h1>
+  <h2><span lang="en">Media art</span><span lang="ko">미디어 아트</span></h2><div class="pg" id="media"></div>
+  <h2><span lang="en">Art products &amp; collaborations</span><span lang="ko">미술상품 · 협업</span></h2><div class="pg" id="collab"></div>
+  <h2><span lang="en">Press</span><span lang="ko">언론</span></h2><div class="pg" id="press"></div>
+</div></section>
+
+<!-- EXHIBITIONS -->
+<style>
+.yj{display:flex;flex-wrap:wrap;margin:4px 0 26px;font-size:14px}
+.yj a{padding:0 12px;border-left:1px solid var(--line);text-decoration:none;color:var(--mute);min-height:40px;display:flex;align-items:center}
+.yj a:first-child{border:0;padding-left:0}
+.selh{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:30px 0 14px}
+html[data-lang=ko] .selh{text-transform:none;letter-spacing:0;font-size:16px}
+.selg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-bottom:20px}
+@media(max-width:760px){.selg{grid-template-columns:1fr}}
+.selc{border:0;padding:0;background:none;text-align:left;cursor:zoom-in}
+.selc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.selc b{display:block;font-size:16px;font-weight:600;margin-top:10px;line-height:1.35}.selc small{display:block;color:var(--mute);font-size:13px}
+.yr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.yr h2{font-size:22px;font-weight:600}
+.yr ul{list-style:none;margin:0;padding:0}.yr li{padding:4px 0;font-size:15px}
+.yr li i{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin-right:8px}
+html[data-lang=ko] .yr li i{text-transform:none;font-size:12px}
+@media(max-width:600px){.yr{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="view" id="exhibitions"><div class="wrap pt">
+  <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
+  <h1 class="ttl"><span lang="en">Exhibitions</span><span lang="ko">전시 이력</span></h1>
+  <div id="selwrap" hidden>
+    <h2 class="selh"><span lang="en">Selected exhibitions</span><span lang="ko">주요 전시</span></h2>
+    <div class="selg" id="selg"></div>
+    <h2 class="selh"><span lang="en">All exhibitions</span><span lang="ko">전체 전시 이력</span></h2>
+  </div>
+  <div class="yj" id="yj"></div>
+  <div id="exl"></div>
+</div></section>
+
+<!-- ABOUT -->
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;margin-top:20px}
+.ab img{width:100%}
+.ab p{margin:0 0 16px}
+.ab h2{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:34px 0 10px}
+html[data-lang=ko] .ab h2{text-transform:none;letter-spacing:0;font-size:16px}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0 0;font-size:15px}
+.prof dt{color:var(--mute)}.prof dd{margin:0}
+.aw{list-style:none;padding:0;margin:0}.aw li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:6px 0;font-size:15px}
+details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:760px){.ab{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="view" id="about"><div class="wrap pt">
+  <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
+  <h1 class="ttl"><span lang="en">About</span><span lang="ko">작가 소개</span></h1>
+  <div class="ab">
+    <div>
+      <img src="/img/image177.webp" alt="Portrait of ASEUM" loading="lazy">
+      <dl class="prof">
+        <dt><span lang="en">Artist</span><span lang="ko">작가</span></dt><dd><span lang="en">ASEUM (Park Kyo-eun)</span><span lang="ko">아세움 (박교은)</span></dd>
+        <dt><span lang="en">Born</span><span lang="ko">출생</span></dt><dd><span lang="en">1986, South Korea</span><span lang="ko">1986, 대한민국</span></dd>
+        <dt><span lang="en">Education</span><span lang="ko">학력</span></dt><dd><span lang="en">BA Media Design, Dongduk Women's University</span><span lang="ko">동덕여자대학교 미디어디자인학과 졸업</span></dd>
+      </dl>
+      <h2><span lang="en">Awards</span><span lang="ko">수상</span></h2>
+      <ul class="aw" id="aw"></ul>
+    </div>
+    <div>
+      <div lang="en">
+        <p>On canvas, the cat becomes a mirror of modern life — its joys and sorrows, and the subtle contradictions between reality and ideals. In an unsettled world where solitude and belonging, hope and despair cross paths, human life is an endless journey, much like the cat's remarkable will to live.</p>
+        <p>Through the darkest moments of my life, cats offered me great insight and comfort with their small, wordless gestures: a supple focus that reaches the heart of a moment, the wisdom of relationships balanced without clinging, and the value of embracing imperfection in one's own time to recover an inner rhythm. This is the essence of the artistic thinking I found in the life of cats.</p>
+        <p>I hope the comfort and dreams of cats — who find happiness simply in being — reach others through my paintings as a quiet solace.</p>
+      </div>
+      <div lang="ko">
+        <p>캔버스 위에 펼쳐진 고양이는 현대인의 희로애락과 현실과 이상 사이의 미묘한 모순을 비추는 거울이 됩니다. 불안정한 사회 속에서 고독과 어울림, 희망과 절망이 교차하는 인간의 삶은 고양이의 초인적인 생명력처럼 끊임없이 이어지는 여정입니다.</p>
+        <p>고양이는 제 삶의 가장 어두운 순간을 지나며, 그 작은 몸짓으로 말없이 큰 깨달음과 위로를 전해주었습니다. 순간의 본질에 다다르는 유연한 집중, 집착 없는 균형으로 완성되는 관계의 지혜, 그리고 자신만의 시간 속에서 불완전함을 온전히 수용하여 내면의 리듬을 회복하는 가치, 그것이 곧 고양이의 삶에서 얻은 예술적 사유의 본질이었습니다.</p>
+        <p>존재 자체로 행복을 느끼는 고양이의 위로와 꿈이 그림을 통해 고스란히 전달되어, 또 다른 이들에게도 잔잔한 위안을 선사할 수 있기를 바랍니다.</p>
+      </div>
+      <details>
+        <summary><span lang="en">The note of the artist</span><span lang="ko">작가 노트 전문</span></summary>
+        <div lang="en">
+          <p>Cats are not just animals to me, but objects that explore the depth of existence and teachers who convey wisdom in life. The image of a cat on the canvas becomes a philosophy in itself. Cats never seek perfection. They are beings who flexibly accept even mistakes and follow their instincts without compromise.</p>
+          <p>Their existence is faithful to the present and does not worry about tomorrow. Their lives awaken the meaning of small joys and moments that are easy for us to miss.</p>
+          <p>Cats also teach the aesthetics of relationships. They always keep an appropriate distance and respect each other.</p>
+          <p>Whenever I paint, I try not to be swayed by unnecessary worries or external expectations like a cat. Learning to live like a cat is the way to live my artistic life.</p>
+        </div>
+        <div lang="ko">
+          <p>고양이는 내게 단순한 동물이 아니라, 존재의 깊이를 탐구하는 대상이자 삶의 지혜를 전하는 스승이다. 캔버스 위에서 고양이의 형상은 그 자체로 하나의 철학이 된다. 고양이는 결코 완벽을 추구하지 않는다.</p>
+          <p>그들의 존재는 현재에 충실하며, 내일을 걱정하지 않는다. 나는 그들의 자유롭고 유연한 삶을 그리며, 내가 놓친 일상 속의 소소한 아름다움을 다시금 깨닫고 있다.</p>
+          <p>고양이는 또한 관계의 미학을 가르친다. 그들은 언제나 적당한 거리를 유지하며, 서로를 존중한다.</p>
+          <p>그림을 그릴 때마다, 나는 고양이처럼 불필요한 걱정이나 외부의 기대에 휘둘리지 않으려 한다. 고양이처럼 살아가는 법을 배우는 것이 곧, 나의 예술적 삶을 살아가는 길임을 깨닫는다.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<style>
+.ct{max-width:640px}
+.ct form{display:grid;gap:14px;margin-top:20px}
+.ct label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.ct input,.ct textarea{min-height:46px;padding:10px 0;border:0;border-bottom:1px solid var(--ink);background:none;font-size:16px;border-radius:0}
+.ct textarea{min-height:120px;resize:vertical}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 4px}
+.mail a{font-size:20px;font-weight:600;color:var(--ink);text-underline-offset:5px;overflow-wrap:anywhere}
+.mail button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;border-radius:999px;cursor:pointer;font-size:13px}
+.mnote{color:var(--mute);font-size:14px;margin:0 0 8px}
+.ct button[type=submit]{justify-self:start;min-height:48px;padding:0 34px;border:1px solid var(--ink);background:none;cursor:pointer;font-size:13px;letter-spacing:.08em;font-weight:600;margin-top:8px}
+</style>
+<section class="view" id="contact"><div class="wrap pt ct">
+  <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
+  <h1 class="ttl"><span lang="en">Contact</span><span lang="ko">문의</span></h1>
+  <p><span lang="en">For purchases, exhibitions and collaborations, please leave a message.</span><span lang="ko">작품 구매, 전시, 협업 문의를 남겨 주세요.</span></p>
+  <div class="mail"><a href="mailto:aseum.art@gmail.com" id="mlink">aseum.art@gmail.com</a><button type="button" id="mcopy"><span lang="en">Copy</span><span lang="ko">복사</span></button></div>
+  <p class="mnote"><span lang="en">Tap the address to write an email, or use the form below.</span><span lang="ko">주소를 누르면 메일 쓰기 화면이 열려요. 아래 양식을 써도 돼요.</span></p>
+  <form id="cf">
+    <label><span><span lang="en">Name</span><span lang="ko">이름</span></span><input id="cn" required autocomplete="name"></label>
+    <label><span><span lang="en">Email or phone</span><span lang="ko">이메일 또는 연락처</span></span><input id="cc" autocomplete="email"></label>
+    <label><span><span lang="en">Message</span><span lang="ko">내용</span></span><textarea id="cm" required></textarea></label>
+    <button type="submit"><span lang="en">WRITE EMAIL</span><span lang="ko">메일로 보내기</span></button>
+    <div id="sent" role="status" style="min-height:1.5em;color:var(--mute);font-size:14px"></div>
+  </form>
+</div></section>
+
+</main>
+
+<footer id="foot" style="padding:30px 20px 40px;text-align:center;color:var(--mute);font-size:13px">© 2026 ASEUM</footer>
+
+
+<style>
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab>button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.1);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:opacity .25s,transform .25s}
+.fab>button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab>button[hidden]{display:none}
+.fmenu{display:none;min-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px 20px;margin-bottom:2px}
+.fmenu.open{display:block}
+.fmenu a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-size:16px;border-bottom:1px solid var(--line)}
+.fmenu a:last-child{border-bottom:0}
+.fmenu a[aria-current=page]{color:var(--ac)}
+</style>
+<div class="fab" id="fab">
+  <div class="fmenu" id="fmenu" role="navigation" aria-label="Quick menu">
+    <a href="#home"><span lang="en">Home</span><span lang="ko">홈</span></a>
+    <a href="#works"><span lang="en">Paintings</span><span lang="ko">작품</span></a>
+    <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
+    <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a>
+    <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
+    <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
+    <a href="#contact"><span lang="en">Contact</span><span lang="ko">문의</span></a>
+  </div>
+  <button id="fbtn" aria-expanded="false" aria-controls="fmenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg></button>
+  <button id="ftop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+
+<!-- LIGHTBOX -->
+<style>
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:var(--bg)}
+.lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:10px 70px 22px}
+.lbt{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.lbt span{color:var(--mute);font-size:13px}
+.lb .pic{position:relative;min-height:0}
+.lb .pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}
+.lb .cap{text-align:center;padding-top:16px;font-size:14px}
+.lb .cap b{display:block;font-size:16px;font-weight:600}.lb .cap span{color:var(--mute)}
+.arr{position:absolute;top:calc(50% - 26px);width:52px;height:52px;border:0;background:none;font-size:34px;font-weight:300;cursor:pointer}
+#lp{left:8px}#ln{right:8px}
+@media(max-width:760px){.lb{padding:6px 12px 16px}.arr{top:auto;bottom:12px}}
+</style>
+<dialog id="dlg" aria-label="Artwork">
+  <div class="lb">
+    <div class="lbt"><button class="back" id="lback"><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button><span id="dpos"></span></div>
+    <div class="pic" id="pic"><img id="dimg" alt=""></div>
+    <div class="cap"><b id="dt"></b><span id="dm"></span></div>
+  </div>
+  <button class="arr" id="lp" aria-label="Previous">‹</button><button class="arr" id="ln" aria-label="Next">›</button>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='en';try{const s=localStorage.getItem('aseum-lang');if(s==='ko'||s==='en')L=s}catch(e){}
+const T=(en,ko)=>L==='ko'?(ko||en):(en||ko);
+const okUrl=u=>typeof u==='string'&&(/^\/(?!\/)/.test(u)||/^https:\/\//.test(u));
+const S={series:[],works:[],ex:[],sel:[],photo:null};
+const imgAt=(u,w)=>{if(!okUrl(u))return '';const m=/^\/img\/(.+)\.webp$/.exec(u);if(m)return w<=600?'/t/'+m[1]+'.webp':u;if(/^\/uploads\//.test(u))return '/.netlify/images?url='+encodeURIComponent(u)+'&w='+w;return u};
+const vis=()=>S.works.filter(w=>!w.hidden);
+const sorted=a=>[...a].sort((x,y)=>(x.order??0)-(y.order??0));
+const seriesList=()=>sorted(S.series);
+const inSeries=id=>sorted(vis().filter(w=>w.s===id));
+const thumb=w=>imgAt(w.img,600);
+const big=w=>imgAt(w.img,1600);
+const med=w=>w.m==='paper'?T('acrylic on paper','종이에 아크릴'):T('acrylic on canvas','캔버스에 아크릴');
+const cap=w=>[T(w.szen,w.sz),med(w),w.y].filter(Boolean).join(', ');
+const yrs=a=>{const y=[...new Set(a.map(w=>w.y).filter(Boolean))].sort();return y.length?(y[0]+(y.length>1?'–'+y.at(-1):'')):''};
+
+// ---------- routing with back ----------
+const SIMPLE=['home','works','books','projects','exhibitions','about','contact'];
+let depth=0,curSeries=null;
+function route(){
+  const h=location.hash.slice(1);let v='home';
+  if(h.startsWith('s-')&&S.series.some(s=>s.id===h.slice(2))){v='series';curSeries=h.slice(2)}
+  else if(SIMPLE.includes(h))v=h;
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  const navKey=v==='series'?'works':v;
+  $$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('foot').hidden=v==='home';
+  closeMenu();if($('dlg').open)$('dlg').close();
+  if(v==='series')renderSeries();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{depth++;route()});
+function goBack(){
+  if(depth>0){depth-=2;history.back();return}
+  const h=location.hash.slice(1);location.hash=h.startsWith('s-')?'works':'home';
+}
+$$('[data-back]').forEach(b=>b.addEventListener('click',goBack));
+
+// menu
+const mnav=$('mnav');
+function closeMenu(){mnav.classList.remove('open');$('mb').setAttribute('aria-expanded',false)}
+$('mb').addEventListener('click',()=>{const o=mnav.classList.toggle('open');$('mb').setAttribute('aria-expanded',o)});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
+// ---------- public render ----------
+function renderMenus(){
+  const l=seriesList();
+  $('sub').innerHTML=l.map(s=>`<a href="#s-${esc(s.id)}"><span>${esc(T(s.en,s.ko))}</span><small>${inSeries(s.id).length}</small></a>`).join('');
+  $('msub').innerHTML=l.map(s=>`<a href="#s-${esc(s.id)}">${esc(T(s.en,s.ko))}</a>`).join('');
+}
+function renderIndex(){
+  const l=seriesList().filter(s=>inSeries(s.id).length);
+  $('wmeta').textContent=T(`${vis().length} works in ${l.length} series`,`${l.length}개 시리즈 · ${vis().length}점`);
+  $('sgrid').innerHTML=l.map(s=>{const ws=inSeries(s.id);const src=s.cover?imgAt(s.cover,600):thumb(ws[0]);return `<a class="scard" href="#s-${esc(s.id)}"><div class="im"><img src="${esc(src)}" alt="" loading="lazy"></div><b>${esc(T(s.en,s.ko))}</b><small>${T(ws.length+' works','작품 '+ws.length+'점')} · ${yrs(ws)}</small></a>`}).join('');
+}
+let list=[],cur=0;
+function renderSeries(){
+  const s=S.series.find(x=>x.id===curSeries);if(!s)return;
+  list=inSeries(s.id);
+  $('stitle').textContent=T(s.en,s.ko);
+  $('smeta').textContent=T(`${list.length} works · ${yrs(list)}`,`작품 ${list.length}점 · ${yrs(list)}`);
+  $('wgrid').innerHTML=list.map((w,j)=>`<button class="wk" data-j="${j}"><div class="im"><img src="${esc(thumb(w))}" alt="" loading="lazy"></div><b>${esc(T(w.en,w.ko))}</b><small>${esc(w.y||'')}</small></button>`).join('');
+  const l=seriesList().filter(x=>inSeries(x.id).length),k=l.findIndex(x=>x.id===s.id);
+  const p=l[(k-1+l.length)%l.length],n=l[(k+1)%l.length];
+  $('snav').innerHTML=`<a href="#s-${esc(p.id)}">← ${esc(T(p.en,p.ko))}</a><a href="#s-${esc(n.id)}">${esc(T(n.en,n.ko))} →</a>`;
+}
+function show(j){
+  if(!list.length)return;cur=(j+list.length)%list.length;const w=list[cur];
+  $('dimg').src=big(w);$('dimg').alt=T(w.en,w.ko);
+  $('dt').textContent=T(w.en,w.ko);$('dm').textContent=w.capt??cap(w);$('dpos').textContent=`${cur+1} / ${list.length}`;
+  if(!$('dlg').open)$('dlg').showModal();
+}
+$('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wk');if(b)show(+b.dataset.j)});
+$('lback').addEventListener('click',()=>$('dlg').close());
+$('lp').addEventListener('click',()=>show(cur-1));$('ln').addEventListener('click',()=>show(cur+1));
+$('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let tx=null;$('pic').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('pic').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));tx=null});
+
+function renderStatic(){
+  const card=([i,e,k,se,sk])=>`<div class="pc"><img src="/img/${i}.webp" alt="${esc(T(e,k))}" loading="lazy"><b>${esc(T(e,k))}</b><small>${esc(T(se,sk))}</small></div>`;
+  $('media').innerHTML=[['image136','ON:RE — ASEUM X NODEV','ON:RE — ASEUM X NODEV','Gwangju Design Biennale media facade, 2025','광주디자인비엔날레 미디어 파사드, 2025'],['image137','ON:RE, three-sided video','ON:RE 3면 영상','Media facade, 2025','미디어 파사드, 2025'],['image141','Desert & Cat V1','사막과 고양이 V1','Video art, 2023','영상 작업, 2023'],['image142','Desert & Cat V2','사막과 고양이 V2','Video art, 2023','영상 작업, 2023'],['image143','Media art in space','미디어 아트 공간 적용','Application','공간 적용 시뮬레이션']].map(card).join('');
+  $('collab').innerHTML=[['image146','Art phone cases','아트 휴대폰 케이스','De Art82 X ASEUM','De Art82 X ASEUM'],['image148','ASEUM goods — sold out','아세움 굿즈 — 완판','De Art82 X ASEUM','De Art82 X ASEUM'],['image150','Street cat awareness campaign','길고양이 인식개선 캠페인','CAN DREAM X ASEUM','CAN DREAM X ASEUM'],['image154','Sticker photo app artwork','스티커 사진 앱 아트워크','Vpoca X ASEUM','Vpoca X ASEUM'],['image156','Collaboration photo frames','콜라보 포토 프레임','PHOTOISM X ASEUM','PHOTOISM X ASEUM']].map(card).join('');
+  $('press').innerHTML=[['image159','ART EFFECT, cover','ART EFFECT 표지','August 2024','2024년 8월호'],['image161','Yaongi Newspaper, cover','야옹이신문 표지','',''],['image167','Yaongi Newspaper cover exhibition','야옹이신문 표지 전시회','','']].map(card).join('');
+  const A=[['2009','Korea Illustration Exhibition — Special Prize, Korea Illustration Association','한국일러스트 展 — 한국일러스트협회 특별상'],['2023','2nd Art Korea Grand Exhibition — Jury Chair Prize','제2회 아트코리아대전 展 — 심사위원장상'],['2023','K-ARTIST PRIZE — Special Selection','K-ARTIST PRIZE 공모 展 — 특선'],['2023','2nd K-Women ART Painting Competition — Selected','제2회 K-Women ART 회화공모 展 — 입선'],['2024','12th GPBA — Commendation, Chair of the National Assembly Culture, Sports and Tourism Committee','제12회 GPBA 국회 문화체육관광위원장 표창'],['2025','International Prize, The New Great Masters in New York','뉴욕의 새로운 거장들 국제상'],['2025','7th Indépendant KOREA International Art Festival with CHINA — Press & Culture Award','제7회 앙데팡당 KOREA 국제 예술제 with CHINA — 언론문화상'],['2025','Art Korea — Grand Prize, Young Artist (Fine Art)','아트코리아 미술부문 청년작가 대상']];
+  $('aw').innerHTML=A.map(([y,e,k])=>`<li><b>${y}</b><span>${esc(T(e,k))}</span></li>`).join('');
+}
+function renderEx(){
+  const kind=t=>/개인/.test(t)?['Solo','개인전']:/페어|fair|Fair|FAIR|아트쇼|화랑미술제|EXPO|expo|Dubai|SHOW|STAF/.test(t)?['Art fair','아트페어']:null;
+  const ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
+  const ys=[...new Set(ex.map(e=>e.y))];
+  $('yj').innerHTML=ys.map(y=>`<a href="#exhibitions" data-y="${esc(y)}">${esc(y)}</a>`).join('');
+  $('exl').innerHTML=ys.map(y=>`<div class="yr" id="y${esc(y)}"><h2>${esc(y)}</h2><ul>${ex.filter(e=>e.y===y).map(e=>{const k=kind(e.ko||'');return `<li>${k?`<i>${T(...k)}</i>`:''}${esc(T(e.en,e.ko))}</li>`}).join('')}</ul></div>`).join('');
+}
+function renderSel(){
+  const l=[...S.sel].sort((a,b)=>(b.year-a.year)||((a.order??0)-(b.order??0)));
+  $('selwrap').hidden=!l.length;
+  $('selg').innerHTML=l.map((x,k)=>`<button class="selc" data-k="${k}"><img src="${esc(imgAt(x.cover,900))}" alt="" loading="lazy"><b>${esc(T(x.title_en,x.title_ko))}</b><small>${esc(T(x.venue_en,x.venue_ko))}${x.dates?' · '+esc(x.dates):''}</small></button>`).join('');
+  $('selg').onclick=e=>{const b=e.target.closest('.selc');if(!b)return;const x=l[+b.dataset.k];const ps=[x.cover,...(x.photos||[])].filter(okUrl);
+    list=ps.map(p=>({img:p,en:x.title_en,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));show(0)};
+}
+$('yj').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('y'+a.dataset.y)?.scrollIntoView()});
+const MAIL='aseum.art@gmail.com';
+$('cf').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('cn').value.trim(),c=$('cc').value.trim(),m=$('cm').value.trim();
+  const sub=T('Inquiry from ','문의 - ')+n,body=m+'\n\n'+n+(c?' / '+c:'');
+  const url='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  try{const a=document.createElement('a');a.href=url;a.click()}catch(err){}
+  $('sent').textContent=T('Your email app should open with this message. Press send there to finish. If nothing opened, write to '+MAIL+'.','메일 앱이 열리면 거기서 보내기를 눌러 주세요. 아무것도 열리지 않으면 '+MAIL+'로 직접 보내 주세요.');
+});
+$('mcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);$('mcopy').textContent=T('Copied','복사됨')}catch(e){$('mcopy').textContent=MAIL}});
+
+function renderAll(){
+  document.documentElement.lang=L;document.documentElement.dataset.lang=L;
+  $$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  if(okUrl(S.photo))$('homeimg').src=S.photo;
+  renderMenus();renderIndex();renderEx();renderSel();renderStatic();
+  if($('series').classList.contains('on'))renderSeries();
+  if($('dlg').open&&list.length)show(Math.min(cur,list.length-1));
+}
+$$('.lg button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('aseum-lang',L)}catch(e){}renderAll()}));
+
+// ---------- data (data.json, built from the admin content) ----------
+fetch('/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  S.series=(d.series||[]).map(s=>({id:s.id,en:s.name_en,ko:s.name_ko,cover:s.cover||'',order:+s.order||0}));
+  S.works=(d.works||[]).map(w=>({id:w.id,s:w.series,en:w.title_en,ko:w.title_ko,y:w.year,sz:w.size_ko,szen:w.size_en,m:w.medium,img:w.image,order:w.order??999,hidden:!!w.hidden}));
+  S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,order:+e.order||0}));
+  S.sel=d.selected||[];
+  S.photo=d.home&&d.home.photo||null;
+  renderAll();route();
+}).catch(()=>{$('loaderr').hidden=false});
+renderAll();route();
+}
+
+// floating menu + top
+{const fm=document.getElementById('fmenu'),fb=document.getElementById('fbtn'),ft=document.getElementById('ftop');
+const close=()=>{fm.classList.remove('open');fb.setAttribute('aria-expanded',false)};
+fb.addEventListener('click',e=>{e.stopPropagation();const o=fm.classList.toggle('open');fb.setAttribute('aria-expanded',o)});
+fm.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+document.addEventListener('click',e=>{if(!e.target.closest('#fab'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const mark=()=>{const h='#'+(location.hash.slice(1)||'home'),k=h.startsWith('#s-')?'#works':h;fm.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const onScroll=()=>{ft.hidden=scrollY<400};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('hashchange',()=>{mark();onScroll()});mark();onScroll();
+ft.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'})});}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
