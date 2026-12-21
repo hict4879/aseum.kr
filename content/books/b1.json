@@ -6,6 +6,19 @@
   "text_ko": "고양이에게서 배운 삶의 태도를 담은 에세이집.",
   "text_en": "Essays on what cats taught the artist about living.",
   "originals": "",
-  "buy": [],
+  "buy": [
+    {
+      "label": "교보문고",
+      "url": "https://product.kyobobook.co.kr/detail/S000217111847"
+    },
+    {
+      "label": "YES24",
+      "url": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%82%98%EB%A7%8C%20%EC%97%86%EC%96%B4%20%EA%B3%A0%EC%96%91%EC%9D%B4"
+    },
+    {
+      "label": "알라딘",
+      "url": "https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=%EB%82%98%EB%A7%8C%20%EC%97%86%EC%96%B4%20%EA%B3%A0%EC%96%91%EC%9D%B4"
+    }
+  ],
   "order": 1
 }

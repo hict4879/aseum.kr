@@ -6,6 +6,19 @@
   "text_ko": "CAN DREAM X ASEUM · 저자로 참여.",
   "text_en": "CAN DREAM X ASEUM · co-author.",
   "originals": "",
-  "buy": [],
+  "buy": [
+    {
+      "label": "교보문고",
+      "url": "https://product.kyobobook.co.kr/detail/S000218853892"
+    },
+    {
+      "label": "YES24",
+      "url": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%95%94%EC%9D%B4%20%EC%95%84%EB%8B%8C%20%EC%95%8E%2C%20%EC%9A%B0%EB%A6%AC%EB%8A%94%20%ED%9D%AC%EB%A7%9D%EC%9D%84%20%EC%84%A0%ED%83%9D%ED%96%88%EB%8B%A4"
+    },
+    {
+      "label": "알라딘",
+      "url": "https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=%EC%95%94%EC%9D%B4%20%EC%95%84%EB%8B%8C%20%EC%95%8E%2C%20%EC%9A%B0%EB%A6%AC%EB%8A%94%20%ED%9D%AC%EB%A7%9D%EC%9D%84%20%EC%84%A0%ED%83%9D%ED%96%88%EB%8B%A4"
+    }
+  ],
   "order": 2
 }

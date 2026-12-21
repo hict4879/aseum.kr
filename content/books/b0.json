@@ -6,6 +6,19 @@
   "text_ko": "홍유진 글 · 아세움 그림",
   "text_en": "Written by Hong Yujin, illustrated by ASEUM.",
   "originals": "mission",
-  "buy": [],
+  "buy": [
+    {
+      "label": "교보문고",
+      "url": "https://product.kyobobook.co.kr/detail/S000220648692"
+    },
+    {
+      "label": "YES24",
+      "url": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%AF%B8%EC%85%98%20%EB%83%A5%ED%8C%8C%EC%84%9C%EB%B8%94"
+    },
+    {
+      "label": "알라딘",
+      "url": "https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=%EB%AF%B8%EC%85%98%20%EB%83%A5%ED%8C%8C%EC%84%9C%EB%B8%94"
+    }
+  ],
   "order": 0
 }
