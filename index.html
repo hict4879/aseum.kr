@@ -6,13 +6,13 @@
 <title>ASEUM</title>
 <meta name="claude:search" content="Bilingual (English and Korean) website of a painter of cats with its own admin page. The first screen is a full-screen photo of the artist painting a green diptych, with quick links over it. Paintings open as a grid of series covers, then each series as its own tidy page with a large artwork view; also books, projects, exhibitions by year, biography and contact. An admin view lets editors change artworks, series, exhibitions and the home photo. White minimal gallery style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#1a1a1a,#ededed);--mute:light-dark(#757575,#9a9a9a);--line:light-dark(#e6e6e6,#2a2a2a);--soft:light-dark(#f5f5f3,#1c1c1c);--ac:#e2682a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Open Sans","Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
-html[data-lang=ko] body{font-family:"Gowun Dodum","Open Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 "Helvetica Neue",Helvetica,Arial,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:.005em;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+html[data-lang=ko] body{letter-spacing:-.01em}
 html[data-lang=en] [lang=ko],html[data-lang=ko] [lang=en]{display:none!important}
 h1,h2,h3{margin:0;line-height:1.2}
 a{color:inherit}img{display:block;max-width:100%}
@@ -21,10 +21,10 @@ button,input,textarea,select{font:inherit;color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .view{display:none}.view.on{display:block}
 .pt{padding-top:28px;padding-bottom:96px}
-.ttl{font-size:28px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin:6px 0 8px}
+.ttl{font-size:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 8px}
 html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
-.meta{color:var(--mute);font-size:14px;margin:0 0 26px}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;color:var(--mute);font-size:14px}
+.meta{color:var(--mute);font-size:12px;margin:0 0 26px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;color:var(--mute);font-size:12px}
 .back:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -34,16 +34,16 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 <style>
 header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid transparent}
 header .bar{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px;height:72px}
-.logo{font-size:28px;letter-spacing:.01em;text-decoration:none;margin-right:auto}
+.logo{font-size:21px;font-weight:500;letter-spacing:.06em;text-decoration:none;margin-right:auto}
 nav{display:flex;align-items:center}
-nav>a,nav>.dd>a{display:flex;align-items:center;min-height:44px;padding:0 15px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-left:1px solid var(--ink)}
+nav>a,nav>.dd>a{display:flex;align-items:center;min-height:44px;padding:0 15px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-left:1px solid var(--ink)}
 nav>a:first-child{border-left:0}
-html[data-lang=ko] nav>a,html[data-lang=ko] nav>.dd>a{text-transform:none;font-size:15px;letter-spacing:0}
+html[data-lang=ko] nav>a,html[data-lang=ko] nav>.dd>a{text-transform:none;font-size:13px;letter-spacing:0}
 nav a[aria-current=page]{color:var(--mute)}
 .dd{position:relative}
 .dd .sub{display:none;position:absolute;top:100%;left:0;width:280px;background:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.12);padding:8px 0;z-index:5}
 .dd:hover .sub,.dd:focus-within .sub{display:block}
-.sub a{display:flex;justify-content:space-between;gap:10px;padding:9px 18px;font-size:14px;text-decoration:none}
+.sub a{display:flex;justify-content:space-between;gap:10px;padding:9px 18px;font-size:12px;text-decoration:none}
 .sub a:hover{background:var(--soft)}.sub small{color:var(--mute)}
 .lg{display:flex;gap:2px;font-size:13px}
 .lg button{background:none;border:0;min-width:40px;min-height:40px;cursor:pointer;color:var(--mute);font-weight:600;letter-spacing:.05em}
@@ -51,12 +51,12 @@ nav a[aria-current=page]{color:var(--mute)}
 .mb{display:none;background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;font-size:13px;letter-spacing:.08em;font-weight:600}
 .mnav{display:none}
 @media(max-width:960px){
-  header .bar{height:60px}.logo{font-size:23px}
+  header .bar{height:60px}.logo{font-size:18px}
   nav{display:none}.mb{display:block}
   .mnav.open{display:block;position:fixed;inset:60px 0 0 0;background:var(--bg);overflow:auto;padding:12px 20px 40px;z-index:29}
-  .mnav a{display:flex;align-items:center;min-height:52px;font-size:19px;text-decoration:none;border-bottom:1px solid var(--line)}
+  .mnav a{display:flex;align-items:center;min-height:52px;font-size:16px;text-decoration:none;border-bottom:1px solid var(--line)}
   .mnav .ms{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:6px 0 10px 14px;border-bottom:1px solid var(--line)}
-  .mnav .ms a{font-size:15px;min-height:42px;border:0;color:var(--mute)}
+  .mnav .ms a{font-size:13px;min-height:42px;border:0;color:var(--mute)}
 }
 </style>
 <header id="hdr"><div class="bar">
@@ -89,10 +89,10 @@ nav a[aria-current=page]{color:var(--mute)}
 #home{position:relative;height:calc(100svh - 72px);min-height:420px}
 #home .ph{position:absolute;inset:0 20px 20px;display:block;overflow:hidden;background:var(--soft)}
 #home .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.quick{position:absolute;left:calc(20px + 6%);top:30%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
-.quick a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:clamp(18px,1.7vw,24px);font-weight:600;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.35),0 2px 14px rgba(0,0,0,.25);text-underline-offset:6px;text-decoration-thickness:1px}
+.quick{position:absolute;left:calc(20px + 6%);top:30%;display:flex;flex-direction:column;align-items:flex-start;gap:0;pointer-events:none}
+.quick a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:clamp(14px,1.05vw,16px);font-weight:500;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.35),0 2px 14px rgba(0,0,0,.25);text-underline-offset:6px;text-decoration-thickness:1px}
 .quick a:hover,.quick a:focus-visible{text-decoration-line:underline}
-@media(max-width:960px){#home{height:calc(100svh - 60px)}#home .ph{inset:0}.quick{left:22px;top:24%}.quick a{min-height:42px;font-size:19px}}
+@media(max-width:960px){#home{height:calc(100svh - 60px)}#home .ph{inset:0}.quick{left:22px;top:24%}.quick a{min-height:38px;font-size:15px}}
 </style>
 <section class="view on" id="home">
   <a class="ph" href="#s-nature" aria-label="Cat as Nature series"><img id="homeimg" src="/h/studio.webp" alt="ASEUM painting in the studio" fetchpriority="high"></a>
@@ -112,8 +112,8 @@ nav a[aria-current=page]{color:var(--mute)}
 .scard .im{aspect-ratio:1;background:var(--soft);position:relative;overflow:hidden}
 .scard img{position:absolute;inset:10%;width:80%;height:80%;object-fit:contain;transition:transform .5s}
 .scard:hover img{transform:scale(1.05)}
-.scard b{display:block;margin-top:10px;font-size:15px;font-weight:600;line-height:1.35}
-.scard small{color:var(--mute);font-size:13px}
+.scard b{display:block;margin-top:10px;font-size:13px;font-weight:600;line-height:1.35}
+.scard small{color:var(--mute);font-size:11px}
 </style>
 <section class="view" id="works"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
@@ -131,9 +131,9 @@ nav a[aria-current=page]{color:var(--mute)}
 .wk .im{aspect-ratio:1;background:var(--soft);position:relative;overflow:hidden}
 .wk img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
 .wk:hover .im{background:light-dark(#efeeea,#222)}
-.wk b{display:block;margin-top:8px;font-size:14px;font-weight:600;line-height:1.35}
-.wk small{color:var(--mute);font-size:12px}
-.sn{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.wk b{display:block;margin-top:8px;font-size:12px;font-weight:600;line-height:1.35}
+.wk small{color:var(--mute);font-size:11px}
+.sn{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px}
 .sn a{text-decoration:none;color:var(--mute);min-height:44px;display:flex;align-items:center}.sn a:hover{color:var(--ink)}
 </style>
 <section class="view" id="series"><div class="wrap pt">
@@ -149,8 +149,8 @@ nav a[aria-current=page]{color:var(--mute)}
 .bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:20px}
 .bk .cv{aspect-ratio:4/5;position:relative}
 .bk .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.bk .d{color:var(--mute);font-size:13px;margin-top:16px}
-.bk h3{font-size:19px;font-weight:600;margin:2px 0 6px}.bk p{margin:0;color:var(--mute);font-size:15px}
+.bk .d{color:var(--mute);font-size:11px;margin-top:16px}
+.bk h3{font-size:15px;font-weight:600;margin:2px 0 6px}.bk p{margin:0;color:var(--mute);font-size:13px}
 .bk .lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--ac);font-weight:600;text-decoration:none}
 @media(max-width:760px){.bk{grid-template-columns:1fr;gap:36px}}
 </style>
@@ -173,12 +173,12 @@ nav a[aria-current=page]{color:var(--mute)}
 
 <!-- PROJECTS -->
 <style>
-.pj h2{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:40px 0 14px;color:var(--mute)}
-html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:16px}
+.pj h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:40px 0 14px;color:var(--mute)}
+html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:13px}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
 @media(max-width:760px){.pg{grid-template-columns:1fr 1fr;gap:16px 10px}}
 .pc img{width:100%;aspect-ratio:1.4;object-fit:cover;background:var(--soft)}
-.pc b{display:block;font-size:15px;font-weight:600;margin-top:10px}.pc small{display:block;color:var(--mute);font-size:13px;margin-bottom:14px}
+.pc b{display:block;font-size:13px;font-weight:600;margin-top:10px}.pc small{display:block;color:var(--mute);font-size:11px;margin-bottom:14px}
 </style>
 <section class="view" id="projects"><div class="wrap pt pj">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
@@ -190,21 +190,21 @@ html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:16px}
 
 <!-- EXHIBITIONS -->
 <style>
-.yj{display:flex;flex-wrap:wrap;margin:4px 0 26px;font-size:14px}
-.yj a{padding:0 12px;border-left:1px solid var(--line);text-decoration:none;color:var(--mute);min-height:40px;display:flex;align-items:center}
+.yj{display:flex;flex-wrap:wrap;margin:4px 0 26px;font-size:12px}
+.yj a{padding:0 12px;border-left:1px solid var(--line);text-decoration:none;color:var(--mute);min-height:34px;display:flex;align-items:center}
 .yj a:first-child{border:0;padding-left:0}
-.selh{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:30px 0 14px}
-html[data-lang=ko] .selh{text-transform:none;letter-spacing:0;font-size:16px}
+.selh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:30px 0 14px}
+html[data-lang=ko] .selh{text-transform:none;letter-spacing:0;font-size:13px}
 .selg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-bottom:20px}
 @media(max-width:760px){.selg{grid-template-columns:1fr}}
 .selc{border:0;padding:0;background:none;text-align:left;cursor:zoom-in}
 .selc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
-.selc b{display:block;font-size:16px;font-weight:600;margin-top:10px;line-height:1.35}.selc small{display:block;color:var(--mute);font-size:13px}
-.yr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
-.yr h2{font-size:22px;font-weight:600}
-.yr ul{list-style:none;margin:0;padding:0}.yr li{padding:4px 0;font-size:15px}
-.yr li i{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin-right:8px}
-html[data-lang=ko] .yr li i{text-transform:none;font-size:12px}
+.selc b{display:block;font-size:13px;font-weight:600;margin-top:10px;line-height:1.35}.selc small{display:block;color:var(--mute);font-size:11px}
+.yr{display:grid;grid-template-columns:90px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.yr h2{font-size:13px;font-weight:600;line-height:22px;letter-spacing:.04em}
+.yr ul{list-style:none;margin:0;padding:0}.yr li{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:baseline;padding:0;font-size:12.5px;line-height:22px;margin-bottom:7px}.yr li b{font-weight:400;color:var(--mute);font-size:11.5px;letter-spacing:.02em}
+.yr li i{font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin-right:7px;vertical-align:1px}
+html[data-lang=ko] .yr li i{text-transform:none;font-size:11px;letter-spacing:0}
 @media(max-width:600px){.yr{grid-template-columns:1fr;gap:8px}}
 </style>
 <section class="view" id="exhibitions"><div class="wrap pt">
@@ -224,14 +224,15 @@ html[data-lang=ko] .yr li i{text-transform:none;font-size:12px}
 .ab{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;margin-top:20px}
 .ab img{width:100%}
 .ab p{margin:0 0 16px}
-.ab h2{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:34px 0 10px}
-html[data-lang=ko] .ab h2{text-transform:none;letter-spacing:0;font-size:16px}
-.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0 0;font-size:15px}
+.ab h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:34px 0 10px}
+html[data-lang=ko] .ab h2{text-transform:none;letter-spacing:0;font-size:13px}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0 0;font-size:13px}
 .prof dt{color:var(--mute)}.prof dd{margin:0}
-.aw{list-style:none;padding:0;margin:0}.aw li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:6px 0;font-size:15px}
+.aw{list-style:none;padding:0;margin:0}.aw li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:5px 0;font-size:13px}
 details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;border-top:1px solid var(--line);margin-top:24px}
-.st .sth{margin-top:0;text-transform:none;letter-spacing:.02em;font-size:18px}
-.st p:first-of-type{font-size:1.12em}
+.st .sth{margin-top:0;text-transform:none;letter-spacing:.04em;font-size:14px}
+.st p:first-of-type{font-size:1.08em}
+.st p{line-height:1.85}
 .st p:last-child{margin-top:24px;font-weight:600}
 @media(max-width:760px){.ab{grid-template-columns:1fr;gap:28px}}
 </style>
@@ -285,9 +286,9 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 .ct input,.ct textarea{min-height:46px;padding:10px 0;border:0;border-bottom:1px solid var(--ink);background:none;font-size:16px;border-radius:0}
 .ct textarea{min-height:120px;resize:vertical}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 4px}
-.mail a{font-size:20px;font-weight:600;color:var(--ink);text-underline-offset:5px;overflow-wrap:anywhere}
+.mail a{font-size:16px;font-weight:600;color:var(--ink);text-underline-offset:5px;overflow-wrap:anywhere}
 .mail button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;border-radius:999px;cursor:pointer;font-size:13px}
-.mnote{color:var(--mute);font-size:14px;margin:0 0 8px}
+.mnote{color:var(--mute);font-size:12px;margin:0 0 8px}
 .ct button[type=submit]{justify-self:start;min-height:48px;padding:0 34px;border:1px solid var(--ink);background:none;cursor:pointer;font-size:13px;letter-spacing:.08em;font-weight:600;margin-top:8px}
 </style>
 <section class="view" id="contact"><div class="wrap pt ct">
@@ -317,7 +318,7 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 .fab>button[hidden]{display:none}
 .fmenu{display:none;min-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px 20px;margin-bottom:2px}
 .fmenu.open{display:block}
-.fmenu a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-size:16px;border-bottom:1px solid var(--line)}
+.fmenu a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-size:14px;border-bottom:1px solid var(--line)}
 .fmenu a:last-child{border-bottom:0}
 .fmenu a[aria-current=page]{color:var(--ac)}
 </style>
@@ -344,8 +345,8 @@ dialog::backdrop{background:var(--bg)}
 .lbt span{color:var(--mute);font-size:13px}
 .lb .pic{position:relative;min-height:0}
 .lb .pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}
-.lb .cap{text-align:center;padding-top:16px;font-size:14px}
-.lb .cap b{display:block;font-size:16px;font-weight:600}.lb .cap span{color:var(--mute)}
+.lb .cap{text-align:center;padding-top:16px;font-size:12px}
+.lb .cap b{display:block;font-size:14px;font-weight:600}.lb .cap span{color:var(--mute)}
 .arr{position:absolute;top:calc(50% - 26px);width:52px;height:52px;border:0;background:none;font-size:34px;font-weight:300;cursor:pointer}
 #lp{left:8px}#ln{right:8px}
 @media(max-width:760px){.lb{padding:6px 12px 16px}.arr{top:auto;bottom:12px}}
@@ -454,7 +455,7 @@ function renderEx(){
   const ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
   const ys=[...new Set(ex.map(e=>e.y))];
   $('yj').innerHTML=ys.map(y=>`<a href="#exhibitions" data-y="${esc(y)}">${esc(y)}</a>`).join('');
-  $('exl').innerHTML=ys.map(y=>`<div class="yr" id="y${esc(y)}"><h2>${esc(y)}</h2><ul>${ex.filter(e=>e.y===y).map(e=>{const k=kind(e.ko||'');return `<li>${k?`<i>${T(...k)}</i>`:''}${esc(T(e.en,e.ko))}</li>`}).join('')}</ul></div>`).join('');
+  $('exl').innerHTML=ys.map(y=>`<div class="yr" id="y${esc(y)}"><h2>${esc(y)}</h2><ul>${ex.filter(e=>e.y===y).map(e=>{const k=kind(e.ko||'');const t=T(e.en,e.ko),mm=/^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?|\d{1,2}\s?월)\s*/.exec(t||'');return `<li><b>${mm?esc(mm[1]):''}</b><span>${k?`<i>${T(...k)}</i>`:''}${esc(mm?t.slice(mm[0].length):t)}</span></li>`}).join('')}</ul></div>`).join('');
 }
 function renderSel(){
   const l=[...S.sel].sort((a,b)=>(b.year-a.year)||((a.order??0)-(b.order??0)));
