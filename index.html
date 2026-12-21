@@ -353,9 +353,14 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 <style>
 .ct .lead{margin:56px 0 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 html[data-lang=ko] .ct .lead{letter-spacing:.04em;font-size:13px}
-.ct .big{display:inline-block;font-size:clamp(26px,5vw,60px);font-weight:300;letter-spacing:-.015em;line-height:1.15;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s;padding-bottom:6px;overflow-wrap:anywhere}
-.ct .big:hover{background-size:100% 1px}
-.ct .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:72px;padding-top:22px;border-top:1px solid var(--line)}
+.ct .em{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
+.ct .big{display:inline-block;font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:.005em;line-height:1.3;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:4px;overflow-wrap:anywhere;transition:opacity .2s}
+.ct .big:hover{opacity:.6}
+.ct .ema{display:flex;gap:4px 20px;flex-wrap:wrap}
+.ct .ema a,.ct .ema button{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;background:none;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none;cursor:pointer;transition:color .2s}
+html[data-lang=ko] .ct .ema a,html[data-lang=ko] .ct .ema button{letter-spacing:.03em;font-size:12.5px}
+.ct .ema a:hover,.ct .ema button:hover{color:var(--ink)}
+.ct .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
 .ct dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
 html[data-lang=ko] .ct dt{letter-spacing:.04em;font-size:11.5px}
 .ct dd{margin:0;font-size:14px;line-height:1.9;color:var(--ink)}
@@ -391,7 +396,10 @@ html[data-lang=ko] .ct .send{letter-spacing:.08em;font-size:14px}
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Contact</span><span lang="ko">문의</span></h1>
   <p class="lead"><span lang="en">Works · Exhibitions · Collaborations</span><span lang="ko">작품 · 전시 · 협업 문의</span></p>
-  <a class="big" href="mailto:aseum.art@gmail.com" id="mlink">aseum.art@gmail.com</a>
+  <div class="em">
+    <a class="big" href="mailto:aseum.art@gmail.com" id="mlink">aseum.art@gmail.com</a>
+    <div class="ema"><a href="mailto:aseum.art@gmail.com" id="mwrite"><span lang="en">Write an email</span><span lang="ko">메일 쓰기</span> ↗</a><button type="button" id="mcopy"><span lang="en">Copy address</span><span lang="ko">주소 복사</span></button></div>
+  </div>
   <dl class="cols">
     <div><dt>Instagram</dt><dd class="sns" id="csns"></dd></div>
     <div><dt><span lang="en">Enquiries</span><span lang="ko">안내</span></dt><dd><span lang="en">Prices and availability<br>are available on request.</span><span lang="ko">작품 가격과 소장 가능 여부는<br>문의 시 안내해 드립니다.</span></dd></div>
@@ -644,7 +652,7 @@ function renderAbout(){const a=S.about||{};
   if(okUrl(a.cv_en))cv.push(`<a href="${esc(a.cv_en)}" target="_blank" rel="noopener" download>${T('CV (English, PDF)','이력서 (영문 PDF)')} ↓</a>`);
   $('cvdl').hidden=!cv.length;$('cvl').innerHTML=cv.join('');
   $('csns').innerHTML=snsHtml();
-  const em=(S.links&&S.links.email)||MAIL;$('mlink').textContent=em;$('mlink').href='mailto:'+em;
+  const em=(S.links&&S.links.email)||MAIL;$('mlink').textContent=em;$('mlink').href='mailto:'+em;$('mwrite').href='mailto:'+em;
 }
 function renderEx(){
   const ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
@@ -662,6 +670,7 @@ function renderSel(){
 
 const MAIL='aseum.art@gmail.com';
 function openForm(){}
+$('mcopy').addEventListener('click',async()=>{const b=$('mcopy'),em=$('mlink').textContent.trim();try{await navigator.clipboard.writeText(em);b.textContent=T('Copied ✓','복사됨 ✓')}catch(e){prompt(T('Copy this address','이 주소를 복사하세요'),em)}setTimeout(()=>{b.innerHTML='<span lang="en">Copy address</span><span lang="ko">주소 복사</span>'},2200)});
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=$('cf'),btn=$('csend');
   btn.disabled=true;$('sent').style.color='var(--mute)';$('sent').textContent=T('Sending…','보내는 중…');
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
