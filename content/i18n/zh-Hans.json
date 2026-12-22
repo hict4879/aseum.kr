@@ -1,0 +1,930 @@
+{
+  "language": "简体中文",
+  "entries": [
+    {
+      "key": "Artist Statement",
+      "ko": "Artist Statement",
+      "text": "创作自述"
+    },
+    {
+      "key": "Paintings",
+      "ko": "작품",
+      "text": "作品"
+    },
+    {
+      "key": "Exhibitions",
+      "ko": "전시",
+      "text": "展览"
+    },
+    {
+      "key": "Projects",
+      "ko": "프로젝트",
+      "text": "项目"
+    },
+    {
+      "key": "Books",
+      "ko": "책",
+      "text": "出版"
+    },
+    {
+      "key": "About",
+      "ko": "작가 소개",
+      "text": "关于艺术家"
+    },
+    {
+      "key": "Contact",
+      "ko": "문의",
+      "text": "联系"
+    },
+    {
+      "key": "MENU",
+      "ko": "메뉴",
+      "text": "菜单"
+    },
+    {
+      "key": "Home",
+      "ko": "홈",
+      "text": "首页"
+    },
+    {
+      "key": "Back",
+      "ko": "뒤로",
+      "text": "返回"
+    },
+    {
+      "key": "The artworks could not be loaded. Please refresh the page.",
+      "ko": "작품 정보를 불러오지 못했어요. 새로고침해 주세요.",
+      "text": "无法加载作品信息，请刷新页面。"
+    },
+    {
+      "key": "All series",
+      "ko": "전체 시리즈",
+      "text": "全部系列"
+    },
+    {
+      "key": "Current & upcoming",
+      "ko": "",
+      "text": "正在展出・即将展出"
+    },
+    {
+      "key": "Selected exhibitions",
+      "ko": "주요 전시",
+      "text": "主要展览"
+    },
+    {
+      "key": "All exhibitions",
+      "ko": "전체 전시 이력",
+      "text": "全部展览"
+    },
+    {
+      "key": "Selected CV",
+      "ko": "주요 이력",
+      "text": "主要经历"
+    },
+    {
+      "key": "Press",
+      "ko": "언론",
+      "text": "媒体报道"
+    },
+    {
+      "key": "For a complete list of exhibitions and activities, download the full CV.",
+      "ko": "전체 전시 및 활동 이력은 Full CV에서 확인하실 수 있습니다.",
+      "text": "完整的展览与活动经历，请参阅 Full CV。"
+    },
+    {
+      "key": "Full CV · Korean (PDF)",
+      "ko": "Full CV · 한국어 (PDF)",
+      "text": "Full CV · 韩文（PDF）"
+    },
+    {
+      "key": "Full CV · English (PDF)",
+      "ko": "Full CV · 영문 (PDF)",
+      "text": "Full CV · 英文（PDF）"
+    },
+    {
+      "key": "News",
+      "ko": "소식",
+      "text": "最新消息"
+    },
+    {
+      "key": "Artist",
+      "ko": "작가",
+      "text": "艺术家"
+    },
+    {
+      "key": "ASEUM (Park Kyo-eun)",
+      "ko": "아세움 (박교은)",
+      "text": "ASEUM（朴教恩）"
+    },
+    {
+      "key": "Education",
+      "ko": "학력",
+      "text": "学历"
+    },
+    {
+      "key": "BA Media Design, Dongduk Women's University",
+      "ko": "동덕여자대학교 미디어디자인학과 졸업",
+      "text": "同德女子大学 媒体设计系 毕业"
+    },
+    {
+      "key": "Awards",
+      "ko": "수상",
+      "text": "获奖"
+    },
+    {
+      "key": "Critique",
+      "ko": "평론",
+      "text": "评论"
+    },
+    {
+      "key": "Works · Exhibitions · Collaborations",
+      "ko": "작품 · 전시 · 협업 문의",
+      "text": "作品・展览・合作咨询"
+    },
+    {
+      "key": "Write an email",
+      "ko": "메일 쓰기",
+      "text": "写邮件"
+    },
+    {
+      "key": "Copy address",
+      "ko": "주소 복사",
+      "text": "复制地址"
+    },
+    {
+      "key": "Send a message",
+      "ko": "메시지 보내기",
+      "text": "给我们留言"
+    },
+    {
+      "key": "Leave your details and we will get back to you.",
+      "ko": "연락처를 남겨 주시면 답변드리겠습니다.",
+      "text": "请留下您的联系方式，我们将尽快回复。"
+    },
+    {
+      "key": "Name",
+      "ko": "이름",
+      "text": "姓名"
+    },
+    {
+      "key": "Email or phone",
+      "ko": "이메일 또는 연락처",
+      "text": "电子邮箱或电话"
+    },
+    {
+      "key": "Message",
+      "ko": "문의 내용",
+      "text": "内容"
+    },
+    {
+      "key": "Send message",
+      "ko": "문의 보내기",
+      "text": "发送"
+    },
+    {
+      "key": "acrylic on paper",
+      "ko": "종이에 아크릴",
+      "text": "纸本丙烯"
+    },
+    {
+      "key": "acrylic on canvas",
+      "ko": "캔버스에 아크릴",
+      "text": "布面丙烯"
+    },
+    {
+      "key": "paintings",
+      "ko": "작품",
+      "text": "作品"
+    },
+    {
+      "key": "Share",
+      "ko": "공유",
+      "text": "分享"
+    },
+    {
+      "key": "Inquire about this artwork",
+      "ko": "작품 문의",
+      "text": "咨询此作品"
+    },
+    {
+      "key": "Link copied",
+      "ko": "링크 복사됨",
+      "text": "链接已复制"
+    },
+    {
+      "key": "Copy this link",
+      "ko": "이 링크를 복사하세요",
+      "text": "请复制此链接"
+    },
+    {
+      "key": "Artwork:",
+      "ko": "문의 작품:",
+      "text": "咨询作品："
+    },
+    {
+      "key": "Hello, I would like to ask about this artwork.\n\n",
+      "ko": "",
+      "text": "您好，我想咨询这件作品。\n\n"
+    },
+    {
+      "key": "Current",
+      "ko": "현재 전시",
+      "text": "展出中"
+    },
+    {
+      "key": "Upcoming",
+      "ko": "예정 전시",
+      "text": "即将展出"
+    },
+    {
+      "key": "Details",
+      "ko": "자세히 보기",
+      "text": "查看详情"
+    },
+    {
+      "key": "Play video",
+      "ko": "영상 재생",
+      "text": "播放视频"
+    },
+    {
+      "key": "View larger",
+      "ko": "크게 보기",
+      "text": "放大查看"
+    },
+    {
+      "key": "More",
+      "ko": "더 보기",
+      "text": "更多"
+    },
+    {
+      "key": "Original paintings →",
+      "ko": "원화 보기 →",
+      "text": "查看原画 →"
+    },
+    {
+      "key": "Buy",
+      "ko": "구매",
+      "text": "购买"
+    },
+    {
+      "key": "Online bookstores",
+      "ko": "온라인 서점",
+      "text": "网上书店"
+    },
+    {
+      "key": "Read full text",
+      "ko": "원문 보기",
+      "text": "阅读全文"
+    },
+    {
+      "key": "CV (Korean, PDF)",
+      "ko": "이력서 (한국어 PDF)",
+      "text": "CV（韩文 PDF）"
+    },
+    {
+      "key": "CV (English, PDF)",
+      "ko": "이력서 (영문 PDF)",
+      "text": "CV（英文 PDF）"
+    },
+    {
+      "key": "Copied ✓",
+      "ko": "복사됨 ✓",
+      "text": "已复制 ✓"
+    },
+    {
+      "key": "Copy this address",
+      "ko": "이 주소를 복사하세요",
+      "text": "请复制此地址"
+    },
+    {
+      "key": "Sending…",
+      "ko": "보내는 중…",
+      "text": "发送中…"
+    },
+    {
+      "key": "Thank you. Your message has been sent. We will reply soon.",
+      "ko": "감사합니다. 문의가 정상적으로 전송되었습니다. 곧 답변드리겠습니다.",
+      "text": "谢谢您，信息已成功发送，我们将尽快回复。"
+    },
+    {
+      "key": "Sorry, the message could not be sent. Please try again, or email",
+      "ko": "전송에 실패했습니다. 다시 시도하시거나 이메일로 보내 주세요:",
+      "text": "信息未能发送，请重试，或直接发送邮件至："
+    },
+    {
+      "key": "Solo Exhibitions",
+      "ko": "",
+      "text": "个展"
+    },
+    {
+      "key": "Group Exhibitions",
+      "ko": "",
+      "text": "联展"
+    },
+    {
+      "key": "Art Fairs",
+      "ko": "",
+      "text": "艺术博览会"
+    },
+    {
+      "key": "Media art",
+      "ko": "",
+      "text": "媒体艺术"
+    },
+    {
+      "key": "Art products & collaborations",
+      "ko": "",
+      "text": "艺术商品・合作"
+    },
+    {
+      "key": "Video",
+      "ko": "",
+      "text": "影像"
+    },
+    {
+      "key": "Exhibition",
+      "ko": "",
+      "text": "展览"
+    },
+    {
+      "key": "Interview",
+      "ko": "",
+      "text": "专访"
+    },
+    {
+      "key": "Award",
+      "ko": "",
+      "text": "获奖"
+    },
+    {
+      "key": "Publication",
+      "ko": "",
+      "text": "出版"
+    },
+    {
+      "key": "Paintings — ASEUM",
+      "ko": "",
+      "text": "作品 — ASEUM"
+    },
+    {
+      "key": "Books — ASEUM",
+      "ko": "",
+      "text": "出版 — ASEUM"
+    },
+    {
+      "key": "Projects — ASEUM",
+      "ko": "",
+      "text": "项目 — ASEUM"
+    },
+    {
+      "key": "Exhibitions & CV — ASEUM",
+      "ko": "",
+      "text": "展览与经历 — ASEUM"
+    },
+    {
+      "key": "About ASEUM (Park Kyo-eun)",
+      "ko": "",
+      "text": "关于 ASEUM（朴教恩）"
+    },
+    {
+      "key": "Contact — ASEUM",
+      "ko": "",
+      "text": "联系 — ASEUM"
+    },
+    {
+      "key": "Artwork",
+      "ko": "",
+      "text": "作品"
+    },
+    {
+      "key": "Previous",
+      "ko": "",
+      "text": "上一件"
+    },
+    {
+      "key": "Next",
+      "ko": "",
+      "text": "下一件"
+    },
+    {
+      "key": "Close",
+      "ko": "",
+      "text": "关闭"
+    },
+    {
+      "key": "Back to top",
+      "ko": "",
+      "text": "回到顶部"
+    },
+    {
+      "key": "Language",
+      "ko": "",
+      "text": "语言"
+    },
+    {
+      "key": "Cactus & Catus",
+      "ko": "선인장 고양이",
+      "text": "仙人掌猫"
+    },
+    {
+      "key": "Desert & Cat",
+      "ko": "사막과 고양이",
+      "text": "沙漠与猫"
+    },
+    {
+      "key": "Dream",
+      "ko": "꿈",
+      "text": "梦"
+    },
+    {
+      "key": "Dreamer",
+      "ko": "몽상가",
+      "text": "梦想家"
+    },
+    {
+      "key": "Floating Cat",
+      "ko": "공중묘",
+      "text": "空中猫"
+    },
+    {
+      "key": "Flowerpot & Cat",
+      "ko": "화분과 고양이",
+      "text": "花盆与猫"
+    },
+    {
+      "key": "Gourd & Cat",
+      "ko": "박, 고양이",
+      "text": "葫芦与猫"
+    },
+    {
+      "key": "Joy, Anger, Sorrow and Pleasure",
+      "ko": "희로애락",
+      "text": "喜怒哀乐"
+    },
+    {
+      "key": "Matryoshka",
+      "ko": "마트료쉬카",
+      "text": "俄罗斯套娃"
+    },
+    {
+      "key": "Mission Nyangpossible — book originals",
+      "ko": "미션 냥파서블 동화책 원화",
+      "text": "《Mission Nyangpossible》— 绘本原画"
+    },
+    {
+      "key": "Mission Nyangpossible",
+      "ko": "미션 냥파서블",
+      "text": "Mission Nyangpossible"
+    },
+    {
+      "key": "Cat Mountains",
+      "ko": "고양이 산맥",
+      "text": "猫之山脉"
+    },
+    {
+      "key": "Cat as Nature",
+      "ko": "묘위자연",
+      "text": "猫为自然"
+    },
+    {
+      "key": "Persona",
+      "ko": "페르소나",
+      "text": "人格面具"
+    },
+    {
+      "key": "Viability",
+      "ko": "생존력",
+      "text": "生存力"
+    },
+    {
+      "key": "Hide and Seek",
+      "ko": "숨바꼭질",
+      "text": "捉迷藏"
+    },
+    {
+      "key": "Cat's Vacation",
+      "ko": "Cat's Vacation",
+      "text": "Cat's Vacation"
+    },
+    {
+      "key": "I Want to Catch It Today",
+      "ko": "오늘은 꼭 잡고싶어",
+      "text": "今天一定要抓到"
+    },
+    {
+      "key": "Upcycling",
+      "ko": "Upcycling",
+      "text": "升级再造"
+    },
+    {
+      "key": "White Christmas",
+      "ko": "White Christmas",
+      "text": "白色圣诞"
+    },
+    {
+      "key": "Mission Nyangpossible — Cover",
+      "ko": "미션 냥파서블 — 표지",
+      "text": "《Mission Nyangpossible》— 封面"
+    },
+    {
+      "key": "Mission Nyangpossible — Back cover",
+      "ko": "미션 냥파서블 — 뒤표지",
+      "text": "《Mission Nyangpossible》— 封底"
+    },
+    {
+      "key": "Cat Mountains 12·13·14",
+      "ko": "고양이 산맥 12·13·14",
+      "text": "猫之山脉 12・13・14"
+    },
+    {
+      "key": "Myohan Boundary (A Curious Boundary) — Invitational Solo Exhibition (WAS Gallery, Seoul)",
+      "ko": "〈묘한 경계〉 초대 개인전 (와스 갤러리, 서울)",
+      "text": "〈奇妙的边界〉受邀个展（WAS Gallery，首尔）"
+    },
+    {
+      "key": "ART TAINAN 2026 (Sunjae Gallery, Tainan, Taiwan)",
+      "ko": "ART TAINAN 2026 아트 타이난 (선재갤러리, 타이난, 대만)",
+      "text": "ART TAINAN 2026 台南艺术博览会（Sunjae Gallery，台南）"
+    },
+    {
+      "key": "44th Galleries Art Fair (Migwang Gallery, COEX, Seoul)",
+      "ko": "제44회 화랑미술제 (미광화랑, 코엑스, 서울)",
+      "text": "第44届 Galleries Art Fair（Migwang Gallery，COEX，首尔）"
+    },
+    {
+      "key": "Invitational Two-Person Exhibition (Byeongwonan Gallery, Icheon)",
+      "ko": "2인 초대전 (병원안갤러리, 이천)",
+      "text": "受邀双人展（Byeongwonan Gallery，利川）"
+    },
+    {
+      "key": "PLAS ART SEOUL 2026 (Fandom Us Gallery, COEX, Seoul)",
+      "ko": "조형아트서울 PLAS (팬덤어스 갤러리, 코엑스, 서울)",
+      "text": "PLAS ART SEOUL 2026（Fandom Us Gallery，COEX，首尔）"
+    },
+    {
+      "key": "Mission Nyangpossible — Picture Book Launch Invitational Solo Exhibition (Itrium Gallery, Seoul)",
+      "ko": "〈미션 냥파서블〉 동화책 출간 기념 초대 개인전 (이트리움 갤러리, 서울)",
+      "text": "〈Mission Nyangpossible〉绘本出版纪念受邀个展（Itrium Gallery，首尔）"
+    },
+    {
+      "key": "Invitational Three-Person Exhibition (Art Moon Gallery, Seoul)",
+      "ko": "3인 초대전 (아트문 갤러리, 서울)",
+      "text": "受邀三人展（Art Moon Gallery，首尔）"
+    },
+    {
+      "key": "43rd Galleries Art Fair (Migwang Gallery, COEX, Seoul)",
+      "ko": "제43회 화랑미술제 (미광화랑, 코엑스, 서울)",
+      "text": "第43届 Galleries Art Fair（Migwang Gallery，COEX，首尔）"
+    },
+    {
+      "key": "ARTEXPO New York (New York, USA)",
+      "ko": "ARTEXPO New York (뉴욕, 미국)",
+      "text": "ARTEXPO New York（纽约，美国）"
+    },
+    {
+      "key": "International Art Exhibition in Rome (Rome, Italy)",
+      "ko": "International Art Exhibition in Rome (로마, 이탈리아)",
+      "text": "International Art Exhibition in Rome（罗马，意大利）"
+    },
+    {
+      "key": "World Art Dubai (Dubai, UAE)",
+      "ko": "World Art Dubai (두바이, 아랍에미리트)",
+      "text": "World Art Dubai（迪拜，阿联酋）"
+    },
+    {
+      "key": "Everyone Has a Cat But Me — Essay Book Launch Invitational Solo Exhibition (Fandom Us Gallery, Seoul)",
+      "ko": "〈나만 없어 고양이〉 에세이 출간 기념 초대 개인전 (팬덤어스 갤러리, 서울)",
+      "text": "〈只有我没有猫〉散文集出版纪念受邀个展（Fandom Us Gallery，首尔）"
+    },
+    {
+      "key": "Gwangju Design Biennale 2025 — Media Facade (Gwangju Biennale Hall, Gwangju)",
+      "ko": "2025 광주디자인비엔날레 미디어 파사드 (광주비엔날레 전시관, 광주)",
+      "text": "2025 光州设计双年展 — 媒体立面（光州双年展展馆，光州）"
+    },
+    {
+      "key": "MGM Art Fair (MGM Hotel, Shanghai, China)",
+      "ko": "중국 MGM 아트페어 (MGM 호텔, 상하이, 중국)",
+      "text": "MGM Art Fair（MGM 酒店，上海，中国）"
+    },
+    {
+      "key": "K-Women ART Exhibition (Korea Art Museum, Insadong, Seoul)",
+      "ko": "K-Women ART전 (한국미술관 인사동, 서울)",
+      "text": "K-Women ART 展（韩国美术馆仁寺洞，首尔）"
+    },
+    {
+      "key": "40 Artists Noted by Critics (Gallery ST, Seoul)",
+      "ko": "평론가가 주목하는 작가 40인전 (갤러리ST, 서울)",
+      "text": "评论家瞩目艺术家40人展（Gallery ST，首尔）"
+    },
+    {
+      "key": "THE PARIS ART FAIR 2024 (Paris, France)",
+      "ko": "THE PARIS ART FAIR 2024 (파리, 프랑스)",
+      "text": "THE PARIS ART FAIR 2024（巴黎，法国）"
+    },
+    {
+      "key": "First Moon — Three-Person Opening Exhibition (Art Moon Gallery, Seoul)",
+      "ko": "First Moon 3인 개관전 (아트문 갤러리, 서울)",
+      "text": "First Moon — 三人开馆展（Art Moon Gallery，首尔）"
+    },
+    {
+      "key": "From the Beginning (Hue Gallery, GALA Art Center, New York)",
+      "ko": "From the Beginning (휴갤러리, GALA ART CENTER, 뉴욕)",
+      "text": "From the Beginning（Hue Gallery，GALA Art Center，纽约）"
+    },
+    {
+      "key": "World Art Expo in Seoul (COEX, Seoul)",
+      "ko": "World Art Expo in Seoul (코엑스, 서울)",
+      "text": "World Art Expo in Seoul（COEX，首尔）"
+    },
+    {
+      "key": "(un)fair Milan (Superstudio Maxi, Milan, Italy)",
+      "ko": "(un)fair Milan (Superstudio Maxi, 밀라노, 이탈리아)",
+      "text": "(un)fair Milan（Superstudio Maxi，米兰，意大利）"
+    },
+    {
+      "key": "BAMA Busan Annual Market of Art (BEXCO, Busan)",
+      "ko": "BAMA 부산국제화랑아트페어 (벡스코, 부산)",
+      "text": "BAMA 釜山国际画廊艺术博览会（BEXCO，釜山）"
+    },
+    {
+      "key": "Garden of Art — Invitational Solo Exhibition (Collabo House Dosan, Seoul)",
+      "ko": "〈아트의 정원〉 초대 개인전 (꼴라보하우스 도산, 서울)",
+      "text": "〈艺术花园〉受邀个展（Collabo House 岛山，首尔）"
+    },
+    {
+      "key": "10 Young Artists Selected by Critics (Insa Art Plaza, Seoul)",
+      "ko": "평론가 선정 10인 청년작가 기획전 (인사아트프라자, 서울)",
+      "text": "评论家精选十位青年艺术家策划展（Insa Art Plaza，首尔）"
+    },
+    {
+      "key": "MONACO ART FAIR (Monat Gallery, Monaco)",
+      "ko": "MONACO ART FAIR (Monat gallery, 모나코)",
+      "text": "MONACO ART FAIR（Monat Gallery，摩纳哥）"
+    },
+    {
+      "key": "Creative Bridge — Novosibirsk 2024 (Novosibirsk State Museum, Russia)",
+      "ko": "크리에이티브 브릿지전 노보시비르스크 2024 (노보시비르스크 주립 박물관, 러시아)",
+      "text": "Creative Bridge — Novosibirsk 2024（新西伯利亚州立博物馆，俄罗斯）"
+    },
+    {
+      "key": "Dreaming Cat — Invitational Solo Exhibition (Sinpung Art Museum, Yecheon)",
+      "ko": "〈Dreaming Cat〉 초대 개인전 (신풍미술관, 예천)",
+      "text": "〈Dreaming Cat〉受邀个展（新丰美术馆，醴泉）"
+    },
+    {
+      "key": "Beyond Borders (MEAM Museum, Barcelona, Spain)",
+      "ko": "Beyond Borders전 (MEAM Museum, 스페인)",
+      "text": "Beyond Borders（MEAM 欧洲现代艺术博物馆，巴塞罗那，西班牙）"
+    },
+    {
+      "key": "32nd Anniversary of Korea–China Diplomatic Relations (Weihai Art Museum / Huancui Public Art Museum, China)",
+      "ko": "한중수교 32주년 기념전 (위해시 시립미술관 / 환취 공공 미술관, 중국)",
+      "text": "中韩建交32周年纪念展（威海市美术馆／环翠公共美术馆，中国）"
+    },
+    {
+      "key": "VISION Group Exhibition (Monat Gallery, Spain)",
+      "ko": "VISION 그룹전 (MONAT 갤러리, 스페인)",
+      "text": "VISION 联展（Monat Gallery，西班牙）"
+    },
+    {
+      "key": "New Spring Exhibition — 3 Artists, 3 Colors (ARTFLEX, Lotte Department Store Gangnam, Seoul)",
+      "ko": "New Spring Exhibition 3인 3색전 (ARTFLEX, 롯데백화점 강남점, 서울)",
+      "text": "New Spring Exhibition — 三人三色展（ARTFLEX，乐天百货江南店，首尔）"
+    },
+    {
+      "key": "2nd Art Korea Grand Exhibition (Insa Art Plaza, Seoul)",
+      "ko": "제2회 아트코리아대전 (인사아트프라자, 서울)",
+      "text": "第二届 Art Korea 大展（Insa Art Plaza，首尔）"
+    },
+    {
+      "key": "K-ARTIST PRIZE Winners Exhibition (Gallery ST, Seoul)",
+      "ko": "K-ARTIST PRIZE 수상자전 (갤러리ST, 서울)",
+      "text": "K-ARTIST PRIZE 获奖者展（Gallery ST，首尔）"
+    },
+    {
+      "key": "BRUSSELS ART FAIR 2023 (Brussels Expo, Belgium)",
+      "ko": "BRUSSELS ART FAIR 2023 (Brussels Expo, 벨기에)",
+      "text": "BRUSSELS ART FAIR 2023（Brussels Expo，比利时）"
+    },
+    {
+      "key": "SPECTRUM MIAMI (Miami, USA)",
+      "ko": "SPECTRUM MIAMI (마이애미, 미국)",
+      "text": "SPECTRUM MIAMI（迈阿密，美国）"
+    },
+    {
+      "key": "ASEUM (Park Kyo-eun) is an artist who uses the cat as her own visual language to explore the inner life of people and their attitudes toward life, speaking of the freedom of being and of coexistence.",
+      "ko": "아세움(박교은)은 고양이를 자신만의 조형 언어로 삼아 인간의 내면과 삶의 태도를 탐구하며, 존재의 자유와 공존을 이야기하는 작가입니다.",
+      "text": "ASEUM（朴教恩）以猫作为自己独有的造型语言，探索人的内心与面对生活的态度，讲述存在的自由与共存。"
+    },
+    {
+      "key": "Surreal painting in which the innate happiness of cats meets a warm gaze toward human beings.",
+      "ko": "고양이의 선천적인 행복감과 인간에 대한 따뜻한 시선이 어우러진 초현실적 회화",
+      "text": "猫与生俱来的幸福感，与对人的温暖凝视交融而成的超现实绘画"
+    },
+    {
+      "key": "Kim Jong-geun, art critic",
+      "ko": "김종근 미술평론가",
+      "text": "金钟根，美术评论家"
+    },
+    {
+      "key": "Korea Illustration Exhibition — Special Prize, Korea Illustration Association",
+      "ko": "한국일러스트전 — 한국일러스트협회 특별상",
+      "text": "韩国插画展 — 韩国插画协会特别奖"
+    },
+    {
+      "key": "2nd Art Korea Grand Exhibition — Jury Chair Prize",
+      "ko": "제2회 아트코리아대전 — 심사위원장상",
+      "text": "第二届 Art Korea 大展 — 评审委员长奖"
+    },
+    {
+      "key": "K-ARTIST PRIZE — Special Selection",
+      "ko": "K-ARTIST PRIZE 공모전 — 특선",
+      "text": "K-ARTIST PRIZE — 特选"
+    },
+    {
+      "key": "2nd K-Women ART Painting Competition — Selected",
+      "ko": "제2회 K-Women ART 회화공모전 — 입선",
+      "text": "第二届 K-Women ART 绘画征集展 — 入选"
+    },
+    {
+      "key": "12th GPBA — Commendation, Chair of the National Assembly Culture, Sports and Tourism Committee",
+      "ko": "제12회 GPBA 국회 문화체육관광위원장 표창",
+      "text": "第12届 GPBA — 韩国国会文化体育观光委员长表彰"
+    },
+    {
+      "key": "International Prize, The New Great Masters in New York",
+      "ko": "뉴욕의 새로운 거장들 국제상",
+      "text": "The New Great Masters in New York — 国际奖"
+    },
+    {
+      "key": "7th Indépendant KOREA International Art Festival with CHINA — Press & Culture Award",
+      "ko": "제7회 앙데팡당 KOREA 국제 예술제 with CHINA — 언론문화상",
+      "text": "第七届 Indépendant KOREA 国际艺术节 with CHINA — 媒体文化奖"
+    },
+    {
+      "key": "Art Korea — Grand Prize, Young Artist (Fine Art)",
+      "ko": "아트코리아 미술부문 청년작가 대상",
+      "text": "Art Korea 美术类青年艺术家大奖"
+    },
+    {
+      "key": "The Herald Business · The Korea Herald — Award, Contemporary Artist",
+      "ko": "헤럴드경제·코리아헤럴드 — 현대미술작가 부문 수상",
+      "text": "Herald Business・The Korea Herald — 当代艺术家类获奖"
+    },
+    {
+      "key": "“Everything changes when you look from up high, like a cat” — on Myohan Boundary",
+      "ko": "“고양이처럼 높이 올라가 바라보면 모든 게 달라져” — 개인전 〈묘한 경계〉",
+      "text": "「像猫一样站到高处，一切都会不同」— 个展〈奇妙的边界〉"
+    },
+    {
+      "key": "Young Artist Grand Prize interview — Embracing the anxieties of youth through a cat's eyes",
+      "ko": "청년작가대상 인터뷰 — 고양이의 눈으로, 청년의 불안을 껴안다",
+      "text": "青年艺术家大奖专访 — 以猫的眼睛，拥抱青年的不安"
+    },
+    {
+      "key": "Hwarang Art Fair 2025: Migwang Gallery presents Kim Hong-seok and ASEUM",
+      "ko": "2025 화랑미술제, 미광화랑이 선보인 김홍석·아세움 작가",
+      "text": "Galleries Art Fair 2025 — Migwang Gallery 呈现金洪锡与 ASEUM"
+    },
+    {
+      "key": "Critique by Kim Jong-geun — ASEUM's solo exhibition Myohan Boundary",
+      "ko": "김종근 미술평론가 평론 — 아세움의 〈묘한 경계〉 개인전",
+      "text": "美术评论家金钟根评论 — ASEUM 个展〈奇妙的边界〉"
+    },
+    {
+      "key": "Interview: “A Happy Reverie, Dreamed with Cats”",
+      "ko": "인터뷰 「고양이와 함께 꿈꾸는 행복한 몽상」",
+      "text": "专访〈与猫一同做的幸福梦想〉"
+    },
+    {
+      "key": "Exhibition curated by art critic Kim Jong-geun — commentary on ASEUM",
+      "ko": "김종근 미술평론가 선정 기획전 — 아세움 작품 평",
+      "text": "美术评论家金钟根策划展 — ASEUM 作品评"
+    },
+    {
+      "key": "[Artist in Focus] ASEUM, painter of the black-and-white Dreamer Cat — Jury Chair Prize, 2nd Art Korea Grand Exhibition",
+      "ko": "[미술여행이 주목한 미술人] 黑과 白 몽상가 고양이 작가 아세움 — 제2회 아트코리아미술대전 심사위원장상 수상",
+      "text": "［焦点艺术家］描绘黑与白「梦想家猫」的 ASEUM — 第二届 Art Korea 大展评审委员长奖"
+    },
+    {
+      "key": "Written by Hong Yujin, illustrated by ASEUM.",
+      "ko": "홍유진 글 · 아세움 그림",
+      "text": "文：洪有珍／图：ASEUM"
+    },
+    {
+      "key": "Everyone Has a Cat But Me",
+      "ko": "나만 없어 고양이",
+      "text": "只有我没有猫"
+    },
+    {
+      "key": "Essays on what cats taught the artist about living.",
+      "ko": "고양이에게서 배운 삶의 태도를 담은 에세이집.",
+      "text": "记录从猫身上学到的生活态度的散文集。"
+    },
+    {
+      "key": "Not Cancer, but Knowing: We Chose Hope",
+      "ko": "암이 아닌 앎. 우리는 희망을 선택했다",
+      "text": "不是癌，而是「知」— 我们选择了希望"
+    },
+    {
+      "key": "CAN DREAM X ASEUM · co-author.",
+      "ko": "CAN DREAM X ASEUM · 저자로 참여.",
+      "text": "CAN DREAM × ASEUM・共同作者"
+    },
+    {
+      "key": "Gwangju Design Biennale media facade, 2025",
+      "ko": "광주디자인비엔날레 미디어 파사드, 2025",
+      "text": "光州设计双年展媒体立面，2025"
+    },
+    {
+      "key": "ON:RE, three-sided video",
+      "ko": "ON:RE 3면 영상",
+      "text": "ON:RE 三面影像"
+    },
+    {
+      "key": "Media facade, 2025",
+      "ko": "미디어 파사드, 2025",
+      "text": "媒体立面，2025"
+    },
+    {
+      "key": "Desert & Cat V1",
+      "ko": "사막과 고양이 V1",
+      "text": "沙漠与猫 V1"
+    },
+    {
+      "key": "Desert & Cat V2",
+      "ko": "사막과 고양이 V2",
+      "text": "沙漠与猫 V2"
+    },
+    {
+      "key": "Video art, 2023",
+      "ko": "영상 작업, 2023",
+      "text": "影像作品，2023"
+    },
+    {
+      "key": "Media art in space",
+      "ko": "미디어 아트 공간 적용",
+      "text": "空间中的媒体艺术"
+    },
+    {
+      "key": "Application",
+      "ko": "공간 적용 시뮬레이션",
+      "text": "空间应用模拟"
+    },
+    {
+      "key": "Art phone cases",
+      "ko": "아트 휴대폰 케이스",
+      "text": "艺术手机壳"
+    },
+    {
+      "key": "ASEUM goods",
+      "ko": "아세움 굿즈",
+      "text": "ASEUM 周边商品"
+    },
+    {
+      "key": "Street cat awareness campaign",
+      "ko": "길고양이 인식개선 캠페인",
+      "text": "流浪猫友善意识推广活动"
+    },
+    {
+      "key": "Sticker photo app artwork",
+      "ko": "스티커 사진 앱 아트워크",
+      "text": "大头贴 App 艺术创作"
+    },
+    {
+      "key": "Collaboration photo frames",
+      "ko": "콜라보 포토 프레임",
+      "text": "联名相框"
+    },
+    {
+      "key": "ART EFFECT, cover",
+      "ko": "ART EFFECT 표지",
+      "text": "ART EFFECT 封面"
+    },
+    {
+      "key": "August 2024",
+      "ko": "2024년 8월호",
+      "text": "2024年8月号"
+    },
+    {
+      "key": "Yaongi Newspaper, cover",
+      "ko": "야옹이신문 표지",
+      "text": "《喵喵新闻》封面"
+    },
+    {
+      "key": "Yaongi Newspaper cover exhibition",
+      "ko": "야옹이신문 표지 전시회",
+      "text": "《喵喵新闻》封面展"
+    },
+    {
+      "key": "Artist interview",
+      "ko": "아세움 작가 인터뷰",
+      "text": "艺术家专访"
+    },
+    {
+      "key": "To me, the cat is another way of looking at life.\n\nIn the dark moments of my life, cats offered deep comfort and insight through the smallest gestures. Their way of being fully present, of keeping themselves within relationships, of living flexibly by their own rhythm, led me to look at human life anew.\n\nThe cats in my paintings reflect the many emotions and inner lives of people, capturing the modern self living between reality and ideals. For those of us who keep shaping ourselves under the gaze of others and the standards of society, the cat's life, true to its own nature, shows another possibility of living.\n\nTo look at the familiar as if it were strange, to question what we have taken for granted, and to see life with a more flexible eye — this has long been the ground of thought behind my work.\n\nBeginning as my own portrait and growing into a self-portrait of modern people, the cat now carries its story beyond the inner self, into the world we share.\n\nWe live in the same world, yet not every being experiences the same world. In looking at freedom and safety, solitude and connection, and each one's own happiness, I think about the relationships formed between different beings and the boundaries that lie between them.\n\nWhat I want to paint is not a world without difference, but a world where difference does not become a boundary — a world where different beings live together without losing what makes each of them unique, and where simply existing can be enough.\n\nA painting may resemble reality, but it can also hold what reality has not yet been able to embrace.\n\nThrough the cat, I paint that possibility.",
+      "ko": "고양이는 나에게 삶을 바라보는 또 하나의 시선이다.\n\n삶의 어두운 순간에 마주한 고양이는 작은 몸짓만으로 깊은 위로와 깨달음을 전해주었다. 순간에 충실하고, 관계 속에서도 자신을 잃지 않으며, 자신만의 리듬으로 살아가는 유연한 태도는 인간의 삶을 다시 들여다보는 계기가 되었다.\n\n나의 그림 속 고양이는 인간의 다양한 감정과 내면을 비추며, 현실과 이상 사이에서 살아가는 현대인의 모습을 담아낸다. 타인의 시선과 사회적 기준 속에서 끊임없이 자신을 만들어가는 우리에게 고양이의 본연에 충실한 삶은 또 다른 삶의 가능성을 보여준다.\n\n익숙한 것을 낯설게 바라보고, 당연하게 여겨온 것들에 질문을 던지며, 삶을 조금 더 유연한 시선으로 바라보는 것. 그것은 오랜 시간 나의 작업을 이끌어온 사유의 바탕이다.\n\n나의 초상에서 시작해 현대인의 자화상으로 이어진 고양이는 이제 인간의 내면을 넘어 우리가 함께 살아가는 세계로 그 이야기를 넓혀가고 있다.\n\n같은 세계를 살아가지만 모든 존재가 같은 세계를 경험하는 것은 아니다. 자유와 안전, 고독과 관계, 저마다의 행복을 바라보는 과정에서 서로 다른 존재들이 맺는 관계와 그 사이에 놓인 경계에 대해 생각한다.\n\n내가 그리고자 하는 것은 차이가 없는 세계가 아니라, 차이가 경계가 되지 않는 세계이다. 서로 다른 존재가 각자의 고유함을 잃지 않고 공존하며, 존재하는 것만으로도 충분할 수 있는 세계이다.\n\n그림은 현실을 닮을 수도 있지만, 현실이 아직 품지 못한 모습을 담아낼 수도 있다.\n\n나는 고양이를 통해 그 가능성을 그린다.",
+      "text": "对我而言，猫是凝视生命的另一种目光。\n\n在人生最黑暗的时刻遇见的猫，只凭细微的举动，便给了我深深的安慰与领悟。专注于当下、在关系之中也不失去自己、依循自己的节奏柔软地生活——这样的姿态，让我重新审视人的生命。\n\n我画中的猫，映照出人的种种情感与内心，描绘在现实与理想之间生活的现代人。对于在他人的目光与社会标准中不断塑造自己的我们而言，忠于本性而活的猫，展现了另一种生活的可能。\n\n以陌生的眼光看待熟悉的事物，向习以为常的一切提出疑问，用更柔软的目光看待生命——这是长久以来引领我创作的思考基础。\n\n从我自己的肖像出发，延伸为现代人的自画像的猫，如今正越过人的内心，将故事扩展到我们共同生活的世界。\n\n我们生活在同一个世界，但并非所有存在都经历着同一个世界。在凝视自由与安全、孤独与联结、以及各自的幸福时，我思考着不同存在之间建立的关系，以及横亘其间的边界。\n\n我想描绘的，不是没有差异的世界，而是差异不再成为边界的世界——不同的存在都不失去各自的独特，彼此共存，而仅仅是存在本身就已足够的世界。\n\n绘画可以与现实相似，也可以承载现实尚未能拥抱的样貌。\n\n我通过猫，描绘这样的可能。"
+    }
+  ]
+}

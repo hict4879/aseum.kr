@@ -338,3 +338,10 @@ collections:
             fields:
               - { label: 이름, name: label, widget: string, hint: "예: Blog" }
               - { label: 주소, name: url, widget: string }
+  - name: i18n
+    label: 번역 (일본어 · 중국어)
+    description: "영어 원문을 기준으로 한 번역문이에요. '번역' 칸만 고치세요. 번역이 비어 있으면 홈페이지에 영어로 보여요. 작품 제목은 시리즈 이름 번역이 있으면 자동으로 번역돼요 (예: 猫為自然 8)."
+    files:
+      - { label: 日本語 (일본어), name: ja, file: content/i18n/ja.json, fields: [ { label: 언어, name: language, widget: hidden }, { label: 번역 목록, name: entries, widget: list, summary: "{{fields.text}}", collapsed: true, fields: [ { label: "영어 원문 (기준 · 수정하지 마세요)", name: key, widget: text }, { label: "한국어 (참고용)", name: ko, widget: text, required: false }, { label: 번역, name: text, widget: text, required: false } ] } ] }
+      - { label: 繁體中文 (중국어 번체), name: zh-Hant, file: content/i18n/zh-Hant.json, fields: [ { label: 언어, name: language, widget: hidden }, { label: 번역 목록, name: entries, widget: list, summary: "{{fields.text}}", collapsed: true, fields: [ { label: "영어 원문 (기준 · 수정하지 마세요)", name: key, widget: text }, { label: "한국어 (참고용)", name: ko, widget: text, required: false }, { label: 번역, name: text, widget: text, required: false } ] } ] }
+      - { label: 简体中文 (중국어 간체), name: zh-Hans, file: content/i18n/zh-Hans.json, fields: [ { label: 언어, name: language, widget: hidden }, { label: 번역 목록, name: entries, widget: list, summary: "{{fields.text}}", collapsed: true, fields: [ { label: "영어 원문 (기준 · 수정하지 마세요)", name: key, widget: text }, { label: "한국어 (참고용)", name: ko, widget: text, required: false }, { label: 번역, name: text, widget: text, required: false } ] } ] }
