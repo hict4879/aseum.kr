@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "평론가가 주목하는 작가 40인전 (갤러리ST, 서울)",
   "text_en": "40 Artists Noted by Critics (Gallery ST, Seoul)",
-  "order": 20
+  "order": 20,
+  "selected": true
 }

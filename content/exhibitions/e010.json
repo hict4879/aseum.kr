@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "3인 초대전 (아트문 갤러리, 서울)",
   "text_en": "Invitational Three-Person Exhibition (Art Moon Gallery, Seoul)",
-  "order": 1
+  "order": 1,
+  "selected": true
 }

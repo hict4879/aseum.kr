@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "스타 3인전, MOM × ASEUM 기부전시 공동 기획 (마포문화원 갤러리, 서울)",
   "text_en": "Star Three-Person Exhibition — MOM × ASEUM Charity Exhibition, co-curated (Mapo Cultural Center Gallery, Seoul)",
-  "order": 15
+  "order": 15,
+  "selected": true
 }

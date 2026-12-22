@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "New Spring Exhibition 3인 3색전 (ARTFLEX, 롯데백화점 강남점, 서울)",
   "text_en": "New Spring Exhibition — 3 Artists, 3 Colors (ARTFLEX, Lotte Department Store Gangnam, Seoul)",
-  "order": 16
+  "order": 16,
+  "selected": true
 }
