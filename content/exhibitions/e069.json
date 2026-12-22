@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "MONAT GALLERY전 (Monat gallery, 스페인)",
   "text_en": "MONAT GALLERY Exhibition (Monat Gallery, Spain)",
-  "order": 0
+  "order": 0,
+  "selected": true
 }

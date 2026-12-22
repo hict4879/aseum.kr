@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "애니멀 단체전 (인사 마루아트센터, 서울)",
   "text_en": "Animal Group Exhibition (Insa Maru Art Center, Seoul)",
-  "order": 5
+  "order": 5,
+  "selected": true
 }

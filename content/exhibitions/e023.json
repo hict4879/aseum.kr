@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "롱파취화 6인전 (E&L 갤러리, 서울)",
   "text_en": "Longpa Chwihwa Six-Person Exhibition (E&L Gallery, Seoul)",
-  "order": 6
+  "order": 6,
+  "selected": true
 }
