@@ -128,14 +128,6 @@
     },
     {
       "year": 2024,
-      "outlet_ko": "ART EFFECT",
-      "outlet_en": "ART EFFECT",
-      "title_ko": "8월호 표지 및 작가 인터뷰",
-      "title_en": "August issue — cover and artist interview",
-      "url": ""
-    },
-    {
-      "year": 2024,
       "outlet_ko": "뉴스인",
       "outlet_en": "Newsin",
       "title_ko": "아트문 갤러리 개관전 출품 — 김종근 평",
@@ -149,6 +141,22 @@
       "title_ko": "[볼만한 전시] 아트문 개관전 — 현대인의 얼굴을 고양이에 은유화시킨 자화상",
       "title_en": "[Worth Seeing] Art Moon opening — self-portraits of modern faces as cats",
       "url": "http://www.misulin.co.kr/news/articleView.html?idxno=2551"
+    },
+    {
+      "year": 2026,
+      "outlet_ko": "아트코리아방송",
+      "outlet_en": "Art Korea TV",
+      "title_ko": "청년작가대상 인터뷰 — 고양이의 눈으로, 청년의 불안을 껴안다",
+      "title_en": "Young Artist Grand Prize interview — Embracing the anxieties of youth through a cat's eyes",
+      "url": "https://www.artkoreatv.com/news/articleView.html?idxno=101376"
+    },
+    {
+      "year": 2025,
+      "outlet_ko": "뉴스케이 피플",
+      "outlet_en": "NewsK People",
+      "title_ko": "인터뷰 「고양이와 함께 꿈꾸는 행복한 몽상」",
+      "title_en": "Interview: “A Happy Reverie, Dreamed with Cats”",
+      "url": "https://newsk.net/people/?bmode=view&idx=166942829"
     }
   ]
 }
