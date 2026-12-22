@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "ECHOES OF SNAKE전 (DH리조트 후광갤러리, 예산)",
   "text_en": "ECHOES OF SNAKE (DH Resort Hugwang Gallery, Yesan)",
-  "order": 16
+  "order": 16,
+  "selected": true
 }

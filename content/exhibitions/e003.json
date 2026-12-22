@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "소노펫전 (퍼블릭 갤러리, 홍천)",
   "text_en": "Sonopet Exhibition (Public Gallery, Hongcheon)",
-  "order": 8
+  "order": 8,
+  "selected": true
 }
