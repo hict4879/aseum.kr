@@ -298,6 +298,30 @@ collections:
               - { label: 연도, name: year, widget: number, value_type: int }
               - { label: 내용 (한글), name: text_ko, widget: string }
               - { label: 내용 (영어), name: text_en, widget: string, required: false }
+          - label: 평론 (작가 소개 페이지에 인용문으로 표시)
+            name: critique
+            widget: list
+            required: false
+            fields:
+              - { label: 연도, name: year, widget: number, value_type: int }
+              - { label: 인용문 (한글), name: quote_ko, widget: text }
+              - { label: 인용문 (영어), name: quote_en, widget: text, required: false }
+              - { label: 평론가 (한글), name: author_ko, widget: string }
+              - { label: 평론가 (영어), name: author_en, widget: string, required: false }
+              - { label: 글 제목·출처 (한글), name: source_ko, widget: string, required: false }
+              - { label: 글 제목·출처 (영어), name: source_en, widget: string, required: false }
+              - { label: 원문 링크, name: url, widget: string, required: false }
+          - label: 언론 · 출판 (전시 이력 페이지에 표시)
+            name: press
+            widget: list
+            required: false
+            fields:
+              - { label: 연도, name: year, widget: number, value_type: int }
+              - { label: 매체 (한글), name: outlet_ko, widget: string }
+              - { label: 매체 (영어), name: outlet_en, widget: string, required: false }
+              - { label: 제목 (한글), name: title_ko, widget: string }
+              - { label: 제목 (영어), name: title_en, widget: string, required: false }
+              - { label: 기사 링크, name: url, widget: string, required: false }
           - { label: 이력서 PDF (한국어), name: cv_ko, widget: file, required: false, hint: "올리면 작가 소개 페이지에 다운로드 버튼이 생겨요." }
           - { label: 이력서 PDF (영어), name: cv_en, widget: file, required: false }
       - label: 연락처 · SNS 링크

@@ -52,5 +52,103 @@
     }
   ],
   "cv_ko": "/cv/ASEUM_CV_KO.pdf",
-  "cv_en": "/cv/ASEUM_CV_EN.pdf"
+  "cv_en": "/cv/ASEUM_CV_EN.pdf",
+  "critique": [
+    {
+      "year": 2026,
+      "quote_ko": "아세움은 산맥의 경계를 묘한 경계로 전이시키는 양식을 구축하고 있다. 바로 이것으로 아세움은 고양이와 풍경을 조화롭게 확장시키는 새로운 세계를 향하고 있다.",
+      "quote_en": "ASEUM has built a style that turns the edges of mountain ranges into a curious boundary — and through it, she moves toward a new world in which cats and landscape expand in harmony.",
+      "source_ko": "「고양이, 몽상과 경계의 세계에 서다」, 개인전 〈묘한 경계〉 평론",
+      "source_en": "“The Cat, Standing in a World of Reverie and Boundaries,” on the solo exhibition Myohan Boundary",
+      "url": "http://www.morningfocus.net/news/articleView.html?idxno=5993",
+      "author_ko": "김종근 미술평론가",
+      "author_en": "Kim Jong-geun, art critic"
+    },
+    {
+      "year": 2025,
+      "quote_ko": "고양이의 선천적인 행복감과 인간에 대한 따뜻한 시선이 어우러진 초현실적 회화",
+      "quote_en": "Surreal painting in which the innate happiness of cats meets a warm gaze toward human beings.",
+      "source_ko": "2025 화랑미술제 출품작에 대하여",
+      "source_en": "On the works shown at Hwarang Art Fair 2025",
+      "url": "https://www.artkoreatv.com/news/articleView.html?idxno=97173",
+      "author_ko": "김종근 미술평론가",
+      "author_en": "Kim Jong-geun, art critic"
+    },
+    {
+      "year": 2024,
+      "quote_ko": "아세움은 작가 자신의 초상과 현대인의 얼굴을 고양이에 은유화시킨다.",
+      "quote_en": "ASEUM turns her own portrait, and the faces of people today, into metaphors embodied by cats.",
+      "source_ko": "아트문 갤러리 개관전에 대하여",
+      "source_en": "On the opening exhibition of Art Moon Gallery",
+      "url": "https://www.newsin.co.kr/news/articleView.html?idxno=119247",
+      "author_ko": "김종근 미술평론가",
+      "author_en": "Kim Jong-geun, art critic"
+    }
+  ],
+  "press": [
+    {
+      "year": 2026,
+      "outlet_ko": "퍼블릭뉴스통신",
+      "outlet_en": "Public News Network",
+      "title_ko": "「박, 고양이」, 화랑미술제서 관람객 시선 사로잡아",
+      "title_en": "“Bak, Cat” draws attention at Hwarang Art Fair",
+      "url": "http://www.ttlnews.com/news/articleView.html?idxno=3100470"
+    },
+    {
+      "year": 2026,
+      "outlet_ko": "모닝포커스",
+      "outlet_en": "Morning Focus",
+      "title_ko": "김종근 평론 「고양이, 몽상과 경계의 세계에 서다」",
+      "title_en": "Critique by Kim Jong-geun: “The Cat, Standing in a World of Reverie and Boundaries”",
+      "url": "http://www.morningfocus.net/news/articleView.html?idxno=5993"
+    },
+    {
+      "year": 2026,
+      "outlet_ko": "미술여행신문",
+      "outlet_en": "Misul Yeohaeng",
+      "title_ko": "[추천 전시] 아세움 개인전 〈묘한 경계〉",
+      "title_en": "[Recommended] ASEUM solo exhibition Myohan Boundary",
+      "url": "http://www.misulin.co.kr/news/articleView.html?idxno=4380"
+    },
+    {
+      "year": 2026,
+      "outlet_ko": "데일리한국",
+      "outlet_en": "Daily Hankook",
+      "title_ko": "“고양이처럼 높이 올라가 바라보면 모든 게 달라져” — 개인전 〈묘한 경계〉",
+      "title_en": "“Everything changes when you look from up high, like a cat” — on Myohan Boundary",
+      "url": "https://daily.hankooki.com/news/articleView.html?idxno=1318290"
+    },
+    {
+      "year": 2025,
+      "outlet_ko": "아트코리아방송",
+      "outlet_en": "Art Korea TV",
+      "title_ko": "2025 화랑미술제, 미광화랑이 선보인 김홍석·아세움 작가",
+      "title_en": "Hwarang Art Fair 2025: Migwang Gallery presents Kim Hong-seok and ASEUM",
+      "url": "https://www.artkoreatv.com/news/articleView.html?idxno=97173"
+    },
+    {
+      "year": 2024,
+      "outlet_ko": "ART EFFECT",
+      "outlet_en": "ART EFFECT",
+      "title_ko": "8월호 표지 및 작가 인터뷰",
+      "title_en": "August issue — cover and artist interview",
+      "url": ""
+    },
+    {
+      "year": 2024,
+      "outlet_ko": "뉴스인",
+      "outlet_en": "Newsin",
+      "title_ko": "아트문 갤러리 개관전 출품 — 김종근 평",
+      "title_en": "Art Moon Gallery opening exhibition, with comments by Kim Jong-geun",
+      "url": "https://www.newsin.co.kr/news/articleView.html?idxno=119247"
+    },
+    {
+      "year": 2024,
+      "outlet_ko": "미술여행신문",
+      "outlet_en": "Misul Yeohaeng",
+      "title_ko": "[볼만한 전시] 아트문 개관전 — 현대인의 얼굴을 고양이에 은유화시킨 자화상",
+      "title_en": "[Worth Seeing] Art Moon opening — self-portraits of modern faces as cats",
+      "url": "http://www.misulin.co.kr/news/articleView.html?idxno=2551"
+    }
+  ]
 }
