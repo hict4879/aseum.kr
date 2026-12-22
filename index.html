@@ -710,7 +710,7 @@ function renderAbout(){const a=S.about||{};
 function renderEx(){
   let ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
   if(ex.some(e=>e.sel))ex=ex.filter(e=>e.sel);
-  const G=[['solo','Solo Exhibitions','개인전'],['group','Group Exhibitions','단체전'],['fair','Art Fairs','아트페어'],['other','Projects & Talks','프로젝트 · 강연']];
+  const G=[['solo','Solo Exhibitions','개인전'],['group','Group Exhibitions','단체전'],['fair','Art Fairs','아트페어'],['other','Projects','프로젝트']];
   $('exl').innerHTML=G.map(([k,en,ko])=>{const l=ex.filter(e=>(['solo','group','fair','other'].includes(e.kind)?e.kind:'group')===k);if(!l.length)return'';let py=null;
     return `<div class="cvs"><h2>${esc(T(en,ko))}</h2><ul>${l.map(e=>{const y=e.y!==py?e.y:'';py=e.y;return `<li${y?' class="ny"':''}><b>${esc(y)}</b><span>${esc(T(e.en,e.ko))}</span></li>`}).join('')}</ul></div>`}).join('');
 }
