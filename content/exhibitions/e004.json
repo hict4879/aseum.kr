@@ -3,5 +3,6 @@
   "kind": "fair",
   "text_ko": "ART TAINAN 2026 아트 타이난 (선재갤러리, 타이난, 대만)",
   "text_en": "ART TAINAN 2026 (Sunjae Gallery, Tainan, Taiwan)",
-  "order": 7
+  "order": 7,
+  "selected": true
 }

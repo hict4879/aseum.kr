@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "크리에이티브 브릿지전 노보시비르스크 2024 (노보시비르스크 주립 박물관, 러시아)",
   "text_en": "Creative Bridge — Novosibirsk 2024 (Novosibirsk State Museum, Russia)",
-  "order": 9
+  "order": 9,
+  "selected": true
 }

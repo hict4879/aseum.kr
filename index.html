@@ -82,6 +82,16 @@ html[data-lang=ko] .nw .st0{letter-spacing:.02em;font-size:11px}
 #about .aintro{max-width:720px;font-size:15px;line-height:1.9;margin:6px 0 36px;color:#444;word-break:keep-all}
 #about .aintro:empty{display:none}
 @media(max-width:760px){#about .aintro{font-size:14.5px;margin-bottom:28px}}
+.cvnote{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:4px 0 6px}
+html[data-lang=ko] .cvnote{letter-spacing:.02em;font-size:12.5px}
+.fullcv{margin:56px 0 8px;padding-top:28px;border-top:1px solid var(--line)}
+.fullcv p{font-size:13px;color:var(--mute);margin:0 0 16px}
+.fcb{display:flex;flex-wrap:wrap;gap:10px}
+.fcb a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--ink);font-size:13px;color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.fcb a::after{content:"↓";font-size:12px}
+.fcb a:first-child{background:var(--ink);color:var(--bg)}
+.fcb a:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.fcb a{flex:1 1 100%;justify-content:center}}
 .cvdl a{display:inline-flex;align-items:center;min-height:40px;margin-right:18px;font-size:12px;letter-spacing:.06em;color:var(--ink);text-underline-offset:4px}
 .pcard{display:block}
 .pc .pv{position:relative;display:block;width:100%;border:0;padding:0;background:var(--soft);cursor:pointer}
@@ -307,7 +317,10 @@ html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
     <div class="selg" id="selg"></div>
     <h2 class="selh"><span lang="en">All exhibitions</span><span lang="ko">전체 전시 이력</span></h2>
   </div>
+  <p class="cvnote"><span lang="en">Selected CV</span><span lang="ko">주요 이력</span></p>
   <div id="exl"></div>
+  <div class="fullcv"><p><span lang="en">For a complete list of exhibitions and activities, download the full CV.</span><span lang="ko">전체 전시 및 활동 이력은 Full CV에서 확인하실 수 있습니다.</span></p>
+    <div class="fcb"><a href="/cv/ASEUM_CV_KO.pdf" target="_blank" rel="noopener"><span lang="en">Full CV · Korean (PDF)</span><span lang="ko">Full CV · 한국어 (PDF)</span></a><a href="/cv/ASEUM_CV_EN.pdf" target="_blank" rel="noopener"><span lang="en">Full CV · English (PDF)</span><span lang="ko">Full CV · 영문 (PDF)</span></a></div></div>
   <div id="newswrap" hidden><div class="cvs"><h2><span lang="en">News</span><span lang="ko">소식</span></h2><ul class="news" id="newsl"></ul></div></div>
 </div></section>
 
@@ -682,7 +695,8 @@ function renderAbout(){const a=S.about||{};
   const em=(S.links&&S.links.email)||MAIL;$('mlink').textContent=em;$('mlink').href='mailto:'+em;$('mwrite').href='mailto:'+em;
 }
 function renderEx(){
-  const ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
+  let ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
+  if(ex.some(e=>e.sel))ex=ex.filter(e=>e.sel);
   const G=[['solo','Solo Exhibitions','개인전'],['group','Group Exhibitions','단체전'],['fair','Art Fairs','아트페어'],['other','Projects & Talks','프로젝트 · 강연']];
   $('exl').innerHTML=G.map(([k,en,ko])=>{const l=ex.filter(e=>(['solo','group','fair','other'].includes(e.kind)?e.kind:'group')===k);if(!l.length)return'';let py=null;
     return `<div class="cvs"><h2>${esc(T(en,ko))}</h2><ul>${l.map(e=>{const y=e.y!==py?e.y:'';py=e.y;return `<li${y?' class="ny"':''}><b>${esc(y)}</b><span>${esc(T(e.en,e.ko))}</span></li>`}).join('')}</ul></div>`}).join('');
@@ -722,7 +736,7 @@ $$('.lg button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{lo
 fetch('/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   S.series=(d.series||[]).map(s=>({id:s.id,en:s.name_en,ko:s.name_ko,cover:s.cover||'',order:+s.order||0,note_en:s.note_en||'',note_ko:s.note_ko||''}));
   S.works=(d.works||[]).map(w=>({id:w.id,s:w.series,en:w.title_en,ko:w.title_ko,y:w.year,sz:w.size_ko,szen:w.size_en,m:w.medium,img:w.image,order:w.order??999,hidden:!!w.hidden,inq:w.inquire!==false,gal:w.gallery_url||'',galen:w.gallery_label_en||'',galko:w.gallery_label_ko||'',alten:w.alt_en||'',altko:w.alt_ko||''}));
-  S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,kind:e.kind||'group',order:+e.order||0}));
+  S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,kind:e.kind||'group',order:+e.order||0,sel:!!e.selected}));
   S.sel=d.selected||[];
   S.photo=d.home&&d.home.photo||null;
   S.now=d.now||[];S.news=d.news||[];S.projects=d.projects||[];S.books=d.books||[];S.home=d.home||{};S.about=d.about||{};S.links=d.links||{};

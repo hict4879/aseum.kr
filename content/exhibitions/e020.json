@@ -3,5 +3,6 @@
   "kind": "fair",
   "text_ko": "ARTEXPO New York (뉴욕, 미국)",
   "text_en": "ARTEXPO New York (New York, USA)",
-  "order": 9
+  "order": 9,
+  "selected": true
 }

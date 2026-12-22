@@ -3,5 +3,6 @@
   "kind": "solo",
   "text_ko": "〈아트의 정원〉 초대 개인전 (꼴라보하우스 도산, 서울)",
   "text_en": "Garden of Art — Invitational Solo Exhibition (Collabo House Dosan, Seoul)",
-  "order": 13
+  "order": 13,
+  "selected": true
 }

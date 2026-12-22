@@ -3,5 +3,6 @@
   "kind": "solo",
   "text_ko": "〈미션 냥파서블〉 동화책 출간 기념 초대 개인전 (이트리움 갤러리, 서울)",
   "text_en": "Mission Nyangpossible — Picture Book Launch Invitational Solo Exhibition (Itrium Gallery, Seoul)",
-  "order": 2
+  "order": 2,
+  "selected": true
 }

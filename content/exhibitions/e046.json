@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "한중수교 32주년 기념전 (위해시 시립미술관 / 환취 공공 미술관, 중국)",
   "text_en": "32nd Anniversary of Korea–China Diplomatic Relations (Weihai Art Museum / Huancui Public Art Museum, China)",
-  "order": 6
+  "order": 6,
+  "selected": true
 }

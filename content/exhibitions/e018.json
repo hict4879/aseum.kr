@@ -3,5 +3,6 @@
   "kind": "fair",
   "text_ko": "제43회 화랑미술제 (미광화랑, 코엑스, 서울)",
   "text_en": "43rd Hwarang Art Fair (Migwang Gallery, COEX, Seoul)",
-  "order": 11
+  "order": 11,
+  "selected": true
 }
