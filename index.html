@@ -694,7 +694,7 @@ function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.
 function renderAbout(){const a=S.about||{};
   const cr=(a.critique||[]).filter(c=>c&&(c.quote_ko||c.quote_en));$('crit').hidden=!cr.length;
   $('critl').innerHTML=cr.map(c=>`<figure class="cq"><blockquote>“${esc(T(c.quote_en,c.quote_ko))}”</blockquote><figcaption><b>${esc(T(c.author_en,c.author_ko))}</b>${(T(c.source_en,c.source_ko)||c.year)?`<span>${esc(T(c.source_en,c.source_ko))}${c.year?', '+esc(c.year):''}</span>`:''}${safeHref(c.url)?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${T('Read full text','원문 보기')} ↗</a>`:''}</figcaption></figure>`).join('');
-  const pr=(a.press||[]).filter(x=>x&&(x.title_ko||x.title_en)).sort((x,y)=>(+y.year||0)-(+x.year||0));$('presswrap').hidden=!pr.length;let pyy=null;
+  const pr=(a.press||[]).filter(x=>x&&(x.title_ko||x.title_en));$('presswrap').hidden=!pr.length;let pyy=null;
   $('prsl').innerHTML=pr.map(x=>{const tt=`${esc(T(x.title_en,x.title_ko))}`;const src=`<small>${esc(T(x.outlet_en,x.outlet_ko))}${x.year?', '+esc(x.year):''}</small>`;return `<li><span>${safeHref(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${tt} ↗</a>`:tt}${src}</span></li>`}).join('');
   if(okUrl(a.photo))$('aimg').src=imgAt(a.photo,900);
   $('aintro').textContent=T(a.intro_en,a.intro_ko)||'';

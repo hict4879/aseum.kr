@@ -67,14 +67,6 @@
   "press": [
     {
       "year": 2026,
-      "outlet_ko": "파이낸셜뉴스",
-      "outlet_en": "The Financial News",
-      "title_ko": "김종근 미술평론가 평론 — 아세움의 〈묘한 경계〉 개인전",
-      "title_en": "Critique by Kim Jong-geun — ASEUM's solo exhibition Myohan Boundary",
-      "url": "https://m.news.nate.com/view/20260116n31710"
-    },
-    {
-      "year": 2026,
       "outlet_ko": "데일리한국",
       "outlet_en": "Daily Hankook",
       "title_ko": "“고양이처럼 높이 올라가 바라보면 모든 게 달라져” — 개인전 〈묘한 경계〉",
@@ -96,6 +88,14 @@
       "title_ko": "2025 화랑미술제, 미광화랑이 선보인 김홍석·아세움 작가",
       "title_en": "Hwarang Art Fair 2025: Migwang Gallery presents Kim Hong-seok and ASEUM",
       "url": "https://www.artkoreatv.com/news/articleView.html?idxno=97173"
+    },
+    {
+      "year": 2026,
+      "outlet_ko": "파이낸셜뉴스",
+      "outlet_en": "The Financial News",
+      "title_ko": "김종근 미술평론가 평론 — 아세움의 〈묘한 경계〉 개인전",
+      "title_en": "Critique by Kim Jong-geun — ASEUM's solo exhibition Myohan Boundary",
+      "url": "https://m.news.nate.com/view/20260116n31710"
     },
     {
       "year": 2025,
