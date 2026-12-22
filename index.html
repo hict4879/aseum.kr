@@ -250,6 +250,14 @@ nav a[aria-current=page]{color:var(--mute)}
 
 <!-- PROJECTS -->
 <style>
+.pz{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pz img{transition:opacity .2s}.pz:hover img{opacity:.88}
+#pjv{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;cursor:zoom-out}
+#pjv[hidden]{display:none}
+#pjv figure{margin:0;max-width:1200px;width:100%;text-align:center}
+#pjv img{max-width:100%;max-height:78vh;object-fit:contain;margin:0 auto}
+#pjv figcaption{margin-top:16px;cursor:default}#pjv b{display:block;font-size:15px}#pjv small{color:var(--mute);font-size:13px}
+.pjx{position:absolute;top:12px;right:16px;font-size:30px;line-height:1;background:none;border:0;cursor:pointer;color:var(--ink)}
 .pj h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:40px 0 14px;color:var(--mute)}
 html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:13px}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
@@ -264,6 +272,8 @@ html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:13px}
   <h1 class="ttl"><span lang="en">Projects</span><span lang="ko">프로젝트</span></h1>
   <div id="pjl"></div>
 </div></section>
+<div id="pjv" hidden role="dialog" aria-modal="true"><button class="pjx" aria-label="Close">×</button><figure><img alt=""><figcaption><b></b><small></small></figcaption></figure></div>
+
 
 <!-- EXHIBITIONS -->
 <style>
@@ -641,10 +651,15 @@ function renderProjects(){
       let m='';
       if(okUrl(x.image)&&yt)m=`<button class="pv" data-yt="${yt}" aria-label="${T('Play video','영상 재생')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
       else if(yt)m=`<div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${t}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
-      else if(okUrl(x.image))m=`<img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy">`;
+      else if(okUrl(x.image))m=`<button class="pz" data-src="${esc(imgAt(x.image,1600))}" data-t="${t}" data-s="${esc(T(x.sub_en,x.sub_ko))}" aria-label="${T('View larger','크게 보기')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
       const tx=T(x.text_en,x.text_ko);
       return `<div class="pc"${c==='video'?' style="max-width:720px"':''}>${m}<b>${t}</b><small>${esc(T(x.sub_en,x.sub_ko))}</small>${tx?`<p>${esc(tx)}</p>`:''}${safeHref(x.link)?`<a class="tl" href="${esc(x.link)}" target="_blank" rel="noopener">${T('More','더 보기')} ↗</a>`:''}</div>`}).join('')}</div>`}).join('');
 }
+$('pjl').addEventListener('click',e=>{const z=e.target.closest('.pz');if(z){const v=$('pjv');v.querySelector('img').src=z.dataset.src;v.querySelector('img').alt=z.dataset.t;v.querySelector('b').textContent=z.dataset.t;v.querySelector('small').textContent=z.dataset.s;v.hidden=false;document.body.style.overflow='hidden';return}});
+function closePjv(){const v=$('pjv');if(v.hidden)return;v.hidden=true;v.querySelector('img').src='';document.body.style.overflow=''}
+$('pjv').addEventListener('click',e=>{if(!e.target.closest('figcaption'))closePjv()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closePjv()});
+addEventListener('hashchange',closePjv);
 $('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;const d=document.createElement('div');d.className='vf';
   d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?rel=0&autoplay=1" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
 function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
