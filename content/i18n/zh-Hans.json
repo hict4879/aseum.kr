@@ -907,9 +907,9 @@
       "text": "ART EFFECT 封面"
     },
     {
-      "key": "August 2024",
-      "ko": "2024년 8월호",
-      "text": "2024年8月号"
+      "key": "August 2025",
+      "ko": "2025년 8월호",
+      "text": "2025年8月号"
     },
     {
       "key": "Yaongi Newspaper, cover",
@@ -970,6 +970,101 @@
       "key": "Riding the Spring Wave of ART (Stella Gallery, LCT, Busan)",
       "ko": "봄의 물결은 ART를 타고전 (스텔라 갤러리, LCT, 부산)",
       "text": "〈春之浪潮乘着 ART 而来〉展（Stella Gallery，LCT，釜山）"
+    },
+    {
+      "key": "View the Cat as Nature series",
+      "ko": "묘위자연 연작 보기",
+      "text": "观看〈猫为自然〉系列"
+    },
+    {
+      "key": "Now on view",
+      "ko": "현재 전시",
+      "text": "展出中"
+    },
+    {
+      "key": "On view",
+      "ko": "전시 중",
+      "text": "展出中"
+    },
+    {
+      "key": "Map",
+      "ko": "지도 보기",
+      "text": "查看地图"
+    },
+    {
+      "key": "Works on view",
+      "ko": "출품작",
+      "text": "展出作品"
+    },
+    {
+      "key": "Series seen together",
+      "ko": "함께 보는 연작",
+      "text": "延伸观看的系列"
+    },
+    {
+      "key": "View whole",
+      "ko": "전체 보기",
+      "text": "查看全幅"
+    },
+    {
+      "key": "View closer",
+      "ko": "가까이 보기",
+      "text": "近看细节"
+    },
+    {
+      "key": "Full CV",
+      "ko": "전체 이력 (Full CV)",
+      "text": "完整经历（Full CV）"
+    },
+    {
+      "key": "Korean PDF",
+      "ko": "한국어 PDF",
+      "text": "韩文 PDF"
+    },
+    {
+      "key": "Screening view",
+      "ko": "상영 장면",
+      "text": "放映现场"
+    },
+    {
+      "key": "The mask the cat wears in Persona becomes a stack of nested faces in Matryoshka, and in Gourd & Cat it turns into the Korean gourd, whose inside cannot be known until it is split open. Beneath the layers of white faces the world prefers, the original black cat is still hiding at the core.",
+      "ko": "〈페르소나〉에서 고양이가 쓴 가면은 〈마트료쉬카〉에서 겹겹이 포개진 얼굴이 되었고, 〈박, 고양이〉에서는 쪼개기 전에는 속을 알 수 없는 한국의 박으로 이어집니다. 세상이 바라는 하얀 얼굴을 겹겹이 쓴 가장 안쪽에는, 본래의 검은 고양이가 숨어 있습니다.",
+      "text": "在〈人格面具〉中猫所戴的面具，到了〈俄罗斯套娃〉成为层层相叠的脸，而在〈葫芦与猫〉中，则延伸为不剖开便无从得知其中的韩国葫芦。在层层戴上世人所期待的白色面孔之下，最深处仍藏着原本的那只黑猫。"
+    },
+    {
+      "key": "Dasi, Boda (Looking Again) — Year-end Group Exhibition",
+      "ko": "《다시, 보다》 연말 기획전",
+      "text": "《다시, 보다（再看一次）》年末策划展"
+    },
+    {
+      "key": "Gallery Etrium, Seoul",
+      "ko": "갤러리 이트리움, 서울",
+      "text": "Gallery Etrium（首尔）"
+    },
+    {
+      "key": "Tue–Sun 10am–7pm, closed Mondays",
+      "ko": "화–일 10:00–19:00, 월요일 휴관",
+      "text": "周二至周日 10:00–19:00（周一闭馆）"
+    },
+    {
+      "key": "6–7F, 233 Donggyo-ro, Mapo-gu, Seoul",
+      "ko": "서울 마포구 동교로 233 이트라이브연남빌딩 6~7층",
+      "text": "首尔市麻浦区东桥路233号 6–7层"
+    },
+    {
+      "key": "Dasi, Boda (Looking Again) — Year-end Group Exhibition (Gallery Etrium, Seoul)",
+      "ko": "《다시, 보다》 연말 기획전 (갤러리 이트리움, 서울)",
+      "text": "《다시, 보다（再看一次）》年末策划展（Gallery Etrium，首尔）"
+    },
+    {
+      "key": "Park Joong-hyun · ASEUM · Jeon Da-rae — Three-Person Exhibition",
+      "ko": "박중현 · 아세움 · 전다래 3인전 〈사랑과 위로〉",
+      "text": "朴重炫・ASEUM・全多来 三人展〈爱与慰藉〉"
+    },
+    {
+      "key": "Art Moon Gallery, Seocho-dong, Seoul",
+      "ko": "아트문 갤러리, 서울 서초동",
+      "text": "Art Moon Gallery（首尔瑞草洞）"
     }
   ]
 }

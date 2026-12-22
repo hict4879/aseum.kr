@@ -547,7 +547,7 @@ let L='en',I18N={};try{const s=localStorage.getItem('aseum-lang');if(LANGS.inclu
 try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))L=q}catch(e){}
 const SUF={ja:{works:n=>n+'点',no:n=>'（'+n+'号）'},'zh-Hant':{works:n=>n+' 件作品',no:n=>'（'+n+'號）'},'zh-Hans':{works:n=>n+' 件作品',no:n=>'（'+n+'号）'}};
 function tr(s){if(s==null)return s;const D=I18N[L]||{},k=String(s).trim();if(!k)return s;if(D[k])return D[k];const R=SUF[L];
-  let m=k.match(/^(\d+) works( · (.*))?$/);if(m)return R.works(m[1])+(m[2]?' · '+m[3]:'');
+  let m=k.match(/^(\d+) works?( · (.*))?$/);if(m)return R.works(m[1])+(m[2]?' · '+m[3]:'');
   m=k.match(/^(.*?)\s*\(No\.(\d+)\)$/);if(m)return m[1]+R.no(m[2]);
   m=k.match(/^(.*?) (\d+(?:[·・]\d+)*)( — (.*))?$/);if(m&&D[m[1]])return D[m[1]]+' '+m[2]+(m[3]?' — '+(D[m[4]]||m[4]):'');
   m=k.match(/^(.*) — ASEUM (paintings)$/);if(m)return tr(m[1])+' — ASEUM '+(D[m[2]]||m[2]);
@@ -574,6 +574,7 @@ const thumb=w=>imgAt(w.img,600);
 const big=w=>imgAt(w.img,1600);
 const med=w=>w.m==='paper'?T('acrylic on paper','종이에 아크릴'):T('acrylic on canvas','캔버스에 아크릴');
 const cap=w=>[T(w.szen,w.sz),med(w),w.y].filter(Boolean).join(L==='ja'?'、':XL[L]?'，':', ');
+const nW=n=>n+(n===1?' work':' works');
 const yrs=a=>{const y=[...new Set(a.map(w=>w.y).filter(Boolean))].sort();return y.length?(y[0]+(y.length>1?'–'+y.at(-1):'')):''};
 
 // ---------- routing with back ----------
@@ -585,27 +586,34 @@ function updMeta(v){v=v||curView;curView=v;
   if(v==='series'){const s=S.series.find(x=>x.id===curSeries);if(s)setMeta(T(s.en,s.ko)+' — ASEUM '+T('paintings','작품'),T(s.note_en,s.note_ko)||'')}
   else{const n=NM[v]||NM.home;setMeta(n.length>1?T(n[0],n[1]):n[0])}
 }
+let lbPushed=false,routing=false;
 function route(){
   const h=location.hash.slice(1);let v='home';
-  let openW=null;
+  let openW=null;const prevS=curSeries,wasSeries=$('series').classList.contains('on');
   if(h.startsWith('s-')&&S.series.some(s=>s.id===h.slice(2))){v='series';curSeries=h.slice(2)}
   else if(h.startsWith('w-')){const w=S.works.find(x=>x.id===h.slice(2)&&!x.hidden);if(w){v='series';curSeries=w.s;openW=w.id}}
   else if(SIMPLE.includes(h))v=h;
+  const same=v==='series'&&wasSeries&&prevS===curSeries;
   $$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
   const navKey=v==='series'?'works':v;
   $$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('foot').hidden=v==='home';
-  closeMenu();if($('dlg').open)$('dlg').close();
-  if(v==='series')renderSeries();
-  window.scrollTo(0,0);
+  routing=true;closeMenu();if($('dlg').open&&!(openW&&same))$('dlg').close();routing=false;
+  if(v==='series'&&!same)renderSeries();
+  if(!same){const st=history.state,y=st&&st.sy?st.sy:0;window.scrollTo(0,y);if(y){[120,400,900].forEach(t=>setTimeout(()=>{if(Math.abs(scrollY-y)>4)window.scrollTo(0,y)},t))}}
   updMeta(v);
-  if(openW){const j=list.findIndex(w=>w.id===openW);if(j>=0)setTimeout(()=>show(j),30)}
+  if(openW){const j=list.findIndex(w=>w.id===openW);if(j>=0){lbPushed=!!(history.state&&history.state.lb);setTimeout(()=>show(j),same?0:30)}}
 }
 addEventListener('hashchange',()=>{depth++;route()});
 function goBack(){
   if(depth>0){depth-=2;history.back();return}
   const h=location.hash.slice(1);location.hash=h.startsWith('s-')?'works':'home';
 }
+function openWork(id){const w=S.works.find(x=>x.id===id);if(!w)return;
+  try{history.replaceState(Object.assign({},history.state,{sy:scrollY}),'')}catch(e){}
+  history.pushState({lb:true,sy:scrollY},'','#w-'+id);depth++;route()}
+$('dlg').addEventListener('close',()=>{if(routing)return;if(location.hash.startsWith('#w-')){
+  if(lbPushed){lbPushed=false;depth-=2;history.back()}else{history.replaceState({sy:scrollY},'','#s-'+curSeries);updMeta('series')}}});
 $$('[data-back]').forEach(b=>b.addEventListener('click',goBack));
 
 // menu
@@ -631,14 +639,14 @@ function renderMenus(){
 function renderIndex(){
   const l=seriesList().filter(s=>inSeries(s.id).length);
   $('wmeta').textContent='';
-  $('sgrid').innerHTML=l.map(s=>{const ws=inSeries(s.id);const src=s.cover?imgAt(s.cover,600):thumb(ws[0]);return `<a class="scard" href="#s-${esc(s.id)}"><div class="im"><img src="${esc(src)}" alt="" loading="lazy"></div><b>${esc(T(s.en,s.ko))}</b><small>${T(ws.length+' works','작품 '+ws.length+'점')} · ${yrs(ws)}</small></a>`}).join('');
+  $('sgrid').innerHTML=l.map(s=>{const ws=inSeries(s.id);const src=s.cover?imgAt(s.cover,600):thumb(ws[0]);return `<a class="scard" href="#s-${esc(s.id)}"><div class="im"><img src="${esc(src)}" alt="" loading="lazy"></div><b>${esc(T(s.en,s.ko))}</b><small>${T(nW(ws.length),'작품 '+ws.length+'점')} · ${yrs(ws)}</small></a>`}).join('');
 }
 let list=[],cur=0;
 function renderSeries(){
   const s=S.series.find(x=>x.id===curSeries);if(!s)return;
   list=inSeries(s.id);
   $('stitle').textContent=T(s.en,s.ko);
-  $('smeta').textContent=T(`${list.length} works · ${yrs(list)}`,`작품 ${list.length}점 · ${yrs(list)}`);
+  $('smeta').textContent=T(`${nW(list.length)} · ${yrs(list)}`,`작품 ${list.length}점 · ${yrs(list)}`);
   const nt=T(s.note_en,s.note_ko);$('snote').hidden=!nt;$('snote').innerHTML=nt?paras(nt):'';
   $('wgrid').innerHTML=list.map((w,j)=>`<button class="wk" data-j="${j}"><div class="im"><img src="${esc(thumb(w))}" alt="${esc(T(w.alten||w.en,w.altko||w.ko))}" loading="lazy"></div><b>${esc(T(w.en,w.ko))}</b><small>${esc(w.y||'')}</small></button>`).join('');
   const l=seriesList().filter(x=>inSeries(x.id).length),k=l.findIndex(x=>x.id===s.id);
@@ -656,15 +664,16 @@ function show(j){
     if(safeHref(w.gal))a+=`<a href="${esc(w.gal)}" target="_blank" rel="noopener">${esc(T(w.galen||'View at gallery',w.galko||'갤러리에서 보기'))} ↗</a>`;
   }
   $('lact').innerHTML=a;
+  if(w.id&&location.hash.startsWith('#w-')&&location.hash!=='#w-'+w.id)history.replaceState(history.state,'','#w-'+w.id);
   if(!$('dlg').open)$('dlg').showModal();
 }
-$('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wk');if(b)show(+b.dataset.j)});
+$('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wk');if(!b)return;const w=list[+b.dataset.j];if(w&&w.id)openWork(w.id);else show(+b.dataset.j)});
 $('lback').addEventListener('click',()=>$('dlg').close());
 $('lact').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const w=list[cur];if(!w)return;
-  if(b.dataset.act==='share'){const url=location.origin+'/#w-'+w.id,title=T(w.en,w.ko)+' — ASEUM';
+  if(b.dataset.act==='share'){const url=location.origin+'/w/'+w.id,title=T(w.en,w.ko)+' — ASEUM';
     try{if(navigator.share){await navigator.share({title,url});return}}catch(err){if(err&&err.name==='AbortError')return}
     try{await navigator.clipboard.writeText(url);b.textContent=T('Link copied','링크 복사됨')}catch(err){prompt(T('Copy this link','이 링크를 복사하세요'),url)}}
-  if(b.dataset.act==='inq'){const info=T(w.en,w.ko)+' — '+cap(w);$('dlg').close();$('cw').value=info+' (#w-'+w.id+')';
+  if(b.dataset.act==='inq'){const info=T(w.en,w.ko)+' — '+cap(w);routing=true;$('dlg').close();routing=false;$('cw').value=info+' (#w-'+w.id+')';
     $('cwork').hidden=false;$('cwork').textContent=T('Artwork: ','문의 작품: ')+info;
     if(!$('cm').value.trim())$('cm').value=T('Hello, I would like to ask about this artwork.\n\n','안녕하세요, 이 작품에 대해 문의드립니다.\n\n');
     location.hash='contact';setTimeout(()=>{openForm(false);$('cf').scrollIntoView({block:'start'})},80)}});
