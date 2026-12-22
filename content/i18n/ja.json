@@ -2,6 +2,11 @@
   "language": "日本語",
   "entries": [
     {
+      "key": "Selected Awards",
+      "ko": "주요 수상",
+      "text": "主な受賞歴"
+    },
+    {
       "key": "Artist Statement",
       "ko": "Artist Statement",
       "text": "アーティスト・ステートメント"

@@ -2,6 +2,11 @@
   "language": "简体中文",
   "entries": [
     {
+      "key": "Selected Awards",
+      "ko": "주요 수상",
+      "text": "主要获奖"
+    },
+    {
       "key": "Artist Statement",
       "ko": "Artist Statement",
       "text": "创作自述"

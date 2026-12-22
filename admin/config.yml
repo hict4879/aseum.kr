@@ -298,6 +298,7 @@ collections:
               - { label: 연도, name: year, widget: number, value_type: int }
               - { label: 내용 (한글), name: text_ko, widget: string }
               - { label: 내용 (영어), name: text_en, widget: string, required: false }
+              - { label: 홈페이지 주요 수상에 표시, name: selected, widget: boolean, default: true, required: false }
           - label: 평론 (작가 소개 페이지에 인용문으로 표시)
             name: critique
             widget: list
