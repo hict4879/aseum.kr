@@ -2,5 +2,11 @@
   "name_ko": "박, 고양이",
   "name_en": "Gourd & Cat",
   "cover": "/img/image79.webp",
-  "order": 1
+  "order": 1,
+  "related": [
+    "persona",
+    "matryoshka"
+  ],
+  "related_note_ko": "〈페르소나〉에서 고양이가 쓴 가면은 〈마트료쉬카〉에서 겹겹이 포개진 얼굴이 되었고, 〈박, 고양이〉에서는 쪼개기 전에는 속을 알 수 없는 한국의 박으로 이어집니다. 세상이 바라는 하얀 얼굴을 겹겹이 쓴 가장 안쪽에는, 본래의 검은 고양이가 숨어 있습니다.",
+  "related_note_en": "The mask the cat wears in Persona becomes a stack of nested faces in Matryoshka, and in Gourd & Cat it turns into the Korean gourd, whose inside cannot be known until it is split open. Beneath the layers of white faces the world prefers, the original black cat is still hiding at the core."
 }

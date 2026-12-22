@@ -1,5 +1,10 @@
 {
   "photo": "/h/studio.webp",
   "intro_ko": "아세움(박교은)은 고양이를 통해 현대인의 감정과 내면, 그리고 서로 다른 존재가 함께 살아가는 세계를 그리는 화가입니다.",
-  "intro_en": "ASEUM (Park Kyo-eun) is a Korean painter who explores the emotions and inner lives of contemporary people — and a world where different beings live together — through the figure of the cat."
+  "intro_en": "ASEUM (Park Kyo-eun) is a Korean painter who explores the emotions and inner lives of contemporary people — and a world where different beings live together — through the figure of the cat.",
+  "featured": [
+    "image131",
+    "image61",
+    "image79"
+  ]
 }

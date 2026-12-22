@@ -59,6 +59,7 @@ collections:
       - { label: 갤러리 링크 이름 (영어), name: gallery_label_en, widget: string, required: false, hint: "예: View at Wapuul Pop" }
       - { label: 이미지 설명 (한글, 검색용), name: alt_ko, widget: string, required: false, hint: "비워 두면 작품명이 쓰여요. 예: 초록 들판 위를 나는 고양이들" }
       - { label: 이미지 설명 (영어, 검색용), name: alt_en, widget: string, required: false }
+      - { label: "가까이 보기용 선명한 원본 (선택)", name: hires, widget: image, required: false, hint: "긴 변 3000px 이상 원본을 넣으면 작품 화면에 ‘가까이 보기’ 버튼이 생겨요." }
       - { label: 사이트에서 숨기기, name: hidden, widget: boolean, default: false, required: false }
 
   - name: series
@@ -79,6 +80,9 @@ collections:
       - { label: 대표 사진, name: cover, widget: image, required: false, hint: "비워 두면 시리즈의 첫 작품이 대표 사진이 돼요." }
       - { label: 시리즈 작가노트 (한글), name: note_ko, widget: text, required: false, hint: "시리즈 제목 아래에 나와요. 비워 두면 아무것도 안 나와요. 문단은 빈 줄로 나눠요." }
       - { label: 시리즈 작가노트 (영어), name: note_en, widget: text, required: false }
+      - { label: 함께 보는 연작, name: related, widget: relation, collection: series, value_field: "{{slug}}", search_fields: [name_ko], display_fields: [name_ko], multiple: true, required: false, hint: "이 연작과 이어지는 연작을 고르세요. 연작 페이지 아래에 함께 보여요." }
+      - { label: 함께 보는 연작 설명 (한글), name: related_note_ko, widget: text, required: false }
+      - { label: 함께 보는 연작 설명 (영어), name: related_note_en, widget: text, required: false }
       - { label: 순서, name: order, widget: number, value_type: int, default: 99, hint: "작은 숫자가 먼저 나와요." }
 
   - name: selected
@@ -158,6 +162,10 @@ collections:
       - { label: 종료일, name: end, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - { label: 관람 시간 (한글), name: hours_ko, widget: string, required: false, hint: "예: 화–일 11:00–18:00, 월요일 휴관" }
       - { label: 관람 시간 (영어), name: hours_en, widget: string, required: false, hint: "예: Tue–Sun 11am–6pm" }
+      - { label: 주소 (한글), name: address_ko, widget: string, required: false, hint: "지도 링크에 쓰여요" }
+      - { label: 주소 (영어), name: address_en, widget: string, required: false }
+      - { label: 출품작, name: works, widget: relation, collection: works, value_field: "{{slug}}", search_fields: [title_ko], display_fields: [title_ko], multiple: true, required: false, hint: "고르면 전시 카드와 작품 화면이 서로 연결돼요." }
+      - { label: 연결할 전시 이력 항목, name: cv, widget: relation, collection: exhibitions, value_field: "{{slug}}", search_fields: [text_ko], display_fields: [text_ko], required: false, hint: "전시가 끝나면 이 이력 항목에서 출품작을 볼 수 있어요." }
       - { label: 짧은 설명 (한글), name: text_ko, widget: text, required: false }
       - { label: 짧은 설명 (영어), name: text_en, widget: text, required: false }
       - { label: 포스터, name: poster, widget: image, required: false }
@@ -232,6 +240,13 @@ collections:
       - { label: 상세 설명 (한글), name: text_ko, widget: text, required: false }
       - { label: 상세 설명 (영어), name: text_en, widget: text, required: false }
       - { label: 유튜브 영상 주소, name: video, widget: string, required: false, hint: "넣으면 사진을 눌렀을 때 영상이 재생돼요." }
+      - label: 추가 사진
+        name: images
+        widget: list
+        required: false
+        field: { label: 사진, name: image, widget: image }
+      - { label: 사진 표시 문구 (한글), name: label_ko, widget: string, required: false, hint: "예: 상영 장면 — 실제 영상이 없을 때" }
+      - { label: 사진 표시 문구 (영어), name: label_en, widget: string, required: false }
       - { label: 외부 링크, name: link, widget: string, required: false, hint: "https://로 시작" }
       - { label: 순서, name: order, widget: number, value_type: int, default: 99, required: false }
       - { label: 사이트에서 숨기기, name: hidden, widget: boolean, default: false, required: false }
@@ -282,6 +297,7 @@ collections:
           - { label: 첫 화면 사진, name: photo, widget: image, hint: "가로로 긴 사진이 잘 어울려요." }
           - { label: 짧은 소개 (한글), name: intro_ko, widget: text, required: false, hint: "사진 아래에 나오는 한두 문장이에요." }
           - { label: 짧은 소개 (영어), name: intro_en, widget: text, required: false }
+          - { label: 작품 페이지 대표작 (첫 번째는 크게), name: featured, widget: relation, collection: works, value_field: "{{slug}}", search_fields: [title_ko], display_fields: [title_ko], multiple: true, required: false }
       - label: 작가 소개 · CV
         name: about
         file: content/site/about.json

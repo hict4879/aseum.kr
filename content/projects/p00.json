@@ -9,5 +9,10 @@
   "text_en": "",
   "video": "",
   "link": "",
-  "order": 0
+  "order": 0,
+  "images": [
+    "/img/image137.webp"
+  ],
+  "label_ko": "상영 장면",
+  "label_en": "Screening view"
 }
