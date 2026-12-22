@@ -567,14 +567,14 @@
       "text": "PLAS ART SEOUL 2026（Fandom Us Gallery，COEX，首尔）"
     },
     {
-      "key": "Mission Nyangpossible — Picture Book Launch Invitational Solo Exhibition (Itrium Gallery, Seoul)",
-      "ko": "〈미션 냥파서블〉 동화책 출간 기념 초대 개인전 (이트리움 갤러리, 서울)",
-      "text": "〈Mission Nyangpossible〉绘本出版纪念受邀个展（Itrium Gallery，首尔）"
+      "key": "Cat as Nature — Mission Nyangpossible Picture Book Launch Invitational Solo Exhibition (Gallery Etrium, Seoul)",
+      "ko": "《묘위자연 猫爲自然》 〈미션 냥파서블〉 동화책 출간 기념 초대 개인전 (갤러리 이트리움, 서울)",
+      "text": "《猫为自然》〈喵任务不可能〉绘本出版纪念 邀请个展（Gallery Etrium，首尔）"
     },
     {
-      "key": "Invitational Three-Person Exhibition (Art Moon Gallery, Seoul)",
-      "ko": "3인 초대전 (아트문 갤러리, 서울)",
-      "text": "受邀三人展（Art Moon Gallery，首尔）"
+      "key": "Park Joong-hyun · ASEUM · Jeon Da-rae — Three-Person Exhibition (Art Moon Gallery, Seoul)",
+      "ko": "박중현 · 아세움 · 전다래 3인전 (아트문 갤러리, 서울)",
+      "text": "朴重炫・ASEUM・全多来 三人展（Art Moon Gallery，首尔）"
     },
     {
       "key": "43rd Galleries Art Fair (Migwang Gallery, COEX, Seoul)",
@@ -1065,6 +1065,16 @@
       "key": "Art Moon Gallery, Seocho-dong, Seoul",
       "ko": "아트문 갤러리, 서울 서초동",
       "text": "Art Moon Gallery（首尔瑞草洞）"
+    },
+    {
+      "key": "Art Moon Gallery, Seoul",
+      "ko": "아트문 갤러리, 서울",
+      "text": "Art Moon Gallery（首尔）"
+    },
+    {
+      "key": "Weekdays 11am–11pm, weekends 2pm–10pm",
+      "ko": "평일 11:00–23:00, 주말 14:00–22:00",
+      "text": "工作日 11:00–23:00，周末 14:00–22:00"
     }
   ]
 }
