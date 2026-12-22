@@ -3,5 +3,6 @@
   "kind": "fair",
   "text_ko": "THE PARIS ART FAIR 2024 (파리, 프랑스)",
   "text_en": "THE PARIS ART FAIR 2024 (Paris, France)",
-  "order": 19
+  "order": 19,
+  "selected": true
 }

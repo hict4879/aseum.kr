@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "From the Beginning (휴갤러리, GALA ART CENTER, 뉴욕)",
   "text_en": "From the Beginning (Hue Gallery, GALA Art Center, New York)",
-  "order": 17
+  "order": 17,
+  "selected": true
 }

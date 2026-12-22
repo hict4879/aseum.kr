@@ -3,5 +3,6 @@
   "kind": "fair",
   "text_ko": "중국 MGM 아트페어 (MGM 호텔, 상하이, 중국)",
   "text_en": "MGM Art Fair (MGM Hotel, Shanghai, China)",
-  "order": 1
+  "order": 1,
+  "selected": true
 }

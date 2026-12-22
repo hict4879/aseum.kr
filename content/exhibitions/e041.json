@@ -3,5 +3,6 @@
   "kind": "fair",
   "text_ko": "MONACO ART FAIR (Monat gallery, 모나코)",
   "text_en": "MONACO ART FAIR (Monat Gallery, Monaco)",
-  "order": 11
+  "order": 11,
+  "selected": true
 }

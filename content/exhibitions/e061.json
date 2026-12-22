@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "K-ARTIST PRIZE 수상자전 (갤러리ST, 서울)",
   "text_en": "K-ARTIST PRIZE Winners Exhibition (Gallery ST, Seoul)",
-  "order": 8
+  "order": 8,
+  "selected": true
 }

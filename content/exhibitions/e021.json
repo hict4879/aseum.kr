@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "International Art Exhibition in Rome (로마, 이탈리아)",
   "text_en": "International Art Exhibition in Rome (Rome, Italy)",
-  "order": 8
+  "order": 8,
+  "selected": true
 }

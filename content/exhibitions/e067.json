@@ -3,5 +3,6 @@
   "kind": "fair",
   "text_ko": "SPECTRUM MIAMI (마이애미, 미국)",
   "text_en": "SPECTRUM MIAMI (Miami, USA)",
-  "order": 2
+  "order": 2,
+  "selected": true
 }

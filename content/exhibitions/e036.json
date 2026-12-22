@@ -1,7 +1,8 @@
 {
   "year": 2024,
   "kind": "fair",
-  "text_ko": "국제 아트 엑스포 World Art Expo in Seoul (코엑스, 서울)",
+  "text_ko": "World Art Expo in Seoul (코엑스, 서울)",
   "text_en": "World Art Expo in Seoul (COEX, Seoul)",
-  "order": 16
+  "order": 16,
+  "selected": true
 }

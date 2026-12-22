@@ -3,5 +3,6 @@
   "kind": "group",
   "text_ko": "VISION 그룹전 (MONAT 갤러리, 스페인)",
   "text_en": "VISION Group Exhibition (Monat Gallery, Spain)",
-  "order": 4
+  "order": 4,
+  "selected": true
 }
