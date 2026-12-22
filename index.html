@@ -240,7 +240,10 @@ nav a[aria-current=page]{color:var(--mute)}
 .bk .d{color:var(--mute);font-size:11px;margin-top:16px}
 .bk h3{font-size:15px;font-weight:600;margin:2px 0 6px}.bk p{margin:0;color:var(--mute);font-size:13px}
 .bk .lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--ac);font-weight:600;text-decoration:none}
-@media(max-width:760px){.bk{grid-template-columns:1fr;gap:36px}}
+.bk{max-width:880px;margin-left:auto;margin-right:auto;column-gap:56px;text-align:center}
+.bk .cv{width:78%;margin:0 auto}
+.bk .lks,.bk .bb{justify-content:center}
+@media(max-width:760px){.bk{grid-template-columns:1fr;gap:56px}.bk .cv{width:54%;max-width:220px}}
 </style>
 <section class="view" id="books"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
