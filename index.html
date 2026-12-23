@@ -65,6 +65,7 @@ html[data-lang=ko] #exhibitions .selh,html[data-lang=ko] #exhibitions .cvnote{le
 #exhibitions .nowl{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
 .nw.nw0{grid-template-columns:1fr}
 @media(max-width:760px){#exhibitions .nowl{grid-template-columns:1fr}#exhibitions .selh,#exhibitions .cvnote{margin-top:48px!important}}
+.nr{display:grid;grid-template-columns:52px minmax(0,1.5fr) minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}.nr:first-child{border-top:1px solid var(--line)}.nrs{font-size:11px;letter-spacing:.06em;color:var(--ac)}.nrt{font-weight:500;color:var(--ink)}.nrt a{color:inherit;text-decoration:none}.nrt a:hover{text-decoration:underline;text-underline-offset:3px}.nrt i{font-style:normal;color:var(--mute);font-size:12px}.nrv,.nrd{font-size:13px;color:var(--mute)}.nrd{white-space:nowrap}#exhibitions .nowl{display:block!important}.nrm{display:none}@media(max-width:760px){.nr{grid-template-columns:40px minmax(0,1fr);gap:2px 12px;padding:12px 0}.nrv,.nrd{display:none}.nrm{display:block;grid-column:2;font-size:12.5px;color:var(--mute)}}
 .nw h3{font-size:16px;font-weight:600;margin:6px 0 8px;line-height:1.35}
 .nw p{margin:0;font-size:13px;color:var(--mute);line-height:1.7}
 .nw .ph2{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
@@ -728,6 +729,9 @@ function snsHtml(){const k=S.links||{};const l=[];
   (k.others||[]).forEach(o=>{if(o&&safeHref(o.url))l.push([o.label||'Link',o.url])});
   const ig='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>';
   return l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${/instagram\.com/.test(u)?ig:''}<span>${esc(t.replace(/^Instagram\s*/,''))}</span></a>`).join('')}
+function nowRow(x,k){const t=today(),cur=(!x.start||x.start<=t);const st=cur?T('Now','현재'):T('Upcoming','예정');
+  const dates=[fmtD(x.start),fmtD(x.end)].filter(Boolean).join(' – ');const tt=esc(T(x.title_en,x.title_ko));
+  return `<div class="nr"><span class="nrs">${st}</span><span class="nrt">${safeHref(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${tt} <i>↗</i></a>`:tt}</span><span class="nrv">${esc(T(x.venue_en,x.venue_ko))}</span><span class="nrd">${esc(dates)}</span><span class="nrm">${esc(T(x.venue_en,x.venue_ko))}${dates?' · '+esc(dates):''}</span></div>`}
 function nowCard(x,k,pfx){const t=today(),cur=(!x.start||x.start<=t);const st=cur?T('Current','현재 전시'):T('Upcoming','예정 전시');
   const dates=[fmtD(x.start),fmtD(x.end)].filter(Boolean).join(' – ');
   const ph=(x.photos||[]).filter(okUrl);
@@ -739,7 +743,7 @@ function nowCard(x,k,pfx){const t=today(),cur=(!x.start||x.start<=t);const st=cu
   ${ph.length?`<div class="ph2">${ph.map((p,i)=>`<button data-${pfx}="${k}" data-i="${i+(okUrl(x.poster)?1:0)}"><img src="${esc(imgAt(p,300))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div></article>`}
 function nowList(){const t=today();return [...S.now].filter(x=>!x.hidden&&(!x.end||x.end>=t)).sort((a,b)=>String(a.start||'').localeCompare(String(b.start||''))||((a.order??0)-(b.order??0)))}
 function renderNow(){const l=nowList();
-  ['ex'].forEach(p=>{const box=$('exnow'),el=$(p+'nowl');box.hidden=!l.length;el.innerHTML=l.map((x,k)=>nowCard(x,k,'n')).join('');
+  ['ex'].forEach(p=>{const box=$('exnow'),el=$(p+'nowl');box.hidden=!l.length;el.innerHTML=l.map((x,k)=>nowRow(x,k)).join('');
     el.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=l[+b.dataset.n];const ps=[x.poster,...(x.photos||[])].filter(okUrl);
       list=ps.map(q=>({img:q,en:x.title_en,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)}));show(+b.dataset.i||0)}});
 }
