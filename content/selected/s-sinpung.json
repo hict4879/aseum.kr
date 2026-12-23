@@ -6,13 +6,18 @@
   "dates": "2024",
   "year": 2024,
   "order": 0,
-  "cover": "/img/ex/sp-1.webp",
+  "cover": "/img/ex/sp-ext1.webp",
   "photos": [
+    "/img/ex/sp-op1.webp",
+    "/img/ex/sp-1.webp",
     "/img/ex/sp-6.webp",
     "/img/ex/sp-2.webp",
     "/img/ex/sp-3.webp",
     "/img/ex/sp-4.webp",
-    "/img/ex/sp-5.webp"
+    "/img/ex/sp-5.webp",
+    "/img/ex/sp-7.webp",
+    "/img/ex/sp-op2.webp",
+    "/img/ex/sp-ext2.webp"
   ],
   "cv": "e044"
 }
