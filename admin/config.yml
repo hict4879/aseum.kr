@@ -137,6 +137,7 @@ collections:
           - { label: 프로젝트 · 강연, value: other }
       - { label: 내용 (한글), name: text_ko, widget: string, hint: "예: 초대 개인전 (OO 갤러리, 서울)" }
       - { label: 내용 (영어), name: text_en, widget: string, required: false }
+      - { label: 영상 링크, name: video, widget: string, required: false, hint: "유튜브 등 영상 주소. 넣으면 이력 옆에 '영상 ↗'이 생겨요." }
       - { label: 홈페이지 주요 이력에 표시, name: selected, widget: boolean, default: false, required: false, hint: "체크한 항목만 전시 페이지에 보이고, 전체 이력은 Full CV PDF에 들어갑니다." }
       - { label: 순서, name: order, widget: number, value_type: int, default: 0, required: false, hint: "같은 해 안에서 작은 숫자가 먼저(위에) 나와요. 새 전시는 0으로 두세요." }
 
