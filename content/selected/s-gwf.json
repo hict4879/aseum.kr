@@ -1,12 +1,17 @@
 {
-  "title_ko": "제44회 화랑미술제",
-  "title_en": "Galleries Art Fair 2026",
+  "title_ko": "화랑미술제",
+  "title_en": "Galleries Art Fair",
   "venue_ko": "미광화랑, 코엑스, 서울 · 아트페어",
   "venue_en": "Migwang Gallery, COEX, Seoul · Art fair",
-  "dates": "2026",
+  "dates": "2025 · 2026",
   "year": 2026,
   "order": 2,
   "cover": "/img/ex/gwf26-1.webp",
-  "photos": [],
-  "cv": "e006"
+  "photos": [
+    "/img/ex/gwf25-1.webp"
+  ],
+  "cv": [
+    "e006",
+    "e018"
+  ]
 }
