@@ -770,7 +770,7 @@ $('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)retu
 function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
   $('bkl').innerHTML=l.map(x=>{const t=esc(T(x.title_en,x.title_ko));
     const lk=[];if(x.originals&&S.series.some(s=>s.id===x.originals))lk.push(`<a class="lnk" href="#s-${esc(x.originals)}">${T('Original paintings →','원화 보기 →')}</a>`);
-    if(okUrl(x.video))lk.push(`<a class="lnk" href="${esc(x.video)}" target="_blank" rel="noopener">${T('Stories behind the paintings ↗','그림 이야기 영상 ↗')}</a>`);
+    if(okUrl(x.video))lk.push(`<a class="lnk" href="${esc(x.video)}" target="_blank" rel="noopener">${T('Watch the video ↗','책 영상 보기 ↗')}</a>`);
     const by=(x.buy||[]).filter(b=>b&&safeHref(b.url)).map(b=>`<a href="${esc(b.url)}" target="_blank" rel="noopener"><span>${esc(b.label||T('Buy','구매'))}</span></a>`);
     return `<article><div class="cv">${okUrl(x.cover)?`<img src="${esc(imgAt(x.cover,900))}" alt="${t}" loading="lazy">`:''}</div><div class="d">${esc(x.date||'')}</div><h3>${t}</h3><p>${esc(T(x.text_en,x.text_ko))}</p>${lk.length?`<div class="lks">${lk.join('')}</div>`:''}${by.length?`<div class="buy"><div class="bh">${T('Online bookstores','온라인 서점')}</div><div class="bb">${by.join('')}</div></div>`:''}</article>`}).join('')}
 function renderAbout(){const a=S.about||{};
