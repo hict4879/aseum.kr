@@ -251,6 +251,7 @@ collections:
     summary: "{{date}} · {{title_ko}}"
     sortable_fields: [order]
     fields:
+      - { label: 책 소개 영상, name: video, widget: string, required: false, hint: "유튜브 등 영상 주소. 넣으면 '책 이야기 영상 ↗'이 생겨요." }
       - { label: 책 제목 (한글), name: title_ko, widget: string }
       - { label: 책 제목 (영어), name: title_en, widget: string, required: false }
       - { label: 출간일, name: date, widget: string, required: false, hint: "예: 2026.08.08" }
