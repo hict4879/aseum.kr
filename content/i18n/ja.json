@@ -1135,6 +1135,26 @@
       "key": "View all",
       "ko": "전체 보기",
       "text": "すべて見る"
+    },
+    {
+      "key": "The name ASEUM",
+      "ko": "아세움이라는 이름",
+      "text": "ASEUMという名前"
+    },
+    {
+      "key": "beautiful",
+      "ko": "아름다운",
+      "text": "美しい"
+    },
+    {
+      "key": "making a world",
+      "ko": "세상을 만드는",
+      "text": "世界をつくる"
+    },
+    {
+      "key": "a small movement",
+      "ko": "작은 움직임",
+      "text": "小さな動き"
     }
   ]
 }
