@@ -320,9 +320,7 @@ html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:13px}
 .yj a:first-child{border:0;padding-left:0}
 .selh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:30px 0 14px}
 html[data-lang=ko] .selh{text-transform:none;letter-spacing:0;font-size:13px}
-.selg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-bottom:20px}
-@media(max-width:760px){.selg{grid-template-columns:1fr}}
-.selc{border:0;padding:0;background:none;text-align:left;cursor:zoom-in}
+.selg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px;margin:0 0 72px}.selc{display:block;width:100%;border:0;padding:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}.selc .sim{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--soft)}.selc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}.selc:hover img{transform:scale(1.03)}.selc .scnt{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#111;font-size:11px;letter-spacing:.04em;padding:4px 8px}.selc b{display:block;margin-top:14px;font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.4}.selc small{display:block;margin-top:4px;font-size:12.5px;color:var(--mute);line-height:1.6}@media(max-width:860px){.selg{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px;margin-bottom:56px}.selc b{font-size:14px}}@media(max-width:520px){.selg{grid-template-columns:1fr;gap:36px}}.cvph{border:0;background:none;padding:0 0 0 8px;font:inherit;font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}.cvph:hover{color:var(--ink)}
 .selc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
 .selc b{display:block;font-size:13px;font-weight:600;margin-top:10px;line-height:1.35}.selc small{display:block;color:var(--mute);font-size:11px}
 .cvs{margin-top:34px}
@@ -338,9 +336,8 @@ html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
   <h1 class="ttl"><span lang="en">Exhibitions</span><span lang="ko">전시 이력</span></h1>
   <div id="exnow" hidden><h2 class="selh"><span lang="en">Current &amp; upcoming</span><span lang="ko">현재 · 예정 전시</span></h2><div class="nowl" id="exnowl"></div></div>
   <div id="selwrap" hidden>
-    <h2 class="selh"><span lang="en">Selected exhibitions</span><span lang="ko">주요 전시</span></h2>
+    <h2 class="selh"><span lang="en">Installation views</span><span lang="ko">주요 전시 전경</span></h2>
     <div class="selg" id="selg"></div>
-    <h2 class="selh"><span lang="en">All exhibitions</span><span lang="ko">전체 전시 이력</span></h2>
   </div>
   <p class="cvnote"><span lang="en">Selected CV</span><span lang="ko">주요 이력</span></p>
   <div id="exl"></div>
@@ -790,15 +787,18 @@ function renderEx(){
   let ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
   if(ex.some(e=>e.sel))ex=ex.filter(e=>e.sel);
   const G=[['solo','Solo Exhibitions','개인전'],['group','Group Exhibitions','단체전'],['fair','Art Fairs','아트페어'],['other','Projects','프로젝트']];
+  $('exl').onclick=ev=>{const b=ev.target.closest('.cvph');if(b){const x=S.sel.find(y=>y.cv===b.dataset.sel);if(x)openSel(x)}};
   $('exl').innerHTML=G.map(([k,en,ko])=>{const l=ex.filter(e=>(['solo','group','fair','other'].includes(e.kind)?e.kind:'group')===k);if(!l.length)return'';let py=null;
-    return `<div class="cvs"><h2>${esc(T(en,ko))}</h2><ul>${l.map(e=>{const y=e.y!==py?e.y:'';py=e.y;return `<li${y?' class="ny"':''}><b>${esc(y)}</b><span>${esc(T(e.en,e.ko))}</span></li>`}).join('')}</ul></div>`}).join('');
+    return `<div class="cvs"><h2>${esc(T(en,ko))}</h2><ul>${l.map(e=>{const y=e.y!==py?e.y:'';py=e.y;const ph=S.sel.find(x=>x.cv===e.id);return `<li${y?' class="ny"':''}><b>${esc(y)}</b><span>${esc(T(e.en,e.ko))}${ph?`<button class="cvph" data-sel="${esc(e.id)}">${T('Photos','전경')}</button>`:''}</span></li>`}).join('')}</ul></div>`}).join('');
 }
+function selList(){return [...S.sel].sort((a,b)=>(b.year-a.year)||((a.order??0)-(b.order??0)))}
+function openSel(x){const ps=[x.cover,...(x.photos||[])].filter(okUrl);
+  list=ps.map((p,i)=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));show(0)}
 function renderSel(){
-  const l=[...S.sel].sort((a,b)=>(b.year-a.year)||((a.order??0)-(b.order??0)));
+  const l=selList();
   $('selwrap').hidden=!l.length;
-  $('selg').innerHTML=l.map((x,k)=>`<button class="selc" data-k="${k}"><img src="${esc(imgAt(x.cover,900))}" alt="" loading="lazy"><b>${esc(T(x.title_en,x.title_ko))}</b><small>${esc(T(x.venue_en,x.venue_ko))}${x.dates?' · '+esc(x.dates):''}</small></button>`).join('');
-  $('selg').onclick=e=>{const b=e.target.closest('.selc');if(!b)return;const x=l[+b.dataset.k];const ps=[x.cover,...(x.photos||[])].filter(okUrl);
-    list=ps.map(p=>({img:p,en:x.title_en,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));show(0)};
+  $('selg').innerHTML=l.map((x,k)=>{const n=[x.cover,...(x.photos||[])].filter(okUrl).length;return `<button class="selc" data-k="${k}"><span class="sim"><img src="${esc(imgAt(x.cover,600))}" alt="" loading="lazy">${n>1?`<span class="scnt">${T(n+' photos','사진 '+n)}</span>`:''}</span><b>${esc(T(x.title_en,x.title_ko))}</b><small>${esc(T(x.venue_en,x.venue_ko))}${x.dates?'<br>'+esc(x.dates):''}</small></button>`}).join('');
+  $('selg').onclick=e=>{const b=e.target.closest('.selc');if(b)openSel(l[+b.dataset.k])};
 }
 
 const MAIL='aseum.art@gmail.com';

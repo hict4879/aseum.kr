@@ -1,0 +1,14 @@
+{
+  "title_ko": "소노펫전",
+  "title_en": "Sonopet Exhibition",
+  "venue_ko": "퍼블릭 갤러리, 홍천 · 단체전",
+  "venue_en": "Public Gallery, Hongcheon · Group exhibition",
+  "dates": "2026",
+  "year": 2026,
+  "order": 3,
+  "cover": "/img/ex/sono-1.webp",
+  "photos": [
+    "/img/ex/sono-2.webp"
+  ],
+  "cv": "e003"
+}
