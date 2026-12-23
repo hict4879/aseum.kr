@@ -226,6 +226,7 @@ html:not([data-lang=ko]) .glm [lang=ko],html[data-lang=ko] .glm [lang=en]{displa
 
 <!-- SERIES INDEX -->
 <style>
+.chidx{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 64px;padding:0;list-style:none;font-size:14px}.chidx li+li::before{content:'';display:inline-block;width:1px;height:11px;background:var(--line);margin:0 16px;vertical-align:middle}.chidx a{color:var(--mute);text-decoration:none;display:inline-block;padding:11px 0;transition:color .2s}.chidx a:hover{color:var(--ink)}.chap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 48px;border-top:1px solid var(--line);padding:40px 0 96px;scroll-margin-top:80px}.chh{position:sticky;top:104px;align-self:start}.chh h2{margin:0;font-size:24px;font-weight:400;letter-spacing:-.02em;line-height:1.3}.che{display:block;margin-top:10px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}.chh small{display:block;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);width:32px;white-space:nowrap;font-size:12px;color:var(--mute);letter-spacing:.02em}.chap .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.chap{grid-template-columns:1fr;padding:32px 0 64px}.chh{position:static;margin-bottom:26px}.chh h2{font-size:21px}.chap .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.chidx{margin-bottom:40px}.chidx{gap:0 20px}.chidx li+li::before{display:none}}
 .sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
 @media(max-width:860px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
 .scard{display:block;text-decoration:none}
@@ -636,10 +637,24 @@ function renderMenus(){
   $('sub').innerHTML=l.map(s=>`<a href="#s-${esc(s.id)}"><span>${esc(T(s.en,s.ko))}</span><small>${inSeries(s.id).length}</small></a>`).join('');
   $('msub').innerHTML=`<a class="msall" href="#works">${T('All series','전체 시리즈')}</a>`+l.map(s=>`<a href="#s-${esc(s.id)}">${esc(T(s.en,s.ko))}</a>`).join('');
 }
+const CH=[
+ {ko:'겹겹의 얼굴',en:'Layered Faces',ids:['persona','matryoshka','gourd']},
+ {ko:'풍경이 된 고양이',en:'Cats Becoming Landscape',ids:['mountains','nature']},
+ {ko:'떠오르는 꿈',en:'Rising Dreams',ids:['floating','dream']},
+ {ko:'사막에서',en:'In the Desert',ids:['desert','cactus','viability','joy','dreamer','flowerpot']},
+ {ko:'책 원화',en:'Book Illustrations',ids:['mission']}];
+function card(s){const ws=inSeries(s.id);const src=s.cover?imgAt(s.cover,600):thumb(ws[0]);return `<a class="scard" href="#s-${esc(s.id)}"><div class="im"><img src="${esc(src)}" alt="" loading="lazy"></div><b>${esc(T(s.en,s.ko))}</b><small>${T(nW(ws.length),'작품 '+ws.length+'점')} · ${yrs(ws)}</small></a>`}
 function renderIndex(){
   const l=seriesList().filter(s=>inSeries(s.id).length);
   $('wmeta').textContent='';
-  $('sgrid').innerHTML=l.map(s=>{const ws=inSeries(s.id);const src=s.cover?imgAt(s.cover,600):thumb(ws[0]);return `<a class="scard" href="#s-${esc(s.id)}"><div class="im"><img src="${esc(src)}" alt="" loading="lazy"></div><b>${esc(T(s.en,s.ko))}</b><small>${T(nW(ws.length),'작품 '+ws.length+'점')} · ${yrs(ws)}</small></a>`}).join('');
+  const used=new Set();
+  let h=CH.map((c,i)=>{const ss=c.ids.map(id=>l.find(s=>s.id===id)).filter(Boolean);if(!ss.length)return'';ss.forEach(s=>used.add(s.id));
+    const all=ss.flatMap(s=>inSeries(s.id));
+    return `<section class="chap" id="ch${i+1}"><div class="chh"><h2>${esc(T(c.en,c.ko))}</h2><span class="che">${esc(L==='en'?c.ko:c.en)}</span><small>${yrs(all)}</small></div><div class="sgrid">${ss.map(card).join('')}</div></section>`}).join('');
+  h=`<ul class="chidx">${CH.map((c,i)=>`<li><a href="#ch${i+1}" data-ch="${i+1}">${esc(T(c.en,c.ko))}</a></li>`).join('')}</ul>`+h;
+  const rest=l.filter(s=>!used.has(s.id));if(rest.length)h+=`<section class="chap"><div class="sgrid">${rest.map(card).join('')}</div></section>`;
+  $('sgrid').className='';$('sgrid').innerHTML=h;
+  $('sgrid').querySelectorAll('[data-ch]').forEach(a=>a.onclick=e=>{e.preventDefault();$('ch'+a.dataset.ch).scrollIntoView({behavior:'smooth'})});
 }
 let list=[],cur=0;
 function renderSeries(){

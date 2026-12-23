@@ -1075,6 +1075,31 @@
       "key": "Weekdays 11am–11pm, weekends 2pm–10pm",
       "ko": "평일 11:00–23:00, 주말 14:00–22:00",
       "text": "平日 11:00–23:00，週末 14:00–22:00"
+    },
+    {
+      "key": "Layered Faces",
+      "ko": "겹겹의 얼굴",
+      "text": "層層的臉"
+    },
+    {
+      "key": "Cats Becoming Landscape",
+      "ko": "풍경이 된 고양이",
+      "text": "化為風景的貓"
+    },
+    {
+      "key": "Rising Dreams",
+      "ko": "떠오르는 꿈",
+      "text": "浮升的夢"
+    },
+    {
+      "key": "In the Desert",
+      "ko": "사막에서",
+      "text": "在沙漠中"
+    },
+    {
+      "key": "Book Illustrations",
+      "ko": "책 원화",
+      "text": "繪本原畫"
     }
   ]
 }
