@@ -1155,6 +1155,11 @@
       "key": "a small movement",
       "ko": "작은 움직임",
       "text": "小さな動き"
+    },
+    {
+      "key": "The name ASEUM is drawn from the first syllables of a Korean phrase meaning “a small movement toward a beautiful world.”",
+      "ko": "‘아세움’은 ‘아름다운 세상을 만드는 작은 움직임’의 앞 글자를 모은 이름입니다.",
+      "text": "ASEUMという名前は、「美しい世界をつくる小さな動き」という意味の韓国語の、それぞれの頭文字からとったものです。"
     }
   ]
 }
