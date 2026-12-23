@@ -84,7 +84,7 @@ html[data-lang=ko] .nw .st0{letter-spacing:.02em;font-size:11px}
 #foot{display:grid;justify-items:center;gap:4px;padding:30px 20px 40px;color:var(--mute);font-size:12px;border-top:1px solid var(--line);margin-top:20px}
 #foot[hidden]{display:none}
 #about .aintro{max-width:720px;font-size:15px;line-height:1.9;margin:6px 0 36px;color:#444;word-break:keep-all}
-#about .aname{max-width:620px;margin:8px 0 56px}#about .aname p{margin:0}#about .ann{font-size:15px;font-weight:500;letter-spacing:.22em;color:var(--ink);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}#about .ann.ja{letter-spacing:.08em}#about .ansub{letter-spacing:.12em;font-size:12px;color:var(--mute);margin-left:-12px}#about .anpr{font-size:12px;font-weight:400;letter-spacing:.02em;color:var(--mute)}#about .anm{margin-top:18px!important;font-size:19px;font-weight:300;line-height:1.6;letter-spacing:-.01em;color:#555;word-break:keep-all}#about .anm b{font-weight:500;color:#1a1a1a}#about .ano{margin-top:16px!important;font-size:13.5px;line-height:1.8;color:#666;word-break:keep-all}#about .ano i{font-style:italic}#about .ant{margin-top:14px!important;font-size:14.5px;line-height:1.95;color:#444;word-break:keep-all}@media(max-width:760px){#about .aname{margin-bottom:40px}#about .anm{font-size:17.5px}#about .ant{font-size:14px}}
+#about .aname{max-width:620px;margin:8px 0 56px}#about .aname p{margin:0}#about .ann{font-size:15px;font-weight:500;letter-spacing:.22em;color:var(--ink);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}#about .ann.ja{letter-spacing:.08em}#about .ansub{letter-spacing:.12em;font-size:12px;color:var(--mute);margin-left:-12px}#about .anpr{font-size:12px;font-weight:400;letter-spacing:.02em;color:var(--mute)}#about .anm{margin-top:18px!important;font-size:19px;font-weight:300;line-height:1.6;letter-spacing:-.01em;color:#555;word-break:keep-all}#about .anm b{font-weight:500;color:#1a1a1a}#about .ano{margin-top:16px!important;font-size:13.5px;line-height:1.8;color:#666;word-break:keep-all}#about .ano i{font-style:italic}#about .ant b{font-weight:600;color:#1a1a1a}#about .ant{margin-top:14px!important;font-size:14.5px;line-height:1.95;color:#444;word-break:keep-all}@media(max-width:760px){#about .aname{margin-bottom:40px}#about .anm{font-size:17.5px}#about .ant{font-size:14px}}
 #about .aintro:empty{display:none}
 @media(max-width:760px){#about .aintro{font-size:14.5px;margin-bottom:28px}}
 .abx{max-width:820px;margin-top:56px}.abx .prof{margin-top:0}
@@ -756,10 +756,10 @@ function renderAbout(){const a=S.about||{};
   $('prsl').innerHTML=pr.map(x=>{const tt=`${esc(T(x.title_en,x.title_ko))}`;const src=`<small>${esc(T(x.outlet_en,x.outlet_ko))}${x.year?', '+esc(x.year):''}</small>`;return `<li><span>${safeHref(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${tt} ↗</a>`:tt}${src}</span></li>`}).join('');
   if(okUrl(a.photo))$('aimg').src=imgAt(a.photo,900);
   $('aintro').textContent=T(a.intro_en,a.intro_ko)||'';
-  {const N=a.name||{},x=N[L]||N.en||{},on=!!x.meaning;$('aname').hidden=!on;if(on){
+  {const N=a.name||{},x=N[L]||N.en||{},on=!!(x.meaning||x.text);$('aname').hidden=!on;if(on){
     let m=esc(x.meaning);if(L==='ko')m=m.replace(/^아(름다운) 세(상을 만드는 작은) 움(직임)/,'<b>아</b>$1 <b>세</b>$2 <b>움</b>$3');
     const ttl=L==='ja'?`${esc(x.title||'ASEUM')}<span class="ansub">（ASEUM）</span>`:'ASEUM';
-    $('aname').innerHTML=`<p class="ann${L==='ja'?' ja':''}">${ttl}${x.pron?`<span class="anpr">${esc(x.pron)}</span>`:''}</p><p class="anm">${m}</p>${x.origin?`<p class="ano">${esc(x.origin).replace(/\*(.+?)\*/g,'<i>$1</i>')}</p>`:''}<p class="ant">${esc(x.text)}</p>`}}
+    $('aname').innerHTML=`<p class="ann${L==='ja'?' ja':''}">${ttl}${x.pron?`<span class="anpr">${esc(x.pron)}</span>`:''}</p>${x.meaning?`<p class="anm">${m}</p>`:''}${x.origin?`<p class="ano">${esc(x.origin).replace(/\*(.+?)\*/g,'<i>$1</i>')}</p>`:''}<p class="ant">${esc(x.text).replace(/‘아(름다운) 세(상을 만드는 작은) 움(직임)’/,'‘<b>아</b>$1 <b>세</b>$2 <b>움</b>$3’').replace(/\n/g,'<br>')}</p>`}}
   const st=T(a.statement_en,a.statement_ko);if(st)$('stmt').innerHTML=paras(st);
   let A=(a.awards||[]).slice().sort((x,y)=>(+y.year||0)-(+x.year||0));if(A.some(x=>x.selected))A=A.filter(x=>x.selected);
   $('aw').innerHTML=A.map(x=>`<li><b>${esc(x.year)}</b><span>${esc(T(x.text_en,x.text_ko))}</span></li>`).join('');
