@@ -101,6 +101,7 @@ collections:
       - { label: 기간, name: dates, widget: string, required: false, hint: "예: 2026.8.8 – 8.20" }
       - { label: 연도, name: year, widget: number, value_type: int }
       - { label: 대표 사진, name: cover, widget: image }
+      - { label: 앞에 보이기, name: featured, widget: boolean, default: false, required: false, hint: "켜면 '주요 전시 전경' 맨 앞 4개 안에 먼저 나와요." }
       - { label: 연결할 전시 이력, name: cv, widget: relation, collection: exhibitions, search_fields: [text_ko], value_field: "{{slug}}", display_fields: ["{{year}} {{text_ko}}"], required: false, multiple: true, hint: "고르면 전시 이력 목록 옆에 '전경' 버튼이 생겨요." }
       - label: 전시장 사진
         name: photos

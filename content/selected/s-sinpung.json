@@ -5,7 +5,7 @@
   "venue_en": "Sinpung Art Museum, Yecheon · Solo exhibition",
   "dates": "2024",
   "year": 2024,
-  "order": 0,
+  "order": 2,
   "cover": "/img/ex/sp-ext1.webp",
   "photos": [
     "/img/ex/sp-op1.webp",
@@ -19,5 +19,6 @@
     "/img/ex/sp-op2.webp",
     "/img/ex/sp-ext2.webp"
   ],
-  "cv": "e044"
+  "cv": "e044",
+  "featured": true
 }
