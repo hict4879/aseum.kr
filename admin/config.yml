@@ -289,8 +289,53 @@ collections:
           - { label: 프로필 사진, name: photo, widget: image }
           - { label: 간단한 소개 (한글), name: intro_ko, widget: text, required: false }
           - { label: 간단한 소개 (영어), name: intro_en, widget: text, required: false }
-          - { label: '이름 뜻 (한국어)', name: name_meaning_ko, widget: string, required: false }
-          - { label: '이름 뜻 (영어)', name: name_meaning_en, widget: string, required: false }
+          - label: 이름 소개 (ASEUM)
+            name: name
+            widget: object
+            required: false
+            fields:
+              - label: 한국어
+                name: ko
+                widget: object
+                required: false
+                fields:
+                  - { label: 이름의 뜻, name: meaning, widget: string, required: false }
+                  - { label: 유래 설명, name: origin, widget: text, required: false }
+                  - { label: 작가의 말, name: text, widget: text, required: false }
+              - label: 영어
+                name: en
+                widget: object
+                required: false
+                fields:
+                  - { label: 발음 안내, name: pron, widget: string, required: false }
+                  - { label: 이름의 뜻, name: meaning, widget: string, required: false }
+                  - { label: 유래 설명, name: origin, widget: text, required: false }
+                  - { label: 작가의 말, name: text, widget: text, required: false }
+              - label: 일본어
+                name: ja
+                widget: object
+                required: false
+                fields:
+                  - { label: 가타카나 표기, name: title, widget: string, required: false }
+                  - { label: 이름의 뜻, name: meaning, widget: string, required: false }
+                  - { label: 유래 설명, name: origin, widget: text, required: false }
+                  - { label: 작가의 말, name: text, widget: text, required: false }
+              - label: 중국어 번체
+                name: zh-Hant
+                widget: object
+                required: false
+                fields:
+                  - { label: 이름의 뜻, name: meaning, widget: string, required: false }
+                  - { label: 유래 설명, name: origin, widget: text, required: false }
+                  - { label: 작가의 말, name: text, widget: text, required: false }
+              - label: 중국어 간체
+                name: zh-Hans
+                widget: object
+                required: false
+                fields:
+                  - { label: 이름의 뜻, name: meaning, widget: string, required: false }
+                  - { label: 유래 설명, name: origin, widget: text, required: false }
+                  - { label: 작가의 말, name: text, widget: text, required: false }
           - { label: 작가노트 (한글), name: statement_ko, widget: text, hint: "문단은 빈 줄로 나눠요." }
           - { label: 작가노트 (영어), name: statement_en, widget: text }
           - label: 수상
