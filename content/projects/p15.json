@@ -1,0 +1,18 @@
+{
+  "category": "collab",
+  "title_ko": "아세움 미술상품 — 스카프",
+  "title_en": "ASEUM art products — scarf",
+  "sub_ko": "스카프 70×70cm 쉬폰 · 테두리 3종",
+  "sub_en": "Scarf 70×70cm chiffon · 3 border colors",
+  "cover": "/img/gd-cover-pink.webp",
+  "image": "/img/gd-scarf-pink-white.webp",
+  "images": [
+    "/img/gd-scarf-pink-beige.webp",
+    "/img/gd-scarf-pink-blue.webp"
+  ],
+  "text_ko": "",
+  "text_en": "",
+  "video": "",
+  "link": "",
+  "order": 5.6
+}
