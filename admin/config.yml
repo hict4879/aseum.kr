@@ -221,6 +221,12 @@ collections:
     view_groups:
       - { label: 분류별, field: category }
     fields:
+      - label: 추가 사진
+        name: images
+        widget: list
+        required: false
+        hint: "넣으면 대표 이미지를 눌렀을 때 사진을 넘겨볼 수 있어요."
+        field: { label: 사진, name: photo, widget: image }
       - label: 분류
         name: category
         widget: select
