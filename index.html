@@ -801,7 +801,7 @@ function renderEx(){
     return `<div class="cvs"><h2>${esc(T(en,ko))}</h2><ul>${l.map(e=>{const y=e.y!==py?e.y:'';py=e.y;const ph=S.sel.find(x=>[].concat(x.cv||[]).includes(e.id));return `<li${y?' class="ny"':''}><b>${esc(y)}</b><span>${esc(T(e.en,e.ko))}${ph?`<button class="cvph" data-sel="${esc(e.id)}">${T('Photos','전경')}</button>`:''}</span></li>`}).join('')}</ul></div>`}).join('');
 }
 document.addEventListener('click',e=>{if(e.target.id==='selmore'){selOpen=true;renderSel()}});
-function selList(){return [...S.sel].sort((a,b)=>((!!b.featured)-(!!a.featured))||(b.year-a.year)||((a.order??0)-(b.order??0)))}
+function selList(){return [...S.sel].sort((a,b)=>((!!b.featured)-(!!a.featured))||(a.featured&&b.featured?((a.order??0)-(b.order??0)):0)||(b.year-a.year)||((a.order??0)-(b.order??0)))}
 function openSel(x){const ps=[x.cover,...(x.photos||[])].filter(okUrl);
   list=ps.map((p,i)=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));show(0)}
 let selOpen=false;
