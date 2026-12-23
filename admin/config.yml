@@ -172,6 +172,7 @@ collections:
         required: false
         field: { label: 사진, name: photo, widget: image }
       - { label: 상세보기 링크, name: link, widget: string, required: false, hint: "갤러리 공지·예약 페이지 등 (https://로 시작)" }
+      - { label: 순서, name: order, widget: number, value_type: int, default: 0, required: false, hint: "작은 숫자가 위에 나와요. 같으면 시작일 순서예요." }
       - { label: 사이트에서 숨기기, name: hidden, widget: boolean, default: false, required: false }
 
   - name: news
