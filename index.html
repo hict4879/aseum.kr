@@ -755,7 +755,7 @@ function renderNews(){const l=[...S.news].filter(x=>!x.hidden).sort((a,b)=>Strin
     return `<li><b>${esc(fmtD(x.date))}</b><span><i>${T(k[0],k[1])}</i>${safeHref(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${ti} ↗</a>`:ti}${tx?`<p>${esc(tx)}</p>`:''}</span></li>`}).join('')}
 let PJG=[];
 function renderProjects(){PJG=[];
-  const G=[['media','Media art','미디어 아트'],['collab','Art products & collaborations','미술상품 · 협업'],['press','Press','언론'],['video','Video','영상']];
+  const G=[['media','Media art','미디어 아트'],['collab','Editions & collaborations','에디션 · 협업'],['press','Press','언론'],['video','Video','영상']];
   const all=[...S.projects].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
   $('pjl').innerHTML=G.map(([c,en,ko])=>{const l=all.filter(x=>(x.category||'media')===c);if(!l.length)return'';
     return `<h2>${esc(T(en,ko))}</h2><div class="${c==='video'?'':'pg'}">${l.map(x=>{const yt=ytId(x.video),t=esc(T(x.title_en,x.title_ko));
