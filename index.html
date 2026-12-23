@@ -770,7 +770,7 @@ $('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)retu
 function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
   $('bkl').innerHTML=l.map(x=>{const t=esc(T(x.title_en,x.title_ko));
     const lk=[];if(x.originals&&S.series.some(s=>s.id===x.originals))lk.push(`<a class="lnk" href="#s-${esc(x.originals)}">${T('Original paintings →','원화 보기 →')}</a>`);
-    if(okUrl(x.video))lk.push(`<a class="lnk" href="${esc(x.video)}" target="_blank" rel="noopener">${T('Book story video ↗','책 이야기 영상 ↗')}</a>`);
+    if(okUrl(x.video))lk.push(`<a class="lnk" href="${esc(x.video)}" target="_blank" rel="noopener">${T('Stories behind the paintings ↗','그림 이야기 영상 ↗')}</a>`);
     const by=(x.buy||[]).filter(b=>b&&safeHref(b.url)).map(b=>`<a href="${esc(b.url)}" target="_blank" rel="noopener"><span>${esc(b.label||T('Buy','구매'))}</span></a>`);
     return `<article><div class="cv">${okUrl(x.cover)?`<img src="${esc(imgAt(x.cover,900))}" alt="${t}" loading="lazy">`:''}</div><div class="d">${esc(x.date||'')}</div><h3>${t}</h3><p>${esc(T(x.text_en,x.text_ko))}</p>${lk.length?`<div class="lks">${lk.join('')}</div>`:''}${by.length?`<div class="buy"><div class="bh">${T('Online bookstores','온라인 서점')}</div><div class="bb">${by.join('')}</div></div>`:''}</article>`}).join('')}
 function renderAbout(){const a=S.about||{};
@@ -799,7 +799,7 @@ function renderEx(){
   const G=[['solo','Solo Exhibitions','개인전'],['group','Group Exhibitions','단체전'],['fair','Art Fairs','아트페어'],['other','Projects','프로젝트']];
   $('exl').onclick=ev=>{const b=ev.target.closest('.cvph');if(b){const x=S.sel.find(y=>[].concat(y.cv||[]).includes(b.dataset.sel));if(x)openSel(x)}};
   $('exl').innerHTML=G.map(([k,en,ko])=>{const l=ex.filter(e=>(['solo','group','fair','other'].includes(e.kind)?e.kind:'group')===k);if(!l.length)return'';let py=null;
-    return `<div class="cvs"><h2>${esc(T(en,ko))}</h2><ul>${l.map(e=>{const y=e.y!==py?e.y:'';py=e.y;const ph=S.sel.find(x=>[].concat(x.cv||[]).includes(e.id));return `<li${y?' class="ny"':''}><b>${esc(y)}</b><span>${esc(T(e.en,e.ko))}${ph?`<button class="cvph" data-sel="${esc(e.id)}">${T('Photos','전경')}</button>`:''}${okUrl(e.video)?`<a class="cvph" href="${esc(e.video)}" target="_blank" rel="noopener">${T('Video','영상')} ↗</a>`:''}</span></li>`}).join('')}</ul></div>`}).join('');
+    return `<div class="cvs"><h2>${esc(T(en,ko))}</h2><ul>${l.map(e=>{const y=e.y!==py?e.y:'';py=e.y;const ph=S.sel.find(x=>[].concat(x.cv||[]).includes(e.id));return `<li${y?' class="ny"':''}><b>${esc(y)}</b><span>${esc(T(e.en,e.ko))}${ph?`<button class="cvph" data-sel="${esc(e.id)}">${T('Photos','전경')}</button>`:''}${okUrl(e.video)?`<a class="cvph" href="${esc(e.video)}" target="_blank" rel="noopener">${esc(T(e.ven||'Video',e.vko||'영상'))} ↗</a>`:''}</span></li>`}).join('')}</ul></div>`}).join('');
 }
 document.addEventListener('click',e=>{if(e.target.id==='selmore'){selOpen=true;renderSel()}});
 function selList(){return [...S.sel].sort((a,b)=>((!!b.featured)-(!!a.featured))||(a.featured&&b.featured?((a.order??0)-(b.order??0)):0)||(b.year-a.year)||((a.order??0)-(b.order??0)))}
@@ -851,7 +851,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeGl()});
 fetch('/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   S.series=(d.series||[]).map(s=>({id:s.id,en:s.name_en,ko:s.name_ko,cover:s.cover||'',order:+s.order||0,note_en:s.note_en||'',note_ko:s.note_ko||''}));
   S.works=(d.works||[]).map(w=>({id:w.id,s:w.series,en:w.title_en,ko:w.title_ko,y:w.year,sz:w.size_ko,szen:w.size_en,m:w.medium,img:w.image,order:w.order??999,hidden:!!w.hidden,inq:w.inquire!==false,gal:w.gallery_url||'',galen:w.gallery_label_en||'',galko:w.gallery_label_ko||'',alten:w.alt_en||'',altko:w.alt_ko||''}));
-  S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,kind:e.kind||'group',order:+e.order||0,sel:!!e.selected,video:e.video||''}));
+  S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,kind:e.kind||'group',order:+e.order||0,sel:!!e.selected,video:e.video||'',vko:e.video_label_ko||'',ven:e.video_label_en||''}));
   S.sel=d.selected||[];
   S.photo=d.home&&d.home.photo||null;
   S.now=d.now||[];S.news=d.news||[];S.projects=d.projects||[];S.books=d.books||[];S.home=d.home||{};S.about=d.about||{};S.links=d.links||{};I18N=d.i18n||{};
