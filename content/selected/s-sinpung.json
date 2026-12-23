@@ -8,9 +8,11 @@
   "order": 0,
   "cover": "/img/ex/sp-1.webp",
   "photos": [
+    "/img/ex/sp-6.webp",
     "/img/ex/sp-2.webp",
     "/img/ex/sp-3.webp",
-    "/img/ex/sp-4.webp"
+    "/img/ex/sp-4.webp",
+    "/img/ex/sp-5.webp"
   ],
   "cv": "e044"
 }
