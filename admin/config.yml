@@ -221,6 +221,7 @@ collections:
     view_groups:
       - { label: 분류별, field: category }
     fields:
+      - { label: 목록에 보일 대표 이미지 (선택), name: cover, widget: image, required: false, hint: "비우면 첫 사진이 보여요." }
       - label: 추가 사진
         name: images
         widget: list
