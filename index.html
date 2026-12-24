@@ -549,12 +549,12 @@ dialog::backdrop{background:var(--bg)}
 .lblogo{font-size:13px;font-weight:500;letter-spacing:.22em;text-decoration:none;color:var(--ink);padding:12px 8px}
 .lbt span{color:var(--mute);font-size:13px}
 .lb .pic{position:relative;min-height:0}
-.lb .pic img,.lb .pic video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}.lb .pic video{width:100%;height:100%;background:#fff}.lb .pic [hidden]{display:none}
+.lb .pic img,.lb .pic video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}.lb .pic video{width:100%;height:auto;background:#000}.lb .pic [hidden],.arr[hidden]{display:none}
 .lb .cap{text-align:center;padding-top:16px;font-size:12px}
 .lb .cap b{display:block;font-size:14px;font-weight:600}.lb .cap span{color:var(--mute)}
 .arr{position:absolute;top:calc(50% - 26px);width:52px;height:52px;border:0;background:none;font-size:34px;font-weight:300;cursor:pointer}
 #lp{left:8px}#ln{right:8px}
-@media(max-width:760px){.lb{padding:6px 12px 16px}.arr{top:auto;bottom:12px}}
+@media(max-width:760px){.lb{padding:6px 12px 16px}.arr{top:calc(50% - 20px);width:40px;height:40px;font-size:26px;line-height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 1px 6px rgba(0,0,0,.18);color:#111;z-index:3;opacity:0;pointer-events:none;transition:opacity .25s}#dlg.ui .arr{opacity:1;pointer-events:auto}#lp{left:16px}#ln{right:16px}}
 </style>
 <dialog id="dlg" aria-label="Artwork" data-al="Artwork">
   <div class="lb">
@@ -701,7 +701,7 @@ function show(j){
   const dv=$('dvid');dv.pause();
   if(w.vid){$('dimg').hidden=true;$('dimg').removeAttribute('src');dv.hidden=false;dv.poster=w.img||'';dv.src=w.vid;dv.muted=true;dv.play().catch(()=>{})}
   else{dv.hidden=true;dv.removeAttribute('src');dv.load();$('dimg').hidden=false;$('dimg').src=big(w);$('dimg').alt=T(w.alten||w.en,w.altko||w.ko)}
-  $('dt').textContent=T(w.en,w.ko);$('dm').textContent=w.capt??cap(w);$('dpos').textContent=`${cur+1} / ${list.length}`;
+  $('dt').textContent=T(w.en,w.ko);$('dm').textContent=w.capt??cap(w);$('dpos').textContent=`${cur+1} / ${list.length}`;$('lp').hidden=$('ln').hidden=list.length<2;$('dpos').style.visibility=list.length<2?'hidden':'';
   let a='';
   if(w.id&&!w.capt){
     a+=`<button type="button" data-act="share">${T('Share','공유')}</button>`;
@@ -709,7 +709,7 @@ function show(j){
   }
   $('lact').innerHTML=a;
   if(w.id&&location.hash.startsWith('#w-')&&location.hash!=='#w-'+w.id)history.replaceState(history.state,'','#w-'+w.id);
-  if(!$('dlg').open)$('dlg').showModal();
+  if(!$('dlg').open)$('dlg').showModal();ui();
 }
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wk');if(!b)return;const w=list[+b.dataset.j];if(w&&w.id)openWork(w.id);else show(+b.dataset.j)});
 $('lback').addEventListener('click',()=>$('dlg').close());
@@ -721,6 +721,8 @@ $('lact').addEventListener('click',async e=>{const b=e.target.closest('button');
     $('cwork').hidden=false;$('cwork').textContent=T('Artwork: ','문의 작품: ')+info;
     if(!$('cm').value.trim())$('cm').value=T('Hello, I would like to ask about this artwork.\n\n','안녕하세요, 이 작품에 대해 문의드립니다.\n\n');
     location.hash='contact';setTimeout(()=>{openForm(false);$('cf').scrollIntoView({block:'start'})},80)}});
+let uiT;function ui(){const d=$('dlg');d.classList.add('ui');clearTimeout(uiT);uiT=setTimeout(()=>d.classList.remove('ui'),2000)}
+$('pic').addEventListener('click',ui);$('lp').addEventListener('click',ui);$('ln').addEventListener('click',ui);
 $('lp').addEventListener('click',()=>show(cur-1));$('ln').addEventListener('click',()=>show(cur+1));
 $('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 let tx=null;$('pic').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
@@ -762,6 +764,8 @@ function renderProjects(){PJG=[];
     return `<h2>${esc(T(en,ko))}</h2><div class="${c==='video'?'':'pg'}">${l.map(x=>{const yt=ytId(x.video),t=esc(T(x.title_en,x.title_ko));
       let m='';
       const vids=(x.videos||[]).filter(v=>okUrl(v.video));
+      if(!vids.length&&okUrl(x.video)&&/\.mp4$/i.test(x.video)&&okUrl(x.image)){x={...x,videos:[{video:x.video,image:x.image,title_ko:x.title_ko,title_en:x.title_en}]};PJG.push(x);
+        const tx=T(x.text_en,x.text_ko);return `<div class="pc"><button class="pv" data-vg="${PJG.length-1}" aria-label="${T('Play video','영상 재생')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button><b>${t}</b><small>${esc(T(x.sub_en,x.sub_ko))}</small>${tx?`<p>${esc(tx)}</p>`:''}</div>`}
       if(vids.length){PJG.push(x);const cv=okUrl(x.cover)?x.cover:(okUrl(x.image)?x.image:vids[0].image);m=`<button class="pv pvg" data-vg="${PJG.length-1}" aria-label="${T('Play videos','영상 보기')}: ${t}"><img src="${esc(imgAt(cv,900))}" alt="${t}" loading="lazy"><span class="scnt">${T(vids.length+' videos','영상 '+vids.length)}</span></button>`;
         const tx=T(x.text_en,x.text_ko);return `<div class="pc">${m}<b>${t}</b><small>${esc(T(x.sub_en,x.sub_ko))}</small>${tx?`<p>${esc(tx)}</p>`:''}</div>`}
       const mp4=okUrl(x.video)&&/\.mp4$/i.test(x.video)?x.video:'';
