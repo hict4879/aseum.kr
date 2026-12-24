@@ -7,7 +7,8 @@
   "image": "/img/image142.webp",
   "text_ko": "",
   "text_en": "",
-  "video": "",
+  "video": "/media/desert-cat-v2.mp4",
   "link": "",
-  "order": 3
+  "order": 3,
+  "hidden": true
 }

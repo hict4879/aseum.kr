@@ -228,6 +228,16 @@ collections:
         required: false
         hint: "넣으면 대표 이미지를 눌렀을 때 사진을 넘겨볼 수 있어요."
         field: { label: 사진, name: photo, widget: image }
+      - label: 영상 묶음
+        name: videos
+        widget: list
+        required: false
+        hint: "영상을 여러 개 넣으면 카드 하나에 묶여서, 누르면 넘겨보며 재생돼요."
+        fields:
+          - { label: 제목 (한글), name: title_ko, widget: string, required: false }
+          - { label: 제목 (영어), name: title_en, widget: string, required: false }
+          - { label: 첫 화면 사진, name: image, widget: image, required: false }
+          - { label: 영상 파일 (mp4), name: video, widget: file }
       - label: 분류
         name: category
         widget: select
@@ -244,7 +254,7 @@ collections:
       - { label: 사진, name: image, widget: image, required: false }
       - { label: 상세 설명 (한글), name: text_ko, widget: text, required: false }
       - { label: 상세 설명 (영어), name: text_en, widget: text, required: false }
-      - { label: 유튜브 영상 주소, name: video, widget: string, required: false, hint: "넣으면 사진을 눌렀을 때 영상이 재생돼요." }
+      - { label: 유튜브 영상 주소, name: video, widget: string, required: false, hint: "유튜브 주소, 또는 올린 mp4 파일 경로(/media/…). 넣으면 사진을 눌렀을 때 영상이 재생돼요." }
       - { label: 외부 링크, name: link, widget: string, required: false, hint: "https://로 시작" }
       - { label: 순서, name: order, widget: number, value_type: int, default: 99, required: false }
       - { label: 사이트에서 숨기기, name: hidden, widget: boolean, default: false, required: false }

@@ -118,7 +118,7 @@ html[data-lang=ko] .cvnote{letter-spacing:.02em;font-size:12.5px}
 .cvdl a{display:inline-flex;align-items:center;min-height:40px;margin-right:18px;font-size:12px;letter-spacing:.06em;color:var(--ink);text-underline-offset:4px}
 .pcard{display:block}
 .pc .pv{position:relative;display:block;width:100%;border:0;padding:0;background:var(--soft);cursor:pointer}
-.pc .pv img{width:100%;aspect-ratio:1.4;object-fit:cover}
+.pc .pv img{width:100%;aspect-ratio:1.4;object-fit:cover}.pc .pvg .scnt{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#111;font-size:11px;letter-spacing:.04em;padding:4px 8px}.pc .pvv{display:block;width:100%;aspect-ratio:1.4;object-fit:cover;background:#000}
 .pc .pv::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;margin:-12px 0 0 -8px;border-left:20px solid rgba(255,255,255,.95);border-top:12px solid transparent;border-bottom:12px solid transparent;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
 .pc p{margin:-8px 0 14px;font-size:12px;line-height:1.7;color:var(--ink)}
 .pc .tl{margin:-10px 0 14px}
@@ -549,7 +549,7 @@ dialog::backdrop{background:var(--bg)}
 .lblogo{font-size:13px;font-weight:500;letter-spacing:.22em;text-decoration:none;color:var(--ink);padding:12px 8px}
 .lbt span{color:var(--mute);font-size:13px}
 .lb .pic{position:relative;min-height:0}
-.lb .pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}
+.lb .pic img,.lb .pic video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}.lb .pic video{width:100%;height:100%;background:#fff}.lb .pic [hidden]{display:none}
 .lb .cap{text-align:center;padding-top:16px;font-size:12px}
 .lb .cap b{display:block;font-size:14px;font-weight:600}.lb .cap span{color:var(--mute)}
 .arr{position:absolute;top:calc(50% - 26px);width:52px;height:52px;border:0;background:none;font-size:34px;font-weight:300;cursor:pointer}
@@ -559,7 +559,7 @@ dialog::backdrop{background:var(--bg)}
 <dialog id="dlg" aria-label="Artwork" data-al="Artwork">
   <div class="lb">
     <div class="lbt"><button class="back" id="lback"><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button><a class="lblogo" href="#home" data-home>ASEUM</a><span id="dpos"></span></div>
-    <div class="pic" id="pic"><img id="dimg" alt=""></div>
+    <div class="pic" id="pic"><img id="dimg" alt=""><video id="dvid" controls playsinline loop preload="none" hidden></video></div>
     <div class="cap"><b id="dt"></b><span id="dm"></span><div class="lact" id="lact"></div></div>
   </div>
   <button class="arr" id="lp" aria-label="Previous" data-al="Previous">‹</button><button class="arr" id="ln" aria-label="Next" data-al="Next">›</button>
@@ -641,7 +641,7 @@ function goBack(){
 function openWork(id){const w=S.works.find(x=>x.id===id);if(!w)return;
   try{history.replaceState(Object.assign({},history.state,{sy:scrollY}),'')}catch(e){}
   history.pushState({lb:true,sy:scrollY},'','#w-'+id);depth++;route()}
-$('dlg').addEventListener('close',()=>{if(routing)return;if(location.hash.startsWith('#w-')){
+$('dlg').addEventListener('close',()=>{const dv=$('dvid');dv.pause();dv.removeAttribute('src');dv.load();if(routing)return;if(location.hash.startsWith('#w-')){
   if(lbPushed){lbPushed=false;depth-=2;history.back()}else{history.replaceState({sy:scrollY},'','#s-'+curSeries);updMeta('series')}}});
 $$('[data-back]').forEach(b=>b.addEventListener('click',goBack));
 
@@ -698,7 +698,9 @@ function renderSeries(){
 }
 function show(j){
   if(!list.length)return;cur=(j+list.length)%list.length;const w=list[cur];
-  $('dimg').src=big(w);$('dimg').alt=T(w.alten||w.en,w.altko||w.ko);
+  const dv=$('dvid');dv.pause();
+  if(w.vid){$('dimg').hidden=true;$('dimg').removeAttribute('src');dv.hidden=false;dv.poster=w.img||'';dv.src=w.vid;dv.muted=true;dv.play().catch(()=>{})}
+  else{dv.hidden=true;dv.removeAttribute('src');dv.load();$('dimg').hidden=false;$('dimg').src=big(w);$('dimg').alt=T(w.alten||w.en,w.altko||w.ko)}
   $('dt').textContent=T(w.en,w.ko);$('dm').textContent=w.capt??cap(w);$('dpos').textContent=`${cur+1} / ${list.length}`;
   let a='';
   if(w.id&&!w.capt){
@@ -759,7 +761,12 @@ function renderProjects(){PJG=[];
   $('pjl').innerHTML=G.map(([c,en,ko])=>{const l=all.filter(x=>(x.category||'media')===c);if(!l.length)return'';
     return `<h2>${esc(T(en,ko))}</h2><div class="${c==='video'?'':'pg'}">${l.map(x=>{const yt=ytId(x.video),t=esc(T(x.title_en,x.title_ko));
       let m='';
-      if(okUrl(x.image)&&yt)m=`<button class="pv" data-yt="${yt}" aria-label="${T('Play video','영상 재생')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
+      const vids=(x.videos||[]).filter(v=>okUrl(v.video));
+      if(vids.length){PJG.push(x);const cv=okUrl(x.cover)?x.cover:(okUrl(x.image)?x.image:vids[0].image);m=`<button class="pv pvg" data-vg="${PJG.length-1}" aria-label="${T('Play videos','영상 보기')}: ${t}"><img src="${esc(imgAt(cv,900))}" alt="${t}" loading="lazy"><span class="scnt">${T(vids.length+' videos','영상 '+vids.length)}</span></button>`;
+        const tx=T(x.text_en,x.text_ko);return `<div class="pc">${m}<b>${t}</b><small>${esc(T(x.sub_en,x.sub_ko))}</small>${tx?`<p>${esc(tx)}</p>`:''}</div>`}
+      const mp4=okUrl(x.video)&&/\.mp4$/i.test(x.video)?x.video:'';
+      if(mp4&&okUrl(x.image))m=`<button class="pv" data-mp4="${esc(mp4)}" data-poster="${esc(imgAt(x.image,900))}" aria-label="${T('Play video','영상 재생')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
+      else if(okUrl(x.image)&&yt)m=`<button class="pv" data-yt="${yt}" aria-label="${T('Play video','영상 재생')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
       else if(yt)m=`<div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${t}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
       else if(okUrl(x.image)&&(x.images||[]).filter(okUrl).length){const n=1+(x.images||[]).filter(okUrl).length;PJG.push(x);m=`<button class="pzs" data-g="${PJG.length-1}" aria-label="${T('View photos','사진 보기')}: ${t}"><img src="${esc(imgAt(okUrl(x.cover)?x.cover:x.image,900))}" alt="${t}" loading="lazy"><span class="scnt">${T(n+' photos','사진 '+n)}</span></button>`}
       else if(okUrl(x.image))m=`<button class="pz" data-src="${esc(imgAt(x.image,1600))}" data-t="${t}" data-s="${esc(T(x.sub_en,x.sub_ko))}" aria-label="${T('View larger','크게 보기')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
@@ -772,7 +779,10 @@ function closePjv(){const v=$('pjv');if(v.hidden)return;v.hidden=true;v.querySel
 $('pjv').addEventListener('click',e=>{if(!e.target.closest('figcaption'))closePjv()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePjv()});
 addEventListener('hashchange',closePjv);
-$('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;const d=document.createElement('div');d.className='vf';
+$('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;
+  if(b.dataset.vg){const x=PJG[+b.dataset.vg];list=(x.videos||[]).filter(v=>okUrl(v.video)).map(v=>({vid:v.video,img:okUrl(v.image)?v.image:'',en:v.title_en||v.title_ko||x.title_en,ko:v.title_ko||x.title_ko,capt:T(v.sub_en||x.sub_en,v.sub_ko||x.sub_ko)}));show(0);return}
+  if(b.dataset.mp4){const v=document.createElement('video');v.className='pvv';v.src=b.dataset.mp4;v.poster=b.dataset.poster||'';v.controls=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.muted=true;v.setAttribute('playsinline','');b.replaceWith(v);v.play().catch(()=>{});return}
+  const d=document.createElement('div');d.className='vf';
   d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?rel=0&autoplay=1" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
 function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
   $('bkl').innerHTML=l.map(x=>{const t=esc(T(x.title_en,x.title_ko));

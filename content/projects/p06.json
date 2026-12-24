@@ -9,5 +9,14 @@
   "text_en": "",
   "video": "",
   "link": "",
-  "order": 6
+  "order": 6,
+  "images": [
+    "/img/gd-da-display2.webp",
+    "/img/gd-da-table.webp",
+    "/img/gd-da-mug-bottle.webp",
+    "/img/gd-da-tshirt-cap.webp",
+    "/img/gd-da-wear.webp",
+    "/img/gd-da-mug.webp",
+    "/img/gd-da-lineup.webp"
+  ]
 }

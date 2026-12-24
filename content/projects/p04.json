@@ -1,13 +1,27 @@
 {
   "category": "media",
-  "title_ko": "미디어 아트 공간 적용",
-  "title_en": "Media art in space",
-  "sub_ko": "공간 적용 시뮬레이션",
-  "sub_en": "Application",
+  "title_ko": "가상 전시",
+  "title_en": "Virtual Installation",
+  "sub_ko": "사막과 고양이 · 공간 설치 시뮬레이션",
+  "sub_en": "Desert & Cat · Installation simulation",
   "image": "/img/image143.webp",
   "text_ko": "",
   "text_en": "",
   "video": "",
   "link": "",
-  "order": 4
+  "order": 1.5,
+  "videos": [
+    {
+      "title_ko": "가상 전시 — 푸른 사막",
+      "title_en": "Virtual Installation — Blue Desert",
+      "image": "/img/image143.webp",
+      "video": "/media/space-1.mp4"
+    },
+    {
+      "title_ko": "가상 전시 — 분홍 사막",
+      "title_en": "Virtual Installation — Pink Desert",
+      "image": "/img/space-2.webp",
+      "video": "/media/space-2.mp4"
+    }
+  ]
 }

@@ -1,0 +1,14 @@
+{
+  "category": "media",
+  "title_ko": "가상 전시 — 분홍 사막",
+  "title_en": "Virtual Installation — Pink Desert",
+  "sub_ko": "사막과 고양이 · 공간 설치 시뮬레이션",
+  "sub_en": "Desert & Cat · Installation simulation",
+  "image": "/img/space-2.webp",
+  "text_ko": "",
+  "text_en": "",
+  "video": "/media/space-2.mp4",
+  "link": "",
+  "order": 1.6,
+  "hidden": true
+}
