@@ -703,7 +703,6 @@ function show(j){
   let a='';
   if(w.id&&!w.capt){
     a+=`<button type="button" data-act="share">${T('Share','공유')}</button>`;
-    if(w.inq!==false)a+=`<button type="button" data-act="inq">${T('Inquire about this artwork','작품 문의')}</button>`;
     if(safeHref(w.gal))a+=`<a href="${esc(w.gal)}" target="_blank" rel="noopener">${esc(T(w.galen||'View at gallery',w.galko||'갤러리에서 보기'))} ↗</a>`;
   }
   $('lact').innerHTML=a;
