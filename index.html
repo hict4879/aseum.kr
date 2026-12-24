@@ -56,6 +56,8 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 .gi.on{opacity:1;outline:1.5px solid var(--ink)}.gi:hover{opacity:1}
 .gi.gv::after{content:"";position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;border-left:15px solid rgba(255,255,255,.95);border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
 @media(max-width:760px){.gw{padding:6px 12px 40px}.gst{height:56vh}.gg{grid-template-columns:repeat(4,1fr);gap:6px;padding-top:16px}.gcap{padding:12px 0 16px}}
+.vexv{position:relative;display:block;width:100%;border:0;padding:0;background:#eee;cursor:zoom-in}.vexv video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#vex{margin-top:64px}.vexp{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(0,0,0,.2);transition:opacity .3s}.vexp::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}.vexv.playing .vexp{opacity:0}.vexc{margin:12px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}@media(max-width:760px){#vex{margin-top:48px}}.vexc b{display:block;margin-bottom:4px;font-size:15px;font-weight:600;color:var(--ink)}
 </style>
 <style>
 /* ===== additions: home info, now, notes, inquiry, news, sns ===== */
@@ -358,6 +360,9 @@ html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Exhibitions</span><span lang="ko">전시 이력</span></h1>
   <div id="exnow" hidden><h2 class="selh"><span lang="en">Current &amp; upcoming</span><span lang="ko">현재 · 예정 전시</span></h2><div class="nowl" id="exnowl"></div></div>
+  <div id="vex">
+    <button class="vexv" id="vexb" aria-label="Virtual exhibition"><video id="vexvid" src="/media/virtual-exhibition.mp4" poster="/img/virtual-exhibition.webp" muted loop playsinline autoplay preload="metadata"></video><span class="vexp" aria-hidden="true"></span></button>
+    <p class="vexc">▶ Virtual Exhibition</p></div>
   <div id="selwrap" hidden>
     <h2 class="selh"><span lang="en">Installation views</span><span lang="ko">주요 전시 전경</span></h2>
     <div class="selg" id="selg"></div><button class="selmore" id="selmore" hidden></button>
@@ -860,6 +865,8 @@ $('gimg').addEventListener('click',()=>{list=galList;show(gcur)});
 $('gal').addEventListener('keydown',e=>{if($('dlg').open)return;if(e.key==='ArrowLeft')gshow(gcur-1);if(e.key==='ArrowRight')gshow(gcur+1)});
 $('gal').addEventListener('close',()=>{const v=$('gvid');v.pause();v.removeAttribute('src');v.load()});
 $('gback').addEventListener('click',()=>$('gal').close());
+{const v=$('vexvid'),b=$('vexb');v.addEventListener('playing',()=>b.classList.add('playing'));v.addEventListener('pause',()=>b.classList.remove('playing'));}
+$('vexb').addEventListener('click',()=>{list=[{vid:'/media/virtual-exhibition.mp4',img:'/img/virtual-exhibition.webp',en:'Virtual Exhibition',ko:'Virtual Exhibition',capt:T('Selected works hung in a glass gallery in the forest','숲속 유리 전시장에 대표작을 걸어 본 가상 전시')}];show(0)});
 addEventListener('hashchange',()=>{if($('gal').open)$('gal').close()});
 function openSel(x){const ps=[x.cover,...(x.photos||[])].filter(okUrl);
   list=ps.map((p,i)=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));openGal(list,T(x.title_en,x.title_ko),T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:''))}
