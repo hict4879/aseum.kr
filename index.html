@@ -44,6 +44,18 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;color:var(--mute);font-size:12px}
 .back:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gal{overflow-y:auto;overscroll-behavior:contain}
+.gw{max-width:1000px;margin:0 auto;padding:10px 24px 60px}
+.gst{position:relative;height:min(68vh,720px);margin-top:6px}
+.gst img,.gst video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}.gst video{width:100%;height:auto;background:#000;cursor:auto}.gst [hidden]{display:none}
+.garr{position:absolute;top:calc(50% - 20px);width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 1px 6px rgba(0,0,0,.18);color:#111;font-size:26px;line-height:38px;padding:0;cursor:pointer;z-index:2}#gp{left:8px}#gn{right:8px}
+.gcap{text-align:center;padding:14px 0 22px;font-size:12px}.gcap b{display:block;font-size:14px;font-weight:600}.gcap span{color:var(--mute)}
+.gg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border-top:1px solid var(--line,#e6e6e6);padding-top:22px}
+.gi{display:block;position:relative;width:100%;aspect-ratio:1;border:0;padding:0;background:var(--soft,#f3f3f3);cursor:pointer;opacity:.55;transition:opacity .2s;outline-offset:2px}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.gi.on{opacity:1;outline:1.5px solid var(--ink)}.gi:hover{opacity:1}
+.gi.gv::after{content:"";position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;border-left:15px solid rgba(255,255,255,.95);border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+@media(max-width:760px){.gw{padding:6px 12px 40px}.gst{height:56vh}.gg{grid-template-columns:repeat(4,1fr);gap:6px;padding-top:16px}.gcap{padding:12px 0 16px}}
 </style>
 <style>
 /* ===== additions: home info, now, notes, inquiry, news, sns ===== */
@@ -545,7 +557,7 @@ html[data-lang=ko] .ct .send{letter-spacing:.08em;font-size:14px}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:var(--bg)}
 .lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:10px 70px 22px}
-.lbt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:52px}.lbt .back{justify-self:start}.lbt #dpos{justify-self:end}
+.lbt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:52px}.lbt .back{justify-self:start}.lbt #dpos,.lbt #gpos{justify-self:end}
 .lblogo{font-size:13px;font-weight:500;letter-spacing:.22em;text-decoration:none;color:var(--ink);padding:12px 8px}
 .lbt span{color:var(--mute);font-size:13px}
 .lb .pic{position:relative;min-height:0}
@@ -564,6 +576,13 @@ dialog::backdrop{background:var(--bg)}
   </div>
   <button class="arr" id="lp" aria-label="Previous" data-al="Previous">‹</button><button class="arr" id="ln" aria-label="Next" data-al="Next">›</button>
 </dialog>
+<dialog id="gal" aria-label="Gallery"><div class="gw">
+  <div class="lbt"><button class="back" id="gback"><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button><a class="lblogo" href="#home" data-home>ASEUM</a><span id="gpos"></span></div>
+  <div class="gst" id="gst"><img id="gimg" alt=""><video id="gvid" controls playsinline loop preload="none" hidden></video>
+    <button class="garr" id="gp" aria-label="Previous">‹</button><button class="garr" id="gn" aria-label="Next">›</button></div>
+  <div class="gcap"><b id="gt"></b><span id="gs"></span></div>
+  <div class="gg" id="gg"></div>
+</div></dialog>
 
 <script>
 {
@@ -652,7 +671,7 @@ $('mexp').addEventListener('click',()=>{const o=$('msub').hidden;$('msub').hidde
 $('mb').addEventListener('click',()=>{const o=mnav.classList.toggle('open');$('mb').setAttribute('aria-expanded',o)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 mnav.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash)closeMenu()});
-function goHome(e){if(e)e.preventDefault();closeMenu();
+function goHome(e){if(e)e.preventDefault();closeMenu();if($('gal').open)$('gal').close();
   const fm=$('fmenu');if(fm){fm.classList.remove('open');$('fbtn').setAttribute('aria-expanded',false)}
   if($('dlg').open)$('dlg').close();
   if(location.hash==='#home')route();else location.hash='home';
@@ -777,14 +796,14 @@ function renderProjects(){PJG=[];
       const tx=T(x.text_en,x.text_ko);
       return `<div class="pc"${c==='video'?' style="max-width:720px"':''}>${m}<b>${t}</b><small>${esc(T(x.sub_en,x.sub_ko))}</small>${tx?`<p>${esc(tx)}</p>`:''}${safeHref(x.link)?`<a class="tl" href="${esc(x.link)}" target="_blank" rel="noopener">${T('More','더 보기')} ↗</a>`:''}</div>`}).join('')}</div>`}).join('');
 }
-$('pjl').addEventListener('click',e=>{const g=e.target.closest('.pzs');if(g){const x=PJG[+g.dataset.g];list=[x.image,...(x.images||[])].filter(okUrl).map(p=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.sub_en,x.sub_ko)}));show(0);return}});
+$('pjl').addEventListener('click',e=>{const g=e.target.closest('.pzs');if(g){const x=PJG[+g.dataset.g];list=[x.image,...(x.images||[])].filter(okUrl).map(p=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.sub_en,x.sub_ko)}));openGal(list,T(x.title_en,x.title_ko),T(x.sub_en,x.sub_ko));return}});
 $('pjl').addEventListener('click',e=>{const z=e.target.closest('.pz');if(z){const v=$('pjv');v.querySelector('img').src=z.dataset.src;v.querySelector('img').alt=z.dataset.t;v.querySelector('b').textContent=z.dataset.t;v.querySelector('small').textContent=z.dataset.s;v.hidden=false;document.body.style.overflow='hidden';return}});
 function closePjv(){const v=$('pjv');if(v.hidden)return;v.hidden=true;v.querySelector('img').src='';document.body.style.overflow=''}
 $('pjv').addEventListener('click',e=>{if(!e.target.closest('figcaption'))closePjv()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePjv()});
 addEventListener('hashchange',closePjv);
 $('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;
-  if(b.dataset.vg){const x=PJG[+b.dataset.vg];list=(x.videos||[]).filter(v=>okUrl(v.video)).map(v=>({vid:v.video,img:okUrl(v.image)?v.image:'',en:v.title_en||v.title_ko||x.title_en,ko:v.title_ko||x.title_ko,capt:T(v.sub_en||x.sub_en,v.sub_ko||x.sub_ko)}));show(0);return}
+  if(b.dataset.vg){const x=PJG[+b.dataset.vg];list=(x.videos||[]).filter(v=>okUrl(v.video)).map(v=>({vid:v.video,img:okUrl(v.image)?v.image:'',en:v.title_en||v.title_ko||x.title_en,ko:v.title_ko||x.title_ko,capt:T(v.sub_en||x.sub_en,v.sub_ko||x.sub_ko)}));openGal(list,T(x.title_en,x.title_ko),T(x.sub_en,x.sub_ko));return}
   if(b.dataset.mp4){const v=document.createElement('video');v.className='pvv';v.src=b.dataset.mp4;v.poster=b.dataset.poster||'';v.controls=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.muted=true;v.setAttribute('playsinline','');b.replaceWith(v);v.play().catch(()=>{});return}
   const d=document.createElement('div');d.className='vf';
   d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?rel=0&autoplay=1" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
@@ -824,8 +843,26 @@ function renderEx(){
 }
 document.addEventListener('click',e=>{if(e.target.id==='selmore'){selOpen=true;renderSel()}});
 function selList(){return [...S.sel].sort((a,b)=>((!!b.featured)-(!!a.featured))||(a.featured&&b.featured?((a.order??0)-(b.order??0)):0)||(b.year-a.year)||((a.order??0)-(b.order??0)))}
+let galList=[],gcur=0;
+function gshow(k){const n=galList.length;gcur=(k+n)%n;const w=galList[gcur],im=$('gimg'),v=$('gvid');v.pause();
+  if(w.vid){im.hidden=true;im.removeAttribute('src');v.hidden=false;v.poster=w.img||'';v.src=w.vid;v.muted=true;v.play().catch(()=>{})}
+  else{v.hidden=true;v.removeAttribute('src');v.load();im.hidden=false;im.src=big(w);im.alt=T(w.en,w.ko)}
+  $('gt').textContent=T(w.en,w.ko);$('gs').textContent=w.capt||'';$('gpos').textContent=`${gcur+1} / ${n}`;
+  $('gg').querySelectorAll('.gi').forEach((b,i)=>b.classList.toggle('on',i===gcur))}
+function openGal(items){if(items.length<2){list=items;show(0);return}
+  galList=items;
+  $('gg').innerHTML=items.map((w,i)=>`<button class="gi${w.vid?' gv':''}" data-i="${i}" aria-label="${esc(T(w.en,w.ko))} ${i+1}"><img src="${esc(imgAt(w.img,600))}" data-full="${esc(w.img)}" alt="" loading="lazy" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"></button>`).join('');
+  const g=$('gal');if(!g.open)g.showModal();g.scrollTop=0;gshow(0)}
+$('gg').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;gshow(+b.dataset.i);$('gal').scrollTo({top:0,behavior:'smooth'})});
+$('gp').addEventListener('click',()=>gshow(gcur-1));$('gn').addEventListener('click',()=>gshow(gcur+1));
+$('gimg').addEventListener('click',()=>{list=galList;show(gcur)});
+{let sx=null;$('gst').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('gst').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)gshow(gcur+(d<0?1:-1));sx=null})}
+$('gal').addEventListener('keydown',e=>{if($('dlg').open)return;if(e.key==='ArrowLeft')gshow(gcur-1);if(e.key==='ArrowRight')gshow(gcur+1)});
+$('gal').addEventListener('close',()=>{const v=$('gvid');v.pause();v.removeAttribute('src');v.load()});
+$('gback').addEventListener('click',()=>$('gal').close());
+addEventListener('hashchange',()=>{if($('gal').open)$('gal').close()});
 function openSel(x){const ps=[x.cover,...(x.photos||[])].filter(okUrl);
-  list=ps.map((p,i)=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));show(0)}
+  list=ps.map((p,i)=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));openGal(list,T(x.title_en,x.title_ko),T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:''))}
 let selOpen=false;
 function renderSel(){
   const l=selList();
