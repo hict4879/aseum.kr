@@ -665,7 +665,13 @@ function goBack(){
 function openWork(id){const w=S.works.find(x=>x.id===id);if(!w)return;
   try{history.replaceState(Object.assign({},history.state,{sy:scrollY}),'')}catch(e){}
   history.pushState({lb:true,sy:scrollY},'','#w-'+id);depth++;route()}
-$('dlg').addEventListener('close',()=>{const dv=$('dvid');dv.pause();dv.removeAttribute('src');dv.load();if(routing)return;if(location.hash.startsWith('#w-')){
+/* phone back button closes viewer layers instead of leaving the page */
+const LAY=[];let popClosing=false,ignorePop=0;
+function pushLayer(id){LAY.push(id);try{history.pushState({layer:LAY.length},'',location.href)}catch(e){}}
+function layerClosed(id){const i=LAY.lastIndexOf(id);if(i<0)return;LAY.splice(i,1);if(popClosing){popClosing=false;return}ignorePop++;history.back()}
+addEventListener('popstate',()=>{if(ignorePop){ignorePop--;return}const id=LAY[LAY.length-1];if(!id)return;if(id==='pjv'){popClosing=true;closePjv();return}const d=$(id);if(d&&d.open){popClosing=true;d.close()}else LAY.pop()});
+$('gal').addEventListener('close',()=>layerClosed('gal'));
+$('dlg').addEventListener('close',()=>{layerClosed('dlg');const dv=$('dvid');dv.pause();dv.removeAttribute('src');dv.load();if(routing)return;if(location.hash.startsWith('#w-')){
   if(lbPushed){lbPushed=false;depth-=2;history.back()}else{history.replaceState({sy:scrollY},'','#s-'+curSeries);updMeta('series')}}});
 $$('[data-back]').forEach(b=>b.addEventListener('click',goBack));
 
@@ -676,7 +682,7 @@ $('mexp').addEventListener('click',()=>{const o=$('msub').hidden;$('msub').hidde
 $('mb').addEventListener('click',()=>{const o=mnav.classList.toggle('open');$('mb').setAttribute('aria-expanded',o)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 mnav.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash)closeMenu()});
-function goHome(e){if(e)e.preventDefault();closeMenu();if($('gal').open)$('gal').close();
+function goHome(e){if(e)e.preventDefault();closeMenu();LAY.length=0;if($('gal').open)$('gal').close();
   const fm=$('fmenu');if(fm){fm.classList.remove('open');$('fbtn').setAttribute('aria-expanded',false)}
   if($('dlg').open)$('dlg').close();
   if(location.hash==='#home')route();else location.hash='home';
@@ -733,7 +739,7 @@ function show(j){
   }
   $('lact').innerHTML=a;
   if(w.id&&location.hash.startsWith('#w-')&&location.hash!=='#w-'+w.id)history.replaceState(history.state,'','#w-'+w.id);
-  if(!$('dlg').open)$('dlg').showModal();ui();
+  if(!$('dlg').open){$('dlg').showModal();if(!location.hash.startsWith('#w-'))pushLayer('dlg')}ui();
 }
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wk');if(!b)return;const w=list[+b.dataset.j];if(w&&w.id)openWork(w.id);else show(+b.dataset.j)});
 $('lback').addEventListener('click',()=>$('dlg').close());
@@ -802,11 +808,11 @@ function renderProjects(){PJG=[];
       return `<div class="pc"${c==='video'?' style="max-width:720px"':''}>${m}<b>${t}</b><small>${esc(T(x.sub_en,x.sub_ko))}</small>${tx?`<p>${esc(tx)}</p>`:''}${safeHref(x.link)?`<a class="tl" href="${esc(x.link)}" target="_blank" rel="noopener">${T('More','더 보기')} ↗</a>`:''}</div>`}).join('')}</div>`}).join('');
 }
 $('pjl').addEventListener('click',e=>{const g=e.target.closest('.pzs');if(g){const x=PJG[+g.dataset.g];list=[x.image,...(x.images||[])].filter(okUrl).map(p=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.sub_en,x.sub_ko)}));openGal(list,T(x.title_en,x.title_ko),T(x.sub_en,x.sub_ko));return}});
-$('pjl').addEventListener('click',e=>{const z=e.target.closest('.pz');if(z){const v=$('pjv');v.querySelector('img').src=z.dataset.src;v.querySelector('img').alt=z.dataset.t;v.querySelector('b').textContent=z.dataset.t;v.querySelector('small').textContent=z.dataset.s;v.hidden=false;document.body.style.overflow='hidden';return}});
-function closePjv(){const v=$('pjv');if(v.hidden)return;v.hidden=true;v.querySelector('img').src='';document.body.style.overflow=''}
+$('pjl').addEventListener('click',e=>{const z=e.target.closest('.pz');if(z){const v=$('pjv');v.querySelector('img').src=z.dataset.src;v.querySelector('img').alt=z.dataset.t;v.querySelector('b').textContent=z.dataset.t;v.querySelector('small').textContent=z.dataset.s;if(v.hidden)pushLayer('pjv');v.hidden=false;document.body.style.overflow='hidden';return}});
+function closePjv(){const v=$('pjv');if(v.hidden)return;v.hidden=true;layerClosed('pjv');v.querySelector('img').src='';document.body.style.overflow=''}
 $('pjv').addEventListener('click',e=>{if(!e.target.closest('figcaption'))closePjv()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePjv()});
-addEventListener('hashchange',closePjv);
+addEventListener('hashchange',()=>{if(!$('pjv').hidden){LAY.length=0;closePjv()}});
 $('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;
   if(b.dataset.vg){const x=PJG[+b.dataset.vg];list=(x.videos||[]).filter(v=>okUrl(v.video)).map(v=>({vid:v.video,img:okUrl(v.image)?v.image:'',en:v.title_en||v.title_ko||x.title_en,ko:v.title_ko||x.title_ko,capt:T(v.sub_en||x.sub_en,v.sub_ko||x.sub_ko)}));openGal(list,T(x.title_en,x.title_ko),T(x.sub_en,x.sub_ko));return}
   if(b.dataset.mp4){const v=document.createElement('video');v.className='pvv';v.src=b.dataset.mp4;v.poster=b.dataset.poster||'';v.controls=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.muted=true;v.setAttribute('playsinline','');b.replaceWith(v);v.play().catch(()=>{});return}
@@ -857,7 +863,7 @@ function gshow(k){const n=galList.length;gcur=(k+n)%n;const w=galList[gcur],im=$
 function openGal(items){if(items.length<2){list=items;show(0);return}
   galList=items;
   $('gg').innerHTML=items.map((w,i)=>`<button class="gi${w.vid?' gv':''}" data-i="${i}" aria-label="${esc(T(w.en,w.ko))} ${i+1}"><img src="${esc(imgAt(w.img,600))}" data-full="${esc(w.img)}" alt="" loading="lazy" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"></button>`).join('');
-  const g=$('gal');if(!g.open)g.showModal();g.scrollTop=0;gshow(0)}
+  const g=$('gal');if(!g.open){g.showModal();pushLayer('gal')}g.scrollTop=0;gshow(0)}
 $('gg').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;gshow(+b.dataset.i);$('gal').scrollTo({top:0,behavior:'smooth'})});
 $('gp').addEventListener('click',()=>gshow(gcur-1));$('gn').addEventListener('click',()=>gshow(gcur+1));
 $('gimg').addEventListener('click',()=>{list=galList;show(gcur)});
@@ -867,7 +873,7 @@ $('gal').addEventListener('close',()=>{const v=$('gvid');v.pause();v.removeAttri
 $('gback').addEventListener('click',()=>$('gal').close());
 {const v=$('vexvid'),b=$('vexb');v.addEventListener('playing',()=>b.classList.add('playing'));v.addEventListener('pause',()=>b.classList.remove('playing'));}
 $('vexb').addEventListener('click',()=>{list=[{vid:'/media/virtual-exhibition.mp4',img:'/img/virtual-exhibition.webp',en:'Virtual Exhibition',ko:'Virtual Exhibition',capt:T('Selected works hung in a glass gallery in the forest','숲속 유리 전시장에 대표작을 걸어 본 가상 전시')}];show(0)});
-addEventListener('hashchange',()=>{if($('gal').open)$('gal').close()});
+addEventListener('hashchange',()=>{if($('gal').open){LAY.length=0;$('gal').close()}});
 function openSel(x){const ps=[x.cover,...(x.photos||[])].filter(okUrl);
   const cs=x.captions||[];list=ps.map((p,i)=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:(cs[i]&&(cs[i].ko||cs[i].en))?T(cs[i].en||cs[i].ko,cs[i].ko||cs[i].en):T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));openGal(list,T(x.title_en,x.title_ko),T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:''))}
 let selOpen=false;
@@ -875,7 +881,7 @@ function renderSel(){
   const l=selList();
   $('selwrap').hidden=!l.length;
   const MAX=4,more=l.length>MAX&&!selOpen;
-  $('selg').innerHTML=l.slice(0,more?MAX:l.length).map((x,k)=>{const n=[x.cover,...(x.photos||[])].filter(okUrl).length;return `<button class="selc" data-k="${k}"><span class="sim"><img src="${esc(imgAt(x.cover,600))}" alt="" loading="lazy">${n>1?`<span class="scnt">${T(n+' photos','사진 '+n)}</span>`:''}</span><b>${esc(T(x.title_en,x.title_ko))}</b><small>${esc(T(x.venue_en,x.venue_ko))}${x.dates?'<br>'+esc(x.dates):''}</small></button>`}).join('');
+  $('selg').innerHTML=l.slice(0,more?MAX:l.length).map((x,k)=>{const n=[x.cover,...(x.photos||[])].filter(okUrl).length;return `<button class="selc" data-k="${k}"><span class="sim"><img src="${esc(imgAt(okUrl(x.card)?x.card:x.cover,600))}" alt="" loading="lazy">${n>1?`<span class="scnt">${T(n+' photos','사진 '+n)}</span>`:''}</span><b>${esc(T(x.title_en,x.title_ko))}</b><small>${esc(T(x.venue_en,x.venue_ko))}${x.dates?'<br>'+esc(x.dates):''}</small></button>`}).join('');
   $('selg').onclick=e=>{const b=e.target.closest('.selc');if(b)openSel(l[+b.dataset.k])};
   $('selmore').hidden=!more;$('selmore').textContent=T(`More installation views (${l.length-MAX})`,`전시 전경 더 보기 (${l.length-MAX})`);
 }
