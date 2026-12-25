@@ -5,7 +5,7 @@
   "venue_en": "Collabo House Dosan, Seoul · Solo exhibition",
   "dates": "2024",
   "year": 2024,
-  "order": 0,
+  "order": 4,
   "cover": "/img/ex/colla-1.webp",
   "photos": [
     "/img/ex/colla-2.webp",
@@ -15,5 +15,6 @@
     "/img/ex/colla-7.webp",
     "/img/ex/colla-6.webp"
   ],
-  "cv": "e039"
+  "cv": "e039",
+  "featured": true
 }

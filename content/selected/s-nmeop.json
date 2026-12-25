@@ -5,12 +5,13 @@
   "venue_en": "Fandom Us Gallery, Seoul · Solo exhibition",
   "dates": "2025.8.8 – 9.7",
   "year": 2025,
-  "order": 0,
+  "order": 5,
   "cover": "/img/ex/nm-1.webp",
   "photos": [
     "/img/ex/nm-2.webp",
     "/img/ex/nm-3.webp",
     "/img/ex/nm-4.webp"
   ],
-  "cv": "e026"
+  "cv": "e026",
+  "featured": true
 }

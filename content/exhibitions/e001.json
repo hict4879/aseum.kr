@@ -1,7 +1,8 @@
 {
   "year": 2026,
   "kind": "group",
-  "text_ko": "롱파취화 그룹전 (다나 갤러리, 서울)",
-  "text_en": "Longpa Chwihwa Group Exhibition (Dana Gallery, Seoul)",
-  "order": 10
+  "text_ko": "롱파취화 6인전 (다나 갤러리, 서울)",
+  "text_en": "Longpa Chwihwa Six-Person Exhibition (Dana Gallery, Seoul)",
+  "order": 10,
+  "selected": true
 }

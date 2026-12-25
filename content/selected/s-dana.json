@@ -1,12 +1,13 @@
 {
-  "title_ko": "롱파취화 그룹전",
-  "title_en": "Longpa Chwihwa Group Exhibition",
+  "title_ko": "롱파취화 6인전",
+  "title_en": "Longpa Chwihwa Six-Person Exhibition",
   "venue_ko": "다나 갤러리, 서울 · 단체전",
   "venue_en": "Dana Gallery, Seoul · Group exhibition",
   "dates": "2026",
   "year": 2026,
-  "order": 4,
+  "order": 9,
   "cover": "/img/ex/dana-1.webp",
   "photos": [],
-  "cv": "e001"
+  "cv": "e001",
+  "featured": true
 }

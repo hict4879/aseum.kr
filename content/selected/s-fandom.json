@@ -1,14 +1,15 @@
 {
-  "title_ko": "팬덤어스 갤러리 개관전",
-  "title_en": "Fandom Us Gallery Opening Exhibition",
+  "title_ko": "팬덤어스 갤러리 개관 18인전",
+  "title_en": "Fandom Us Gallery Opening Exhibition — 18 Artists",
   "venue_ko": "팬덤어스 갤러리, 서울 · 단체전",
   "venue_en": "Fandom Us Gallery, Seoul · Group exhibition",
   "dates": "2026",
   "year": 2026,
-  "order": 5,
+  "order": 7,
   "cover": "/img/ex/fdu-1.webp",
   "photos": [
     "/img/ex/fdu-2.webp"
   ],
-  "cv": "e075"
+  "cv": "e075",
+  "featured": true
 }

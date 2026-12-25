@@ -1,8 +1,8 @@
 {
-  "title_ko": "해외 아트페어",
-  "title_en": "International Art Fairs",
-  "venue_ko": "모나코 · 파리 · 브뤼셀 외 · 아트페어",
-  "venue_en": "Monaco · Paris · Brussels and more · Art fairs",
+  "title_ko": "해외 전시 · 아트페어",
+  "title_en": "International Exhibitions & Art Fairs",
+  "venue_ko": "모나코 · 밀라노 · 브뤼셀 · 스페인",
+  "venue_en": "Monaco · Milan · Brussels · Spain",
   "dates": "2023 – 2025",
   "year": 2025,
   "order": 6,
@@ -11,20 +11,57 @@
     "/img/ex/af-2.webp",
     "/img/ex/af-3.webp",
     "/img/ex/af-4.webp",
-    "/img/ex/af-5.webp"
+    "/img/ex/af-5.webp",
+    "/img/ex/af-6.webp",
+    "/img/ex/af-7.webp",
+    "/img/ex/af-8.webp",
+    "/img/ex/af-9.webp"
   ],
   "captions": [
-    {},
-    {},
     {
-      "ko": "MONACO ART FAIR 2024 · 모나트 갤러리",
-      "en": "MONACO ART FAIR 2024 · Monat Gallery"
+      "ko": "(un)fair MILAN 2024 · 모나트 갤러리, 수퍼스튜디오 맥시",
+      "en": "(un)fair MILAN 2024 · Monat Gallery, Superstudio Maxi"
+    },
+    {
+      "ko": "BRUSSELS ART FAIR 2023 · 모나트 갤러리",
+      "en": "BRUSSELS ART FAIR 2023 · Monat Gallery"
     },
     {
       "ko": "MONACO ART FAIR 2024 · 모나트 갤러리",
       "en": "MONACO ART FAIR 2024 · Monat Gallery"
     },
-    {}
+    {
+      "ko": "MONACO ART FAIR 2024 · 모나트 갤러리",
+      "en": "MONACO ART FAIR 2024 · Monat Gallery"
+    },
+    {
+      "ko": "《Beyond Borders》 · MEAM 미술관, 바르셀로나 · 2024",
+      "en": "Beyond Borders · MEAM Museum, Barcelona · 2024"
+    },
+    {
+      "ko": "《White Noise》 · 모나트 갤러리, 스페인",
+      "en": "White Noise · Monat Gallery, Spain"
+    },
+    {
+      "ko": "《VISION》 몰입형 미디어 전시 · 모나트 갤러리, 스페인 · 2024",
+      "en": "VISION — Immersive media exhibition · Monat Gallery, Spain · 2024"
+    },
+    {
+      "ko": "《VISION》 몰입형 미디어 전시 · 모나트 갤러리, 스페인 · 2024",
+      "en": "VISION — Immersive media exhibition · Monat Gallery, Spain · 2024"
+    },
+    {
+      "ko": "《VISION》 몰입형 미디어 전시 · 모나트 갤러리, 스페인 · 2024",
+      "en": "VISION — Immersive media exhibition · Monat Gallery, Spain · 2024"
+    }
   ],
-  "cv": "e041"
+  "cv": [
+    "e041",
+    "e037",
+    "e065",
+    "e045",
+    "e048",
+    "e069"
+  ],
+  "featured": true
 }

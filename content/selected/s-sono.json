@@ -5,10 +5,11 @@
   "venue_en": "Public Gallery, Hongcheon · Group exhibition",
   "dates": "2026",
   "year": 2026,
-  "order": 3,
+  "order": 8,
   "cover": "/img/ex/sono-1.webp",
   "photos": [
     "/img/ex/sono-2.webp"
   ],
-  "cv": "e003"
+  "cv": "e003",
+  "featured": true
 }
