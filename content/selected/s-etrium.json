@@ -8,6 +8,15 @@
   "order": 1,
   "cover": "/img/ex/etr-1.webp",
   "photos": [
+    "/img/ex/etr-11.webp",
+    "/img/ex/etr-12.webp",
+    "/img/ex/etr-13.webp",
+    "/img/ex/etr-14.webp",
+    "/img/ex/etr-15.webp",
+    "/img/ex/etr-16.webp",
+    "/img/ex/etr-17.webp",
+    "/img/ex/etr-18.webp",
+    "/img/ex/etr-19.webp",
     "/img/ex/etr-2.webp",
     "/img/ex/etr-3.webp",
     "/img/ex/etr-4.webp",
@@ -16,7 +25,10 @@
     "/img/ex/etr-7.webp",
     "/img/ex/etr-8.webp",
     "/img/ex/etr-9.webp",
-    "/img/ex/etr-10.webp"
+    "/img/ex/etr-10.webp",
+    "/img/ex/etr-20.webp",
+    "/img/ex/etr-21.webp",
+    "/img/ex/etr-22.webp"
   ],
   "cv": "e009",
   "featured": true

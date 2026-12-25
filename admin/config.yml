@@ -108,6 +108,14 @@ collections:
         widget: list
         required: false
         field: { label: 사진, name: photo, widget: image }
+      - label: 사진별 설명 (선택)
+        name: captions
+        widget: list
+        required: false
+        hint: "대표 사진부터 순서대로 하나씩. 비워두면 장소·기간이 나와요."
+        fields:
+          - { label: 설명 (한글), name: ko, widget: string, required: false }
+          - { label: 설명 (영어), name: en, widget: string, required: false }
       - { label: 순서, name: order, widget: number, value_type: int, default: 0, required: false, hint: "같은 해 안에서 작은 숫자가 먼저(위에) 나와요. 새 전시는 0으로 두세요." }
 
   - name: exhibitions

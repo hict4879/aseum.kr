@@ -1,0 +1,30 @@
+{
+  "title_ko": "해외 아트페어",
+  "title_en": "International Art Fairs",
+  "venue_ko": "모나코 · 파리 · 브뤼셀 외 · 아트페어",
+  "venue_en": "Monaco · Paris · Brussels and more · Art fairs",
+  "dates": "2023 – 2025",
+  "year": 2025,
+  "order": 6,
+  "cover": "/img/ex/af-1.webp",
+  "photos": [
+    "/img/ex/af-2.webp",
+    "/img/ex/af-3.webp",
+    "/img/ex/af-4.webp",
+    "/img/ex/af-5.webp"
+  ],
+  "captions": [
+    {},
+    {},
+    {
+      "ko": "MONACO ART FAIR 2024 · 모나트 갤러리",
+      "en": "MONACO ART FAIR 2024 · Monat Gallery"
+    },
+    {
+      "ko": "MONACO ART FAIR 2024 · 모나트 갤러리",
+      "en": "MONACO ART FAIR 2024 · Monat Gallery"
+    },
+    {}
+  ],
+  "cv": "e041"
+}

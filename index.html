@@ -237,7 +237,7 @@ html:not([data-lang=ko]) .glm [lang=ko],html[data-lang=ko] .glm [lang=en]{displa
 </style>
 <section class="view on" id="home">
  <div class="hero">
-  <a class="ph" href="#s-nature" aria-label="Cat as Nature series"><img id="homeimg" src="/h/studio.webp" alt="ASEUM painting in the studio" fetchpriority="high"></a>
+  <div class="ph"><img id="homeimg" src="/h/studio.webp" alt="ASEUM painting in the studio" fetchpriority="high"></div>
   <div class="quick">
     <a href="#works"><span lang="en">Paintings</span><span lang="ko">작품</span></a>
     <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
@@ -869,7 +869,7 @@ $('gback').addEventListener('click',()=>$('gal').close());
 $('vexb').addEventListener('click',()=>{list=[{vid:'/media/virtual-exhibition.mp4',img:'/img/virtual-exhibition.webp',en:'Virtual Exhibition',ko:'Virtual Exhibition',capt:T('Selected works hung in a glass gallery in the forest','숲속 유리 전시장에 대표작을 걸어 본 가상 전시')}];show(0)});
 addEventListener('hashchange',()=>{if($('gal').open)$('gal').close()});
 function openSel(x){const ps=[x.cover,...(x.photos||[])].filter(okUrl);
-  list=ps.map((p,i)=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));openGal(list,T(x.title_en,x.title_ko),T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:''))}
+  const cs=x.captions||[];list=ps.map((p,i)=>({img:p,en:x.title_en||x.title_ko,ko:x.title_ko,capt:(cs[i]&&(cs[i].ko||cs[i].en))?T(cs[i].en||cs[i].ko,cs[i].ko||cs[i].en):T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:'')}));openGal(list,T(x.title_en,x.title_ko),T(x.venue_en,x.venue_ko)+(x.dates?' · '+x.dates:''))}
 let selOpen=false;
 function renderSel(){
   const l=selList();
