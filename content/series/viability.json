@@ -2,5 +2,7 @@
   "name_ko": "생존력",
   "name_en": "Viability",
   "cover": "/img/image21.webp",
-  "order": 13
+  "order": 13,
+  "note_ko": "시련이라 불렀던 시간들이 켜켜이 쌓여, 오랜 세월이 흐른 뒤에야 전혀 다른 이름을 갖게 된다.",
+  "note_en": "The times I once called hardship pile up layer upon layer, and only after many years do they take on an entirely different name."
 }
