@@ -9,5 +9,9 @@
   "text_en": "",
   "video": "",
   "link": "",
-  "order": 0
+  "order": 0,
+  "images": [
+    "/img/onre-facade-2.webp",
+    "/img/onre-facade-3.webp"
+  ]
 }

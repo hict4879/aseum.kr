@@ -1,0 +1,24 @@
+{
+  "title_ko": "2025 광주디자인비엔날레 미디어 파사드",
+  "title_en": "Gwangju Design Biennale 2025 — Media Facade",
+  "venue_ko": "광주비엔날레 전시관, 광주",
+  "venue_en": "Gwangju Biennale Hall, Gwangju",
+  "dates": "2025",
+  "year": 2025,
+  "order": 50,
+  "cover": "/img/onre-facade-2.webp",
+  "photos": [
+    "/img/onre-facade-3.webp",
+    "/img/image136.webp"
+  ],
+  "videos": [
+    {
+      "video": "/media/onre-facade-v2.mp4",
+      "image": "/img/onre-facade.webp",
+      "title_ko": "ON:RE 3면 영상",
+      "title_en": "ON:RE, three-sided video"
+    }
+  ],
+  "cv": "e027",
+  "hidden": true
+}
