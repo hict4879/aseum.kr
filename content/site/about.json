@@ -76,27 +76,11 @@
   "press": [
     {
       "year": 2026,
-      "outlet_ko": "데일리한국",
-      "outlet_en": "Daily Hankook",
-      "title_ko": "“고양이처럼 높이 올라가 바라보면 모든 게 달라져” — 개인전 〈묘한 경계〉",
-      "title_en": "“Everything changes when you look from up high, like a cat” — on Myohan Boundary",
-      "url": "https://daily.hankooki.com/news/articleView.html?idxno=1318290"
-    },
-    {
-      "year": 2026,
       "outlet_ko": "아트코리아방송",
       "outlet_en": "Art Korea TV",
       "title_ko": "청년작가대상 인터뷰 — 고양이의 눈으로, 청년의 불안을 껴안다",
       "title_en": "Young Artist Grand Prize interview — Embracing the anxieties of youth through a cat's eyes",
       "url": "https://www.artkoreatv.com/news/articleView.html?idxno=101376"
-    },
-    {
-      "year": 2025,
-      "outlet_ko": "아트코리아방송",
-      "outlet_en": "Art Korea TV",
-      "title_ko": "2025 화랑미술제, 미광화랑이 선보인 김홍석·아세움 작가",
-      "title_en": "Hwarang Art Fair 2025: Migwang Gallery presents Kim Hong-seok and ASEUM",
-      "url": "https://www.artkoreatv.com/news/articleView.html?idxno=97173"
     },
     {
       "year": 2026,
@@ -105,6 +89,22 @@
       "title_ko": "김종근 미술평론가 평론 — 아세움의 〈묘한 경계〉 개인전",
       "title_en": "Critique by Kim Jong-geun — ASEUM's solo exhibition Myohan Boundary",
       "url": "https://m.news.nate.com/view/20260116n31710"
+    },
+    {
+      "year": 2026,
+      "outlet_ko": "데일리한국",
+      "outlet_en": "Daily Hankook",
+      "title_ko": "“생명은 사고 파는 물건 아니야” — 추리동화 〈미션 냥파서블〉 출간",
+      "title_en": "“Life is not something to buy and sell” — mystery picture book Mission Nyangpossible",
+      "url": "https://daily.hankooki.com/news/articleView.html?idxno=1389739"
+    },
+    {
+      "year": 2025,
+      "outlet_ko": "아트코리아방송",
+      "outlet_en": "Art Korea TV",
+      "title_ko": "2025 화랑미술제, 미광화랑이 선보인 김홍석·아세움 작가",
+      "title_en": "Hwarang Art Fair 2025: Migwang Gallery presents Kim Hong-seok and ASEUM",
+      "url": "https://www.artkoreatv.com/news/articleView.html?idxno=97173"
     },
     {
       "year": 2025,
