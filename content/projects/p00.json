@@ -13,5 +13,6 @@
   "images": [
     "/img/onre-facade-2.webp",
     "/img/onre-facade-3.webp"
-  ]
+  ],
+  "fit": "cover"
 }

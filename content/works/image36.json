@@ -8,5 +8,5 @@
   "medium": "canvas",
   "image": "/img/image36.webp",
   "order": 25,
-  "hidden": false
+  "hidden": true
 }

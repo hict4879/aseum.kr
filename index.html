@@ -132,7 +132,7 @@ html[data-lang=ko] .cvnote{letter-spacing:.02em;font-size:12.5px}
 .cvdl a{display:inline-flex;align-items:center;min-height:40px;margin-right:18px;font-size:12px;letter-spacing:.06em;color:var(--ink);text-underline-offset:4px}
 .pcard{display:block}
 .pc .pv{position:relative;display:block;width:100%;border:0;padding:0;background:var(--soft);cursor:pointer}
-.pc .pv img{width:100%;aspect-ratio:1.4;object-fit:cover}.pc .pvg .scnt{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#111;font-size:11px;letter-spacing:.04em;padding:4px 8px}.pc .pvv{display:block;width:100%;aspect-ratio:1.4;object-fit:cover;background:#000}
+.pc .pv img{width:100%;aspect-ratio:16/9;object-fit:cover}.pc .pvg .scnt{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#111;font-size:11px;letter-spacing:.04em;padding:4px 8px}.pc .pvv{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 .pc .pv::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;margin:-12px 0 0 -8px;border-left:20px solid rgba(255,255,255,.95);border-top:12px solid transparent;border-bottom:12px solid transparent;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
 .pc p{margin:-8px 0 14px;font-size:12px;line-height:1.7;color:var(--ink)}
 .pc .tl{margin:-10px 0 14px}
@@ -344,7 +344,7 @@ html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:13px}
 .selh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:30px 0 14px}
 html[data-lang=ko] .selh{text-transform:none;letter-spacing:0;font-size:13px}
 .selg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px;margin:0 0 72px}.selc{display:block;width:100%;border:0;padding:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}.selc .sim{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--soft)}.selc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}.selc:hover img{transform:scale(1.03)}.selc .scnt{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#111;font-size:11px;letter-spacing:.04em;padding:4px 8px}.selc b{display:block;margin-top:14px;font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.4}.selc small{display:block;margin-top:4px;font-size:12.5px;color:var(--mute);line-height:1.6}@media(max-width:860px){.selg{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px;margin-bottom:56px}.selc b{font-size:14px}}@media(max-width:520px){.selg{gap:26px 12px}.selc b{font-size:13.5px;margin-top:10px}.selc small{font-size:11.5px}.selc .scnt{right:6px;bottom:6px;font-size:10px;padding:3px 6px}}.selmore[hidden]{display:none}.selmore{display:block;margin:-40px 0 72px;border:0;border-bottom:1px solid var(--ink);background:none;padding:10px 0 4px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}@media(max-width:860px){.selmore{margin:-24px 0 56px}}
-.pzs{display:block;position:relative;width:100%;border:0;padding:0;background:none;cursor:pointer}.pzs img{width:100%;display:block;object-fit:contain!important;background:#fff!important}.pzs .scnt{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#111;font-size:11px;letter-spacing:.04em;padding:4px 8px}
+.pzs.fill img{object-fit:cover!important;aspect-ratio:16/9}.pzs{display:block;position:relative;width:100%;border:0;padding:0;background:none;cursor:pointer}.pzs img{width:100%;display:block;object-fit:contain!important;background:#fff!important}.pzs .scnt{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#111;font-size:11px;letter-spacing:.04em;padding:4px 8px}
 .cvph{border:0;background:none;padding:0 0 0 8px;font:inherit;font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}.cvph:hover{color:var(--ink)}
 .selc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
 .selc b{display:block;font-size:13px;font-weight:600;margin-top:10px;line-height:1.35}.selc small{display:block;color:var(--mute);font-size:11px}
@@ -696,10 +696,10 @@ function renderMenus(){
   $('msub').innerHTML=`<a class="msall" href="#works">${T('View all','전체 보기')}</a>`+CH.map((c,i)=>`<a href="#c-${i+1}">${esc(T(c.en,c.ko))}</a>`).join('');
 }
 const CH=[
- {ko:'겹겹의 얼굴',en:'Layered Faces',dko:"세상에 내어 보인 수많은 얼굴 너머,\n오롯이 나를 만나는 일.",den:"Beyond the countless faces shown to the world,\nthe quiet work of meeting myself.",ids:['persona','matryoshka','gourd']},
- {ko:'풍경이 된 고양이',en:'Cats Becoming Landscape',dko:"걸음을 맞추지 않고도\n서로의 곁이 되는 가장 유연한 공존.",den:"Without matching each other's steps,\nthe most supple way of being beside one another.",ids:['mountains','nature','flowerpot']},
+ {ko:'겹겹의 얼굴',en:'Layered Faces',dko:"세상에 내어 보인 수많은 얼굴 너머,\n오롯이 나를 만나는 일.",den:"Beyond the countless faces shown to the world,\nthe quiet work of meeting myself.",ids:['gourd','matryoshka','persona']},
+ {ko:'풍경이 된 고양이',en:'Cats Becoming Landscape',dko:"걸음을 맞추지 않고도\n서로의 곁이 되는 가장 유연한 공존.",den:"Without matching each other's steps,\nthe most supple way of being beside one another.",ids:['mountains','nature']},
  {ko:'떠오르는 꿈',en:'Rising Dreams',dko:"그토록 걷히기를 바라던 구름 위에\n어느새 내가 떠 있었다.",den:"Above the clouds I had so longed to clear,\nI found myself afloat.",ids:['floating','dream']},
- {ko:'사막에서',en:'In the Desert',dko:"가시 돋친 현실 위에서\n가장 무성하게 자란 것은 꿈이었다.",den:"On a reality full of thorns,\nwhat grew most lushly was the dream.",ids:['desert','cactus','viability','joy','dreamer']},
+ {ko:'사막에서',en:'In the Desert',dko:"가시 돋친 현실 위에서\n가장 무성하게 자란 것은 꿈이었다.",den:"On a reality full of thorns,\nwhat grew most lushly was the dream.",ids:['dreamer','viability','cactus','flowerpot','desert']},
  {ko:'책 원화',en:'Book Illustrations',dko:"문장과 문장 사이,\n내가 상상한 세계를 그렸다.",den:"Between one sentence and the next,\nI painted the world I imagined.",ids:['mission']}];
 function card(s){const ws=inSeries(s.id);const src=s.cover?imgAt(s.cover,600):thumb(ws[0]);return `<a class="scard" href="#s-${esc(s.id)}"><div class="stk"><div class="im"><img src="${esc(src)}" alt="" loading="lazy"></div></div><b>${esc(T(s.en,s.ko))}<i aria-hidden="true">→</i></b><small>${T(nW(ws.length),'작품 '+ws.length+'점')} · ${yrs(ws)}</small></a>`}
 function renderIndex(){
@@ -722,7 +722,7 @@ function renderSeries(){
   $('smeta').textContent=T(`${nW(list.length)} · ${yrs(list)}`,`작품 ${list.length}점 · ${yrs(list)}`);
   const nt=T(s.note_en,s.note_ko);$('snote').hidden=!nt;$('snote').innerHTML=nt?paras(nt):'';
   $('wgrid').innerHTML=list.map((w,j)=>`<button class="wk" data-j="${j}"><div class="im"><img src="${esc(thumb(w))}" alt="${esc(T(w.alten||w.en,w.altko||w.ko))}" loading="lazy"></div><b>${esc(T(w.en,w.ko))}</b><small>${esc(w.y||'')}</small></button>`).join('');
-  const l=seriesList().filter(x=>inSeries(x.id).length),k=l.findIndex(x=>x.id===s.id);
+  const chIds=CH.flatMap(c=>c.ids),l=[...chIds.map(i=>S.series.find(x=>x.id===i)).filter(Boolean),...seriesList().filter(x=>!chIds.includes(x.id))].filter(x=>inSeries(x.id).length),k=l.findIndex(x=>x.id===s.id);
   const p=l[(k-1+l.length)%l.length],n=l[(k+1)%l.length];
   $('snav').innerHTML=`<a href="#s-${esc(p.id)}">← ${esc(T(p.en,p.ko))}</a><a href="#s-${esc(n.id)}">${esc(T(n.en,n.ko))} →</a>`;
 }
@@ -802,7 +802,7 @@ function renderProjects(){PJG=[];
       if(mp4&&okUrl(x.image))m=`<button class="pv" data-mp4="${esc(mp4)}" data-poster="${esc(imgAt(x.image,900))}" aria-label="${T('Play video','영상 재생')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
       else if(okUrl(x.image)&&yt)m=`<button class="pv" data-yt="${yt}" aria-label="${T('Play video','영상 재생')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
       else if(yt)m=`<div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${t}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
-      else if(okUrl(x.image)&&(x.images||[]).filter(okUrl).length){const n=1+(x.images||[]).filter(okUrl).length;PJG.push(x);m=`<button class="pzs" data-g="${PJG.length-1}" aria-label="${T('View photos','사진 보기')}: ${t}"><img src="${esc(imgAt(okUrl(x.cover)?x.cover:x.image,900))}" alt="${t}" loading="lazy"><span class="scnt">${T(n+' photos','사진 '+n)}</span></button>`}
+      else if(okUrl(x.image)&&(x.images||[]).filter(okUrl).length){const n=1+(x.images||[]).filter(okUrl).length;PJG.push(x);m=`<button class="pzs${x.fit==='cover'?' fill':''}" data-g="${PJG.length-1}" aria-label="${T('View photos','사진 보기')}: ${t}"><img src="${esc(imgAt(okUrl(x.cover)?x.cover:x.image,900))}" alt="${t}" loading="lazy"><span class="scnt">${T(n+' photos','사진 '+n)}</span></button>`}
       else if(okUrl(x.image))m=`<button class="pz" data-src="${esc(imgAt(x.image,1600))}" data-t="${t}" data-s="${esc(T(x.sub_en,x.sub_ko))}" aria-label="${T('View larger','크게 보기')}: ${t}"><img src="${esc(imgAt(x.image,900))}" alt="${t}" loading="lazy"></button>`;
       const tx=T(x.text_en,x.text_ko);
       return `<div class="pc"${c==='video'?' style="max-width:720px"':''}>${m}<b>${t}</b><small>${esc(T(x.sub_en,x.sub_ko))}</small>${tx?`<p>${esc(tx)}</p>`:''}${safeHref(x.link)?`<a class="tl" href="${esc(x.link)}" target="_blank" rel="noopener">${T('More','더 보기')} ↗</a>`:''}</div>`}).join('')}</div>`}).join('');
@@ -922,6 +922,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeGl()});
 fetch('/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   S.series=(d.series||[]).map(s=>({id:s.id,en:s.name_en,ko:s.name_ko,cover:s.cover||'',order:+s.order||0,note_en:s.note_en||'',note_ko:s.note_ko||''}));
   S.works=(d.works||[]).map(w=>({id:w.id,s:w.series,en:w.title_en,ko:w.title_ko,y:w.year,sz:w.size_ko,szen:w.size_en,m:w.medium,img:w.image,order:w.order??999,hidden:!!w.hidden,inq:w.inquire!==false,gal:w.gallery_url||'',galen:w.gallery_label_en||'',galko:w.gallery_label_ko||'',alten:w.alt_en||'',altko:w.alt_ko||''}));
+  S.series=S.series.filter(s=>S.works.some(w=>w.s===s.id&&!w.hidden));
   S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,kind:e.kind||'group',order:+e.order||0,sel:!!e.selected,video:e.video||'',vko:e.video_label_ko||'',ven:e.video_label_en||''}));
   S.sel=d.selected||[];
   S.photo=d.home&&d.home.photo||null;
