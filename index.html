@@ -377,7 +377,7 @@ html:not([data-lang=ko]) .glm [lang=ko],html[data-lang=ko] .glm [lang=en]{displa
 html[data-lang=ko] .pj h2{text-transform:none;letter-spacing:0;font-size:13px}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
 @media(max-width:760px){.pg{grid-template-columns:1fr 1fr;gap:16px 10px}}
-.pc img{width:100%;aspect-ratio:1.4;object-fit:cover;background:var(--soft)}
+.pc img{width:100%;aspect-ratio:1.4;object-fit:cover;background:var(--soft)}.pgc .pc img{aspect-ratio:1.15;object-fit:contain;background:#f2f1ef;padding:5% 0;box-sizing:border-box}
 .vid{max-width:720px}.vf{position:relative;aspect-ratio:16/9;background:var(--soft)}.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid b{display:block;font-size:13px;font-weight:600;margin-top:10px}.vid small{display:block;color:var(--mute);font-size:11px}
 .pc b{display:block;font-size:13px;font-weight:600;margin-top:10px}.pc small{display:block;color:var(--mute);font-size:11px;margin-bottom:14px}
@@ -999,7 +999,7 @@ function renderProjects(){PJG=[];
   const bks=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
   const bkH=bks.length?`<h2>${T('Publications','출판')}</h2><div class="pg pbk">${bks.map(x=>`<a class="pc pbc" href="#books" data-shop="bkc1"><div class="bcv">${okUrl(x.cover)?`<img src="${esc(imgAt(x.cover,900))}" alt="${esc(T(x.title_en,x.title_ko))}" loading="lazy">`:''}</div><b>${esc(T(x.title_en,x.title_ko))}</b><small>${esc([T(x.role_en,x.role_ko),String(x.date||'').slice(0,4)].filter(Boolean).join(' · '))}</small></a>`).join('')}</div>`:'';
   $('pjl').innerHTML=G.map(([c,en,ko])=>{const l=all.filter(x=>(x.category||'media')===c);if(c==='press'&&!l.length)return bkH;if(!l.length)return'';
-    return (c==='press'?bkH:'')+`<h2>${esc(T(en,ko))}</h2><div class="${c==='video'?'':'pg'}">${l.map(x=>{const yt=ytId(x.video),t=esc(T(x.title_en,x.title_ko));
+    return (c==='press'?bkH:'')+`<h2>${esc(T(en,ko))}</h2><div class="${c==='video'?'':'pg'+(c==='press'?' pgc':'')}">${l.map(x=>{const yt=ytId(x.video),t=esc(T(x.title_en,x.title_ko));
       let m='';
       const vids=(x.videos||[]).filter(v=>okUrl(v.video));
       if(!vids.length&&okUrl(x.video)&&/\.mp4$/i.test(x.video)&&okUrl(x.image)){x={...x,videos:[{video:x.video,image:x.image,title_ko:x.title_ko,title_en:x.title_en}]};PJG.push(x);
