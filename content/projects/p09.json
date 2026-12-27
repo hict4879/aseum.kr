@@ -9,5 +9,9 @@
   "text_en": "",
   "video": "",
   "link": "",
-  "order": 9
+  "order": 9,
+  "images": [
+    "/img/photoism-sq.webp",
+    "/img/photoism-wide.webp"
+  ]
 }

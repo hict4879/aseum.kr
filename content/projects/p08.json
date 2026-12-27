@@ -9,5 +9,10 @@
   "text_en": "",
   "video": "",
   "link": "",
-  "order": 8
+  "order": 8,
+  "images": [
+    "/img/vpoca-artwork.webp",
+    "/img/vpoca-open.webp",
+    "/img/vpoca-ideation.webp"
+  ]
 }

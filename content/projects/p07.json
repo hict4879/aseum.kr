@@ -9,5 +9,9 @@
   "text_en": "",
   "video": "",
   "link": "",
-  "order": 9.9
+  "order": 9.9,
+  "images": [
+    "/img/sock-box-pair.webp",
+    "/img/sock-box.webp"
+  ]
 }

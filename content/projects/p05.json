@@ -9,5 +9,17 @@
   "text_en": "",
   "video": "",
   "link": "",
-  "order": 5
+  "order": 5,
+  "images": [
+    "/img/case-1.webp",
+    "/img/case-2.webp",
+    "/img/case-3.webp",
+    "/img/case-4.webp",
+    "/img/case-5.webp",
+    "/img/case-6.webp",
+    "/img/case-7.webp",
+    "/img/case-8.webp",
+    "/img/case-9.webp",
+    "/img/case-event.webp"
+  ]
 }
