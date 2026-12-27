@@ -77,7 +77,7 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 .shin{font-size:15px;color:#444;margin:4px 0 22px;line-height:1.8}
 #books .ttl{margin-bottom:2px}
 .shtab{position:static!important;margin-bottom:36px!important}
-.shp{padding-top:4px}
+.shp{padding-top:4px}.bkp{scroll-margin-top:calc(var(--hdh,64px) + 52px)}#books .chap{padding-bottom:72px}#books .chap>.bk,#books .chap>.gd{min-width:0}@media(max-width:860px){#books .chap{padding-bottom:48px}}
 .pbk .pbc{text-decoration:none;color:inherit;display:block}
 .pbk .bcv{aspect-ratio:1.4;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:14px}
 .pbk .bcv img{width:auto!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;background:none!important}
@@ -96,7 +96,7 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 .fcb a,.cvdl a{display:inline-flex!important;align-items:center;gap:6px;min-height:40px!important;padding:0!important;margin-right:22px!important;border:0!important;border-bottom:1px solid var(--ink)!important;background:none!important;color:var(--ink)!important;font-size:13.5px!important;letter-spacing:0!important;text-decoration:none!important;min-height:0!important;padding-bottom:3px!important}
 .fcb a::after{content:none!important}
 .fcb{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:flex-start!important;gap:0!important}.fcb a{width:auto!important;flex:0 0 auto!important;justify-content:flex-start!important}.fcb a:hover{opacity:.7}
-.gdh small{font-size:11px;letter-spacing:.2em;color:var(--mute)}.gdh h3{font-size:24px;font-weight:400;margin:6px 0 4px}.gdh p{margin:0 0 22px;font-size:14px;color:#444}
+.gdh small{display:block;font-size:11px;letter-spacing:.2em;color:var(--mute);margin:4px 0 18px}.gdh h3{font-size:24px;font-weight:400;margin:6px 0 4px}.gdh p{margin:0 0 22px;font-size:14px;color:#444}
 .gdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;max-width:880px}
 .gdi{display:block;text-decoration:none;color:inherit}
 .gdi .im{background:#fbf9f6;aspect-ratio:1;display:flex;align-items:center;justify-content:center;gap:4%;padding:6%}
@@ -358,9 +358,9 @@ html:not([data-lang=ko]) .glm [lang=ko],html[data-lang=ko] .glm [lang=en]{displa
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Art Shop</span><span lang="ko">아트숍</span></h1>
   <p class="shin"><span lang="en">Stories that begin in painting, carried into everyday life.</span><span lang="ko">그림에서 시작된 이야기가 일상으로 이어집니다.</span></p>
-  <ul class="chidx shtab" id="bkidx" hidden><li><a href="#books" data-bk="bkc1"><span lang="en">Books</span><span lang="ko">도서</span></a></li><li><a href="#books" data-bk="bkc2"><span lang="en">Editions</span><span lang="ko">에디션</span></a></li></ul>
-  <div class="shp bkp" id="bkc1"><div class="bk" id="bkl"></div></div>
-  <div class="shp bkp" id="bkc2" hidden><div class="gd" id="gdl"></div></div>
+  <ul class="chidx" id="bkidx" hidden><li><a href="#books" data-bk="bkc1"><span lang="en">Books</span><span lang="ko">도서</span></a></li><li><a href="#books" data-bk="bkc2"><span lang="en">Editions</span><span lang="ko">에디션</span></a></li></ul>
+  <section class="chap shp bkp" id="bkc1"><div class="chh"><h2><span lang="en">Books</span><span lang="ko">도서</span></h2><p class="chd"><span lang="en">Between image and word,<br>another way of seeing the world.</span><span lang="ko">그림과 글 사이,<br>세계를 바라보는 또 하나의 시선.</span></p></div><div class="bk" id="bkl"></div></section>
+  <section class="chap shp bkp" id="bkc2"><div class="chh"><h2><span lang="en">Editions</span><span lang="ko">에디션</span></h2><p class="chd"><span lang="en">Beyond the canvas,<br>another place for a painting to stay.</span><span lang="ko">캔버스 너머,<br>그림이 머무는 또 다른 자리.</span></p></div><div class="gd" id="gdl"></div></section>
 </div></section>
 
 <!-- PROJECTS -->
@@ -858,6 +858,7 @@ function route(){
   if(v==='series'&&!same)renderSeries();
   if(v==='silk')renderSilk();
   if(!same){const st=history.state,y=st&&st.sy?st.sy:0;window.scrollTo(0,y);if(y){[120,400,900].forEach(t=>setTimeout(()=>{if(Math.abs(scrollY-y)>4)window.scrollTo(0,y)},t))}}
+  if(v==='books'&&SHOP){const j=SHOP;SHOP=null;if(j!=='bkc1')setTimeout(()=>shopGo(j),80)}
   if(chJump)setTimeout(()=>{const e=$('ch'+chJump);if(e)window.scrollTo(0,e.getBoundingClientRect().top+scrollY-80)},60);
   updMeta(v);
   if(openW){const j=list.findIndex(w=>w.id===openW);if(j>=0){lbPushed=!!(history.state&&history.state.lb);setTimeout(()=>show(j),same?0:30)}}
@@ -1026,13 +1027,14 @@ $('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)retu
   const d=document.createElement('div');d.className='vf';
   d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?rel=0&autoplay=1" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
 function renderGoods(){const eds=(S.editions||[]).filter(e=>!e.hidden&&(e.combos||[]).length).sort((a,b)=>(a.order??0)-(b.order??0));
-  $('bkidx').hidden=!eds.length;if(!eds.length)SHOP='bkc1';shopTab();
+  $('bkidx').hidden=!eds.length;$('bkc2').hidden=!eds.length;shopTab();
   const st=c=>{const a=[c.scarf_status,c.twilly_status];return a.includes('on')?T('Available','판매 중'):a.every(x=>x==='soldout')?T('Sold out','품절'):T('Coming soon','출시 예정')};
-  $('gdl').innerHTML=eds.map(ed=>`<div class="gdh"><small>SILK EDITIONS</small><h3>${esc(T(ed.title_en,ed.title_ko))}</h3><p>${esc(T(ed.sub_en,ed.sub_ko))}</p></div><div class="gdg">${ed.combos.map((c,i)=>`<a class="gdi" href="#silk" data-ci="${i}"><div class="im"><img src="${esc(skSm(c.fold||c.scarf_front))}"${skSS(c.fold||c.scarf_front,'(max-width:760px) 44vw, 300px')} alt="${esc(T(c.name_en,c.name_ko))}" loading="lazy">${okUrl(c.twilly_hang)?`<img class="hg" src="${esc(skSm(c.twilly_hang))}" alt="" loading="lazy">`:''}</div><small>${String(i+1).padStart(2,'0')}</small><b>${esc(T(c.name_en,c.name_ko))}</b><span>${T('Scarf · Twilly','스카프 · 트윌리')}</span><em>${st(c)}</em></a>`).join('')}</div>`).join('')}
-let SHOP='bkc1';
-function shopTab(){['bkc1','bkc2'].forEach(id=>{const e=$(id);if(e)e.hidden=id!==SHOP});$$('#bkidx a').forEach(a=>a.classList.toggle('on',a.dataset.bk===SHOP))}
-$('bkidx').addEventListener('click',e=>{const t=e.target.closest('[data-bk]');if(!t)return;e.preventDefault();SHOP=t.dataset.bk;shopTab()});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-shop]');if(t){SHOP=t.dataset.shop;shopTab()}},true);
+  $('gdl').innerHTML=eds.map(ed=>`<div class="gdh"><small>SILK EDITIONS · ${esc(T(ed.title_en,ed.title_ko))}</small></div><div class="gdg">${ed.combos.map((c,i)=>`<a class="gdi" href="#silk" data-ci="${i}"><div class="im"><img src="${esc(skSm(c.fold||c.scarf_front))}"${skSS(c.fold||c.scarf_front,'(max-width:760px) 44vw, 300px')} alt="${esc(T(c.name_en,c.name_ko))}" loading="lazy">${okUrl(c.twilly_hang)?`<img class="hg" src="${esc(skSm(c.twilly_hang))}" alt="" loading="lazy">`:''}</div><small>${String(i+1).padStart(2,'0')}</small><b>${esc(T(c.name_en,c.name_ko))}</b><span>${T('Silk scarf · Twilly','실크 스카프 · 트윌리')}</span><em>${st(c)}</em></a>`).join('')}</div>`).join('')}
+let SHOP=null;
+function shopTab(){setTimeout(chipSpy,30)}
+function shopGo(id,sm){const e=$(id);if(!e)return;if(id==='bkc1'){window.scrollTo({top:0,behavior:sm?'smooth':'auto'});return}const hd=($('hdr')||{}).offsetHeight||64,ix=$('bkidx'),ih=ix&&!ix.hidden?ix.offsetHeight:0;window.scrollTo({top:e.getBoundingClientRect().top+scrollY-hd-ih-8,behavior:sm?'smooth':'auto'})}
+$('bkidx').addEventListener('click',e=>{const t=e.target.closest('[data-bk]');if(!t)return;e.preventDefault();shopGo(t.dataset.bk,true)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-shop]');if(t){SHOP=t.dataset.shop;if(location.hash==='#books'){e.preventDefault();shopGo(SHOP,true);SHOP=null}}},true);
 document.addEventListener('click',e=>{const t=e.target.closest('.gdi[data-ci]');if(t){SK.ci=+t.dataset.ci;SK.face='front';SK.tab='scarf'}},true);
 function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
   $('bkl').innerHTML=l.map(x=>{const t=esc(T(x.title_en,x.title_ko));
@@ -1215,7 +1217,7 @@ function skZTo(ns,cx,cy){ns=Math.max(ZM.min,Math.min(ZM.min*8,ns));const k=ns/ZM
 })();
 /* chip scroll-spy */
 function chipSpy(){$$('.view.on .chidx:not(.shtab)').forEach(ul=>{const as=[...ul.querySelectorAll('a')];if(!as.length)return;const hd=($('hdr')||{}).offsetHeight||64;document.documentElement.style.setProperty('--hdh',hd+'px');
-  let cur=as[0];as.forEach(a=>{const id=a.dataset.ch!=null?'ch'+a.dataset.ch:a.dataset.bk;const el=id&&$(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<hd+ul.offsetHeight+40)cur=a});
+  let cur=as[0];as.forEach(a=>{const id=a.dataset.ch!=null?'ch'+a.dataset.ch:a.dataset.bk;const el=id&&$(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<hd+ul.offsetHeight+40)cur=a});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){const v=as.filter(a=>{const id=a.dataset.ch!=null?'ch'+a.dataset.ch:a.dataset.bk,el=id&&$(id);return el&&!el.hidden&&el.getBoundingClientRect().top<innerHeight});if(v.length)cur=v[v.length-1]}
   as.forEach(a=>a.classList.toggle('on',a===cur));ul.classList.toggle('stuck',ul.getBoundingClientRect().top<=hd+1);ul.classList.toggle('more',ul.scrollLeft+ul.clientWidth<ul.scrollWidth-4);if(!ul._sp){ul._sp=1;ul.addEventListener('scroll',()=>ul.classList.toggle('more',ul.scrollLeft+ul.clientWidth<ul.scrollWidth-4),{passive:true})}
   if(cur&&ul.scrollWidth>ul.clientWidth){const l=cur.offsetLeft-ul.offsetLeft,r=l+cur.offsetWidth;if(l<ul.scrollLeft||r>ul.scrollLeft+ul.clientWidth*.8)ul.scrollTo({left:l-20,behavior:'smooth'})}})}
 addEventListener('scroll',()=>requestAnimationFrame(chipSpy),{passive:true});addEventListener('resize',chipSpy);addEventListener('hashchange',()=>setTimeout(chipSpy,80));
