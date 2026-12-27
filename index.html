@@ -94,6 +94,17 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 .fcb a,.cvdl a{display:inline-flex!important;align-items:center;gap:6px;min-height:40px!important;padding:0!important;margin-right:22px!important;border:0!important;border-bottom:1px solid var(--ink)!important;background:none!important;color:var(--ink)!important;font-size:13.5px!important;letter-spacing:0!important;text-decoration:none!important;min-height:0!important;padding-bottom:3px!important}
 .fcb a::after{content:none!important}
 .fcb{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:flex-start!important;gap:0!important}.fcb a{width:auto!important;flex:0 0 auto!important;justify-content:flex-start!important}.fcb a:hover{opacity:.7}
+.gdh small{font-size:11px;letter-spacing:.2em;color:var(--mute)}.gdh h3{font-size:24px;font-weight:400;margin:6px 0 4px}.gdh p{margin:0 0 22px;font-size:14px;color:#444}
+.gdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;max-width:880px}
+.gdi{display:block;text-decoration:none;color:inherit}
+.gdi .im{background:#fbf9f6;aspect-ratio:1;display:flex;align-items:center;justify-content:center;gap:4%;padding:6%}
+.gdi .im img{width:74%;height:auto;display:block}.gdi .im img.hg{width:19%}
+.gdi small{display:block;margin-top:12px;font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.gdi b{display:block;font-size:15px;font-weight:500;margin-top:2px}
+.gdi span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.gdi em{display:inline-block;font-style:normal;font-size:12px;color:var(--ink);border-bottom:1px solid var(--ink);margin-top:10px;padding-bottom:1px}
+.gdi:hover .im img{opacity:.9}
+@media(max-width:760px){.gdg{gap:24px 12px}.gdh h3{font-size:22px}.gdi b{font-size:14px}}
 #dimg{transition:opacity .15s}
 #about .cvdl{margin-top:36px!important}
 </style>
@@ -399,7 +410,7 @@ html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
 </style>
 <section class="view" id="exhibitions"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
-  <h1 class="ttl"><span lang="en">Exhibitions</span><span lang="ko">전시 이력</span></h1>
+  <h1 class="ttl"><span lang="en">Exhibitions</span><span lang="ko">전시</span></h1>
   <div id="exnow" hidden><h2 class="selh"><span lang="en">Current &amp; upcoming</span><span lang="ko">현재 · 예정 전시</span></h2><div class="nowl" id="exnowl"></div></div>
   <div id="selwrap" hidden>
     <div class="selhr"><h2 class="selh"><span lang="en">Exhibition Archive</span><span lang="ko">전시 아카이브</span></h2></div>
@@ -815,7 +826,7 @@ const SIMPLE=['home','works','books','projects','exhibitions','about','contact',
 let depth=0,curSeries=null;
 let curView='home';
 function updMeta(v){v=v||curView;curView=v;
-  const NM={home:['ASEUM 아세움 — Painter | Official Website'],works:['Paintings — ASEUM','작품 — 아세움'],books:['Art Shop — ASEUM','아트숍 — 아세움'],silk:['Silk Editions — Cat as Nature — ASEUM','실크 에디션 — 묘위자연 — 아세움'],projects:['Projects — ASEUM','프로젝트 — 아세움'],exhibitions:['Exhibitions & CV — ASEUM','전시 이력 — 아세움'],about:['About ASEUM (Park Kyo-eun)','작가 소개 — 아세움(박교은)'],contact:['Contact — ASEUM','문의 — 아세움']};
+  const NM={home:['ASEUM 아세움 — Painter | Official Website'],works:['Paintings — ASEUM','작품 — 아세움'],books:['Art Shop — ASEUM','아트숍 — 아세움'],silk:['Silk Editions — Cat as Nature — ASEUM','실크 에디션 — 묘위자연 — 아세움'],projects:['Projects — ASEUM','프로젝트 — 아세움'],exhibitions:['Exhibitions — ASEUM','전시 — 아세움'],about:['About ASEUM (Park Kyo-eun)','작가 소개 — 아세움(박교은)'],contact:['Contact — ASEUM','문의 — 아세움']};
   if(v==='series'){const s=S.series.find(x=>x.id===curSeries);if(s)setMeta(T(s.en,s.ko)+' — ASEUM '+T('paintings','작품'),T(s.note_en,s.note_ko)||'')}
   else{const n=NM[v]||NM.home;setMeta(n.length>1?T(n[0],n[1]):n[0])}
 }
@@ -834,6 +845,7 @@ function route(){
   $('foot').hidden=v==='home';
   routing=true;closeMenu();if($('dlg').open&&!(openW&&same))$('dlg').close();routing=false;
   if(v==='series'&&!same)renderSeries();
+  if(v==='silk')renderSilk();
   if(!same){const st=history.state,y=st&&st.sy?st.sy:0;window.scrollTo(0,y);if(y){[120,400,900].forEach(t=>setTimeout(()=>{if(Math.abs(scrollY-y)>4)window.scrollTo(0,y)},t))}}
   if(chJump)setTimeout(()=>{const e=$('ch'+chJump);if(e)window.scrollTo(0,e.getBoundingClientRect().top+scrollY-80)},60);
   updMeta(v);
@@ -1004,11 +1016,13 @@ $('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)retu
   d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?rel=0&autoplay=1" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
 function renderGoods(){const eds=(S.editions||[]).filter(e=>!e.hidden&&(e.combos||[]).length).sort((a,b)=>(a.order??0)-(b.order??0));
   $('bkidx').hidden=!eds.length;if(!eds.length)SHOP='bkc1';shopTab();
-  $('gdl').innerHTML=eds.map(ed=>`<a class="gdc" href="#silk"><div class="im"><img src="${esc(skSm(ed.cover||ed.combos[0].fold))}"${skSS(ed.cover||ed.combos[0].fold,'(max-width:860px) 62vw, 330px')} alt="${esc(T(ed.title_en,ed.title_ko))}" loading="lazy">${okUrl(ed.combos[0].twilly_hang)?`<img class="hg" src="${esc(skSm(ed.combos[0].twilly_hang))}" alt="" loading="lazy">`:''}</div><div class="tx"><small>SILK EDITIONS</small><h3>${esc(T(ed.title_en,ed.title_ko))}</h3><p>${esc(T(ed.sub_en,ed.sub_ko))}</p><div class="sw">${ed.combos.map(c=>`<i style="background:linear-gradient(135deg,${esc(c.color_a||'#ddd')} 50%,${esc(c.color_b||'#999')} 50%)" title="${esc(T(c.name_en,c.name_ko))}"></i>`).join('')}<em>${T(ed.combos.length+' designs · scarf and twilly in each',ed.combos.length+'가지 디자인 · 각각 스카프와 트윌리')}</em></div><span>${T('View the edition →','에디션 보기 →')}</span></div></a>`).join('')}
+  const st=c=>{const a=[c.scarf_status,c.twilly_status];return a.includes('on')?T('Available','판매 중'):a.every(x=>x==='soldout')?T('Sold out','품절'):T('Coming soon','출시 예정')};
+  $('gdl').innerHTML=eds.map(ed=>`<div class="gdh"><small>SILK EDITIONS</small><h3>${esc(T(ed.title_en,ed.title_ko))}</h3><p>${esc(T(ed.sub_en,ed.sub_ko))}</p></div><div class="gdg">${ed.combos.map((c,i)=>`<a class="gdi" href="#silk" data-ci="${i}"><div class="im"><img src="${esc(skSm(c.fold||c.scarf_front))}"${skSS(c.fold||c.scarf_front,'(max-width:760px) 44vw, 300px')} alt="${esc(T(c.name_en,c.name_ko))}" loading="lazy">${okUrl(c.twilly_hang)?`<img class="hg" src="${esc(skSm(c.twilly_hang))}" alt="" loading="lazy">`:''}</div><small>${String(i+1).padStart(2,'0')}</small><b>${esc(T(c.name_en,c.name_ko))}</b><span>${T('Scarf · Twilly','스카프 · 트윌리')}</span><em>${st(c)}</em></a>`).join('')}</div>`).join('')}
 let SHOP='bkc1';
 function shopTab(){['bkc1','bkc2'].forEach(id=>{const e=$(id);if(e)e.hidden=id!==SHOP});$$('#bkidx a').forEach(a=>a.classList.toggle('on',a.dataset.bk===SHOP))}
 $('bkidx').addEventListener('click',e=>{const t=e.target.closest('[data-bk]');if(!t)return;e.preventDefault();SHOP=t.dataset.bk;shopTab()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-shop]');if(t){SHOP=t.dataset.shop;shopTab()}},true);
+document.addEventListener('click',e=>{const t=e.target.closest('.gdi[data-ci]');if(t){SK.ci=+t.dataset.ci;SK.face='front';SK.tab='scarf'}},true);
 function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
   $('bkl').innerHTML=l.map(x=>{const t=esc(T(x.title_en,x.title_ko));
     const lk=[];if(x.originals&&S.series.some(s=>s.id===x.originals))lk.push(`<a class="lnk" href="#s-${esc(x.originals)}">${T('Original paintings →','원화 보기 →')}</a>`);
@@ -1091,7 +1105,7 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=$('cf'),b
   }finally{btn.disabled=false}});
 
 /* SILK EDITIONS */
-const SK={ci:0,face:'front',tab:'scarf'};
+const SK={ci:0,face:'front',tab:'scarf'};const TOUCH=matchMedia('(pointer:coarse)').matches;
 const skSm=u=>{if(!okUrl(u))return '';const m=/^\/img\/silk\/(.+)\.webp$/.exec(u);if(m)return '/img/silk/'+m[1]+'-m.webp';return imgAt(u,900)};
 const skSS=(u,sz)=>{const m=/^\/img\/silk\/(s\d-(?:front|back)|s\d-foldb?|t\d-(?:front|back))\.webp$/.exec(u||'');if(!m)return '';const w=/^s\d-(front|back)$/.test(m[1])?[1400,3000]:/^t/.test(m[1])?[3200,7998]:[1000,1808];return ` srcset="/img/silk/${m[1]}-m.webp ${w[0]}w, ${u} ${w[1]}w" sizes="${sz}"`};
 const skBig=u=>{if(!okUrl(u))return '';if(/^\/uploads\//.test(u))return imgAt(u,2400);return u};
@@ -1110,11 +1124,11 @@ function renderSilk(){const ed=skEd(),r=$('skroot'),nf=$('sknf');if(!r)return;if
     <div class="skstage" id="skst"><button type="button" class="skarr l" data-f="${SK.face==='front'?'back':'front'}" aria-label="${T('Other side','다른 면')}">‹</button><button type="button" class="skimg" data-z="scarf"><img id="skimg" src="${esc(skSm(SK.face==='front'?c.scarf_front:c.scarf_back))}"${skSS(SK.face==='front'?c.scarf_front:c.scarf_back,'(max-width:760px) 100vw, 560px')} alt="${esc(f.n)}"></button><button type="button" class="skarr r" data-f="${SK.face==='front'?'back':'front'}" aria-label="${T('Other side','다른 면')}">›</button></div>
     <div class="skdots"><span class="${SK.face==='front'?'on':''}"></span><span class="${SK.face==='back'?'on':''}"></span></div>
     <p class="skcap"><b><small>${f.k}</small>${esc(f.n)}</b><span>${esc(f.col)}${f.col?' · ':''}${esc(szS)}</span></p>
-    <p class="skhint">${T('Swipe the scarf to see the other side · tap to enlarge','그림을 옆으로 밀면 반대쪽 면이 보여요 · 누르면 크게 볼 수 있어요')}</p>`}
+    <p class="skhint">${TOUCH?T('Swipe for both sides · tap to enlarge','밀어서 양면 보기 · 눌러서 확대'):T('Use the arrows for both sides · click to enlarge','화살표로 양면 보기 · 클릭하여 확대')}</p>`}
   else if(SK.tab==='twilly'){const a=skFaceLbl(c,'front'),b=skFaceLbl(c,'back');
     h+=`<div class="sktw">${okUrl(c.twilly_hang)?`<button type="button" class="hang" data-z="hang"><img src="${esc(skSm(c.twilly_hang))}" alt="${esc(T('Twilly','트윌리'))}" loading="lazy"></button>`:'<div></div>'}<div>
     ${[['twf',c.twilly_front,a],['twb',c.twilly_back,b]].map(([z,u,l])=>`<figure><div class="skstrip"><button type="button" data-z="${z}"><img src="${esc(skSm(u))}"${skSS(u,'(max-width:860px) 1110px, 640px')} alt="${esc(l.n)}" loading="lazy"></button></div><figcaption><b><small style="color:var(--mute);font-weight:400;margin-right:8px">${l.k}</small>${esc(l.n)}</b><span>${esc(szT)}</span></figcaption></figure>`).join('')}
-    <p class="skhint">${T('On a phone, slide each twilly sideways to follow it end to end · tap to enlarge','폰에서는 띠를 옆으로 밀어 끝까지 볼 수 있어요 · 누르면 크게 볼 수 있어요')}</p></div></div>`}
+    <p class="skhint">${TOUCH?T('Swipe along the twilly · tap to enlarge','밀어서 끝까지 보기 · 눌러서 확대'):T('Click to enlarge','클릭하여 확대')}</p></div></div>`}
   else{const ws=[c.original_front,c.original_back].map(id=>S.works.find(w=>w.id===id&&!w.hidden)).filter(Boolean);
     h+=`<div class="skor">${ws.map((w,i)=>`<figure><button type="button" data-z="o${i}"><img src="${esc(imgAt(w.img,900))}" alt="${esc(T(w.en,w.ko))}" loading="lazy"></button><figcaption>${i?T('Back','뒷면'):T('Front','앞면')} · <b>〈${esc(T(w.en,w.ko))}〉</b> ${esc(T(w.szen,w.sz)||'')}${w.y?' · '+w.y:''}<br><a href="#w-${esc(w.id)}">${T('View the painting →','작품 보기 →')}</a></figcaption></figure>`).join('')}</div>`}
   h+=`</div></section>`;
