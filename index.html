@@ -36,6 +36,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 a{color:inherit}img{display:block;max-width:100%}
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+dialog:focus,dialog:focus-visible{outline:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .view{display:none}.view.on{display:block}
 .pt{padding-top:28px;padding-bottom:96px}
@@ -721,7 +722,7 @@ html[data-lang=ko] .ct .send{letter-spacing:.08em;font-size:14px}
     <p class="nn" id="sknm"><span lang="en">Your email will be used only to tell you about this launch.</span><span lang="ko">출시 소식을 전하는 데에만 사용합니다.</span></p>
   </form>
 </div></section>
-<dialog id="skz" aria-label="Zoom"><div class="zv" id="skzv"><img id="skzi" alt=""></div><button class="zx" id="skzx" aria-label="Close">×</button><div class="zh" id="skzh"></div><div class="zb" id="skzb"></div><div class="zz"><button id="skzm" aria-label="Zoom out">−</button><button id="skzp" aria-label="Zoom in">+</button></div></dialog>
+<dialog id="skz" tabindex="-1" aria-label="Zoom"><div class="zv" id="skzv"><img id="skzi" alt=""></div><button class="zx" id="skzx" aria-label="Close">×</button><div class="zh" id="skzh"></div><div class="zb" id="skzb"></div><div class="zz"><button id="skzm" aria-label="Zoom out">−</button><button id="skzp" aria-label="Zoom in">+</button></div></dialog>
 <footer id="foot"><div>© 2026 ASEUM 아세움</div></footer>
 
 
@@ -766,7 +767,7 @@ dialog::backdrop{background:var(--bg)}
 #lp{left:8px}#ln{right:8px}
 @media(max-width:760px){.lb{padding:6px 12px 16px}.arr{top:calc(50% - 20px);width:40px;height:40px;font-size:26px;line-height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 1px 6px rgba(0,0,0,.18);color:#111;z-index:3;opacity:0;pointer-events:none;transition:opacity .25s}#dlg.ui .arr{opacity:1;pointer-events:auto}#lp{left:16px}#ln{right:16px}}
 </style>
-<dialog id="dlg" aria-label="Artwork" data-al="Artwork">
+<dialog id="dlg" tabindex="-1" aria-label="Artwork" data-al="Artwork">
   <div class="lb">
     <div class="lbt"><button class="back" id="lback"><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button><a class="lblogo" href="#home" data-home>ASEUM</a><span id="dpos"></span></div>
     <div class="pic" id="pic"><img id="dimg" alt=""><video id="dvid" controls playsinline loop preload="none" hidden></video></div>
@@ -774,7 +775,7 @@ dialog::backdrop{background:var(--bg)}
   </div>
   <button class="arr" id="lp" aria-label="Previous" data-al="Previous">‹</button><button class="arr" id="ln" aria-label="Next" data-al="Next">›</button>
 </dialog>
-<dialog id="gal" aria-label="Gallery"><div class="gw">
+<dialog id="gal" tabindex="-1" aria-label="Gallery"><div class="gw">
   <div class="lbt"><button class="back" id="gback"><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button><a class="lblogo" href="#home" data-home>ASEUM</a><span id="gpos"></span></div>
   <div class="gst" id="gst"><img id="gimg" alt=""><video id="gvid" controls playsinline loop preload="none" hidden></video>
     <button class="garr" id="gp" aria-label="Previous">‹</button><button class="garr" id="gn" aria-label="Next">›</button></div>
@@ -933,7 +934,7 @@ function show(j){
   }
   $('lact').innerHTML=a;
   if(w.id&&location.hash.startsWith('#w-')&&location.hash!=='#w-'+w.id)history.replaceState(history.state,'','#w-'+w.id);
-  if(!$('dlg').open){$('dlg').showModal();if(!location.hash.startsWith('#w-'))pushLayer('dlg')}ui();
+  if(!$('dlg').open){$('dlg').showModal();$('dlg').focus({preventScroll:true});if(!location.hash.startsWith('#w-'))pushLayer('dlg')}ui();
 }
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wk');if(!b)return;const w=list[+b.dataset.j];if(w&&w.id)openWork(w.id);else show(+b.dataset.j)});
 $('lback').addEventListener('click',()=>$('dlg').close());
@@ -1068,7 +1069,7 @@ function gshow(k){const n=galList.length;gcur=(k+n)%n;const w=galList[gcur],im=$
 function openGal(items){if(items.length<2){list=items;show(0);return}
   galList=items;
   $('gg').innerHTML=items.map((w,i)=>`<button class="gi${w.vid?' gv':''}" data-i="${i}" aria-label="${esc(T(w.en,w.ko))} ${i+1}"><img src="${esc(imgAt(w.img,600))}" data-full="${esc(w.img)}" alt="" loading="lazy" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"></button>`).join('');
-  const g=$('gal');if(!g.open){g.showModal();pushLayer('gal')}g.scrollTop=0;gshow(0)}
+  const g=$('gal');if(!g.open){g.showModal();g.focus({preventScroll:true});pushLayer('gal')}g.scrollTop=0;gshow(0)}
 $('gg').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;gshow(+b.dataset.i);$('gal').scrollTo({top:0,behavior:'smooth'})});
 $('gp').addEventListener('click',()=>gshow(gcur-1));$('gn').addEventListener('click',()=>gshow(gcur+1));
 $('gimg').addEventListener('click',()=>{list=galList;show(gcur)});
@@ -1172,7 +1173,7 @@ let skSwiped=false;
 })();
 /* zoom viewer: pinch, drag, double-tap, wheel */
 const ZM={L:[],i:0,s:1,x:0,y:0,min:1,pts:new Map(),last:null,tap:0};
-function skZoom(L2,i){ZM.L=L2.filter(o=>okUrl(o.u));if(!ZM.L.length)return;ZM.i=Math.min(i,ZM.L.length-1);const d=$('skz');if(!d.open){d.showModal();pushLayer('skz')}skZLoad();
+function skZoom(L2,i){ZM.L=L2.filter(o=>okUrl(o.u));if(!ZM.L.length)return;ZM.i=Math.min(i,ZM.L.length-1);const d=$('skz');if(!d.open){d.showModal();d.focus({preventScroll:true});pushLayer('skz')}skZLoad();
   const hn=$('skzh');let seen=0;try{seen=+sessionStorage.getItem('skzh')||0}catch(e){}
   if(seen<2){hn.innerHTML=matchMedia('(pointer:coarse)').matches?T('Pinch with two fingers to zoom<br>Drag to move · double-tap to zoom','두 손가락으로 벌리면 확대돼요<br>끌어서 움직이고, 두 번 누르면 확대·축소'):T('Scroll or use + − to zoom · drag to move','스크롤하거나 + − 로 확대 · 끌어서 이동');hn.classList.remove('off');setTimeout(()=>hn.classList.add('off'),2600);try{sessionStorage.setItem('skzh',seen+1)}catch(e){}}else hn.classList.add('off')}
 function skZLoad(){const o=ZM.L[ZM.i],im=$('skzi');im.style.opacity=0;im.onload=()=>{skZFit();im.style.opacity=1};im.src=skBig(o.u);im.alt=o.t;
