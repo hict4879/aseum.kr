@@ -414,6 +414,7 @@ html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
 <section class="view" id="exhibitions"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Exhibitions</span><span lang="ko">전시</span></h1>
+  <ul class="chidx" id="exidx" hidden></ul>
   <div id="exnow" hidden><h2 class="selh"><span lang="en">Current &amp; upcoming</span><span lang="ko">현재 · 예정 전시</span></h2><div class="nowl" id="exnowl"></div></div>
   <div id="selwrap" hidden>
     <div class="selhr"><h2 class="selh"><span lang="en">Exhibition Archive</span><span lang="ko">전시 아카이브</span></h2></div>
@@ -422,7 +423,7 @@ html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
   <div id="vex">
     <button class="vexv" id="vexb" aria-label="Virtual exhibition"><video id="vexvid" src="/media/virtual-exhibition.mp4?v=2" poster="/img/virtual-exhibition.webp?v=2" muted loop playsinline autoplay preload="metadata"></video><span class="vexp" aria-hidden="true"></span></button>
     <p class="vexc">▶ Virtual Exhibition</p></div>
-  <p class="cvnote"><span lang="en">Selected exhibitions</span><span lang="ko">주요 전시 이력</span></p>
+  <p class="cvnote" id="excv"><span lang="en">Selected exhibitions</span><span lang="ko">주요 전시 이력</span></p>
   <div id="exl"></div>
   <div id="presswrap" hidden><div class="cvs"><h2><span lang="en">Press</span><span lang="ko">언론</span></h2><ul class="prs" id="prsl"></ul></div></div>
   <div class="fullcv"><p><span lang="en">For a complete list of exhibitions and activities, download the full CV.</span><span lang="ko">전체 전시 및 활동 이력은 CV에서 확인하실 수 있습니다.</span></p>
@@ -1068,6 +1069,14 @@ function renderAbout(){const a=S.about||{};
   $('csns').innerHTML=snsHtml();
   const em=(S.links&&S.links.email)||MAIL;$('mlink').textContent=em;$('mlink').href='mailto:'+em;$('mwrite').href='mailto:'+em;
 }
+function exIdx(){const T2=(e,k)=>T(e,k);const it=[];
+  if(!$('exnow').hidden)it.push(['exnow',T2('Now','현재 · 예정')]);
+  if(!$('selwrap').hidden)it.push(['selwrap',T2('Archive','아카이브')]);
+  if($('exl').children.length)it.push(['excv',T2('CV','전시 이력')]);
+  if(!$('presswrap').hidden)it.push(['presswrap',T2('Press','언론')]);
+  if(!$('newswrap').hidden)it.push(['newswrap',T2('News','소식')]);
+  const ix=$('exidx');ix.innerHTML=it.map(([id,t])=>`<li><a href="#exhibitions" data-bk="${id}">${esc(t)}</a></li>`).join('');ix.hidden=it.length<2;setTimeout(chipSpy,30)}
+$('exidx').addEventListener('click',e=>{const t=e.target.closest('[data-bk]');if(!t)return;e.preventDefault();const el=$(t.dataset.bk);if(!el)return;const hd=($('hdr')||{}).offsetHeight||64;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-hd-$('exidx').offsetHeight-4,behavior:'smooth'})});
 function renderEx(){
   let ex=[...S.ex].sort((a,b)=>(b.y-a.y)||((a.order??0)-(b.order??0)));
   if(ex.some(e=>e.sel))ex=ex.filter(e=>e.sel);
@@ -1232,7 +1241,7 @@ function renderAll(){
   $$('.lg button[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
   $('glb').setAttribute('aria-pressed',!!XL[L]);$('glbl').textContent=XL[L]||'';
   if(okUrl(S.photo))$('homeimg').src=S.photo;
-  renderMenus();renderIndex();renderEx();renderSel();renderNow();renderNews();renderProjects();renderBooks();renderGoods();renderAbout();renderSilk();
+  renderMenus();renderIndex();renderEx();renderSel();renderNow();renderNews();renderProjects();renderBooks();renderGoods();renderAbout();renderSilk();exIdx();
   if($('series').classList.contains('on'))renderSeries();
   if($('dlg').open&&list.length)show(Math.min(cur,list.length-1));
   applyStatic();setTimeout(chipSpy,50);
