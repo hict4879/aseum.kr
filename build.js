@@ -34,6 +34,7 @@ const out = {
   news: readDir('news'),
   projects: readDir('projects'),
   books: readDir('books'),
+  editions: readDir('editions'),
   home: readOne('site/home.json'),
   about: readOne('site/about.json'),
   links: readOne('site/links.json'),

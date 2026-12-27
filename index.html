@@ -59,6 +59,21 @@ html[data-lang=ko] .ttl{text-transform:none;letter-spacing:0}
 @media(max-width:760px){.gw{padding:6px 12px 40px}.gst{height:56vh}.gg{grid-template-columns:repeat(4,1fr);gap:6px;padding-top:16px}.gcap{padding:12px 0 16px}}
 .vexv{position:relative;display:block;width:100%;border:0;padding:0;background:#eee;cursor:zoom-in}.vexv video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 #vex{margin-top:64px}.vexp{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(0,0,0,.2);transition:opacity .3s}.vexp::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}.vexv.playing .vexp{opacity:0}.vexc{margin:12px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}@media(max-width:760px){#vex{margin-top:48px}}.vexc b{display:block;margin-bottom:4px;font-size:15px;font-weight:600;color:var(--ink)}
+/* chapter chips: clearly clickable, sticky, current one filled */
+.chidx{display:flex!important;flex-wrap:nowrap!important;gap:24px;overflow-x:auto;scrollbar-width:none;position:sticky;top:var(--hdh,64px);z-index:20;background:var(--bg);padding:0!important;margin:0 0 40px!important}
+.chidx::-webkit-scrollbar{display:none}
+.chidx li{flex:0 0 auto;display:flex;margin:0;padding:0}
+.chidx li+li::before{display:none!important}
+.chidx a{display:inline-flex!important;align-items:center;box-sizing:border-box;height:44px;line-height:1;min-height:0!important;white-space:nowrap;padding:1px 0 0!important;border:0;border-radius:0;color:#8a8a8a!important;font-size:14px;font-weight:400;letter-spacing:-.005em;text-decoration:none;transition:color .2s,box-shadow .2s}
+.chidx a:hover{color:var(--ink)!important}
+.chap{scroll-margin-top:calc(var(--hdh,64px) + 44px)!important}
+.chidx a.on{color:var(--ink)!important;font-weight:600;box-shadow:inset 0 -1.5px 0 #5f5f5f}
+.chidx{box-shadow:inset 0 -.5px 0 #bdbdbd}
+.chidx+.chap{border-top:0!important;padding-top:12px}
+.chidx.more{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);mask-image:linear-gradient(to right,#000 80%,transparent)}
+@media(max-width:760px){.chidx{margin:0 -20px 28px!important;padding:0 20px!important;gap:20px}.chidx a{font-size:14px}}
+#dimg{transition:opacity .15s}
+#about .cvdl{margin-top:36px!important}
 </style>
 <style>
 /* ===== additions: home info, now, notes, inquiry, news, sns ===== */
@@ -205,7 +220,7 @@ html:not([data-lang=ko]) .glm [lang=ko],html[data-lang=ko] .glm [lang=en]{displa
     <div class="dd"><a href="#works"><span lang="en">Paintings</span><span lang="ko">작품</span></a><div class="sub" id="sub"></div></div>
     <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
     <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a>
-    <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
+    <a href="#books"><span lang="en">Books &amp; Goods</span><span lang="ko">책 · 굿즈</span></a>
     <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
     <a href="#contact"><span lang="en">Contact</span><span lang="ko">문의</span></a>
   </nav>
@@ -218,7 +233,7 @@ html:not([data-lang=ko]) .glm [lang=ko],html[data-lang=ko] .glm [lang=en]{displa
   <div class="ms" id="msub" hidden></div>
   <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
   <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a>
-  <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
+  <a href="#books"><span lang="en">Books &amp; Goods</span><span lang="ko">책 · 굿즈</span></a>
   <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
   <a href="#contact"><span lang="en">Contact</span><span lang="ko">문의</span></a>
 </div>
@@ -243,7 +258,7 @@ html:not([data-lang=ko]) .glm [lang=ko],html[data-lang=ko] .glm [lang=en]{displa
     <a href="#works"><span lang="en">Paintings</span><span lang="ko">작품</span></a>
     <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
     <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a>
-    <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
+    <a href="#books"><span lang="en">Books &amp; Goods</span><span lang="ko">책 · 굿즈</span></a>
     <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
   </div>
  </div>
@@ -306,8 +321,10 @@ html:not([data-lang=ko]) .glm [lang=ko],html[data-lang=ko] .glm [lang=en]{displa
 </style>
 <section class="view" id="books"><div class="wrap pt">
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
-  <h1 class="ttl"><span lang="en">Books</span><span lang="ko">책</span></h1>
-  <div class="bk" id="bkl"></div>
+  <h1 class="ttl"><span lang="en">Books &amp; Goods</span><span lang="ko">책 · 굿즈</span></h1>
+  <ul class="chidx" id="bkidx" hidden><li><a href="#bkc1" data-bk="bkc1"><span lang="en">Books</span><span lang="ko">책</span></a></li><li><a href="#bkc2" data-bk="bkc2"><span lang="en">Goods</span><span lang="ko">굿즈</span></a></li></ul>
+  <section class="chap bkp" id="bkc1"><div class="chh"><h2><span lang="en">Books</span><span lang="ko">책</span></h2><small id="bkn"></small></div><div class="bk" id="bkl"></div></section>
+  <section class="chap bkp" id="bkc2" hidden><div class="chh"><h2><span lang="en">Goods</span><span lang="ko">굿즈</span></h2><small id="gdn"></small></div><div class="gd" id="gdl"></div></section>
 </div></section>
 
 <!-- PROJECTS -->
@@ -361,13 +378,13 @@ html[data-lang=ko] .cvs h2{letter-spacing:.02em;font-size:12.5px}
   <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
   <h1 class="ttl"><span lang="en">Exhibitions</span><span lang="ko">전시 이력</span></h1>
   <div id="exnow" hidden><h2 class="selh"><span lang="en">Current &amp; upcoming</span><span lang="ko">현재 · 예정 전시</span></h2><div class="nowl" id="exnowl"></div></div>
-  <div id="vex">
-    <button class="vexv" id="vexb" aria-label="Virtual exhibition"><video id="vexvid" src="/media/virtual-exhibition.mp4?v=2" poster="/img/virtual-exhibition.webp?v=2" muted loop playsinline autoplay preload="metadata"></video><span class="vexp" aria-hidden="true"></span></button>
-    <p class="vexc">▶ Virtual Exhibition</p></div>
   <div id="selwrap" hidden>
     <h2 class="selh"><span lang="en">Installation views</span><span lang="ko">주요 전시 전경</span></h2>
     <div class="selg" id="selg"></div><button class="selmore" id="selmore" hidden></button>
   </div>
+  <div id="vex">
+    <button class="vexv" id="vexb" aria-label="Virtual exhibition"><video id="vexvid" src="/media/virtual-exhibition.mp4?v=2" poster="/img/virtual-exhibition.webp?v=2" muted loop playsinline autoplay preload="metadata"></video><span class="vexp" aria-hidden="true"></span></button>
+    <p class="vexc">▶ Virtual Exhibition</p></div>
   <p class="cvnote"><span lang="en">Selected CV</span><span lang="ko">주요 이력</span></p>
   <div id="exl"></div>
   <div id="presswrap" hidden><div class="cvs"><h2><span lang="en">Press</span><span lang="ko">언론</span></h2><ul class="prs" id="prsl"></ul></div></div>
@@ -417,7 +434,6 @@ html[data-lang=ko] #about .ab h2,html[data-lang=ko] #about .st .sth{letter-spaci
     <div>
       <img id="aimg" src="/img/artist-2026e.webp" alt="Portrait of ASEUM (Park Kyo-eun)" loading="lazy">
       <div class="aname" id="aname" hidden></div>
-      <div class="cvdl" id="cvdl" hidden><h2>CV</h2><div id="cvl"></div></div>
     </div>
     <div class="st">
       <h2 class="sth"><span lang="en">Artist Statement</span><span lang="ko">Artist Statement</span></h2>
@@ -455,6 +471,7 @@ html[data-lang=ko] #about .ab h2,html[data-lang=ko] #about .st .sth{letter-spaci
       </dl>
       <h2><span lang="en">Selected Awards</span><span lang="ko">주요 수상</span></h2>
       <ul class="aw" id="aw"></ul>
+      <div class="cvdl" id="cvdl" hidden><h2>CV</h2><div id="cvl"></div></div>
   </div>
 </div></section>
 
@@ -530,6 +547,145 @@ html[data-lang=ko] .ct .send{letter-spacing:.08em;font-size:14px}
 
 </main>
 
+<!-- SILK EDITIONS -->
+<style>
+#silk .sk{max-width:1180px}
+.skhero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;background:#fbf9f6;padding:56px 64px;margin-top:8px}
+.skhimg{order:2;display:flex;justify-content:center}
+.skhimg{gap:4%;align-items:center}.skhimg button{border:0;padding:0;background:none;cursor:zoom-in;flex:0 0 72%;max-width:520px}.skhimg button.hg{flex:0 0 22%;max-width:160px}
+.skhimg img{width:100%;height:auto;display:block}
+.skk{font-size:11px;letter-spacing:.22em;color:var(--mute);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.skk::before{content:'';width:32px;height:1px;background:var(--mute)}
+.skhtxt h1{font-size:46px;font-weight:400;letter-spacing:-.01em;margin:0 0 10px;line-height:1.15}
+.sksub{font-size:16px;font-weight:500;margin:0 0 26px}
+.skline{font-size:15px;line-height:1.85;color:#444;margin:0 0 30px;white-space:pre-line}
+.sksw{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 30px}
+.sksw button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:6px 0;cursor:pointer;font:inherit;font-size:14px;color:var(--mute)}
+.sksw button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.skno{font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.06em;margin-right:-3px}
+.sksw i{width:24px;height:24px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline-offset:3px}
+.sksw button[aria-pressed=true] i{outline:1.5px solid var(--ink)}
+.sklk{display:flex;gap:26px}
+.sklk a{font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding:6px 0 4px}
+.sklk a+a{color:var(--mute);border-color:var(--line)}
+.skd,.skpack,.skbuy{max-width:880px;margin:96px auto 0}
+.skd h2,.skpack h2,.skbuy h2{font-size:30px;font-weight:400;margin:0 0 22px}
+.sktabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.sktabs button{border:0;background:none;font:inherit;font-size:15px;color:var(--mute);padding:10px 0 12px;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer}
+.sktabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.skface{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 18px}
+.skface button{border:0;background:none;font:inherit;font-size:14px;padding:8px 22px;border-radius:999px;color:var(--mute);cursor:pointer}
+.skface button[aria-pressed=true]{background:var(--ink);color:#fff}
+.skstage{position:relative;background:#fbf9f6;padding:36px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.skstage button.skimg{display:block;width:100%;max-width:560px;margin:0 auto;border:0;padding:0;background:none;cursor:zoom-in}
+.skstage img{width:100%;height:auto;display:block;transition:opacity .2s}
+.skarr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:var(--ink)}
+.skarr.l{left:14px}.skarr.r{right:14px}
+.skdots{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+.skdots span{width:7px;height:7px;border-radius:50%;background:var(--line)}.skdots span.on{background:var(--ink)}
+.skcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.skcap b{font-weight:600}.skcap b small{font-weight:400;color:var(--mute);margin-right:8px;font-size:13px}.skcap span{color:var(--mute)}
+.skhint{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+.sktw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:center}
+.sktw .hang{border:0;padding:0;background:#fbf9f6;cursor:zoom-in}.sktw .hang img{width:100%;display:block}
+.skstrip{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fbf9f6;padding:22px 18px;scrollbar-width:thin}
+.skstrip button{border:0;padding:0;background:none;cursor:zoom-in;display:block}
+.skstrip img{display:block;width:100%;height:auto;min-width:0}
+.sktw figure{margin:0 0 26px}.sktw figcaption{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
+.sktw figcaption span{color:var(--mute)}
+.skor{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.skor figure{margin:0}.skor button{border:0;padding:0;background:#fbf9f6;cursor:zoom-in;display:block;width:100%;aspect-ratio:4/3}
+.skor img{width:100%;height:100%;object-fit:contain;display:block}
+.skor figcaption{font-size:13.5px;margin-top:10px;color:var(--mute);line-height:1.6}.skor figcaption b{color:var(--ink);font-weight:500}
+.skor a{color:var(--ink);font-size:13px}
+.skpk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.skpk button{border:0;padding:0;background:none;cursor:zoom-in}.skpk img{width:100%;display:block}
+.skpack p{font-size:14.5px;line-height:1.8;color:#444;margin:18px 0 0}.skpack p.n{font-size:12.5px;color:var(--mute);margin-top:6px}
+.skbuy .sksw{margin-bottom:8px}
+.skrow{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding:20px 0}
+.skrow:last-of-type{border-bottom:1px solid var(--line)}
+.skrow b{display:block;font-size:16px;font-weight:500}.skrow small{color:var(--mute);font-size:13.5px}
+.skrow a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;font-size:14.5px;white-space:nowrap}
+.skrow em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+.skbuy p.n{font-size:13.5px;color:var(--mute);line-height:1.75;margin:18px 0 0}
+.skend{max-width:880px;margin:72px auto 0;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.skend a{color:var(--ink)}
+.sklink{margin:14px 0 0;font-size:13.5px}.sklink a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.bkp .bk{max-width:none;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px;gap:48px 36px}
+.bkp .bk .cv{width:86%}
+#books .chidx{margin-bottom:24px}
+.bkp .bk .bb{gap:2px 16px}.bkp .bk .bb a+a::before{display:none}
+.gdc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;text-decoration:none;color:inherit}
+.gdc .im{background:#fbf9f6;padding:28px 24px;display:flex;align-items:center;justify-content:center;gap:5%}
+.gdc .im img{width:70%;display:block}.gdc .im img.hg{width:19%}
+.gdc small{font-size:11px;letter-spacing:.2em;color:var(--mute)}.gdc h3{font-size:26px;font-weight:400;margin:8px 0 6px}.gdc p{margin:0 0 16px;font-size:14.5px}
+.gdc .sw{display:flex;align-items:center;gap:8px;margin-bottom:22px}.gdc .sw i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.gdc .sw em{font-style:normal;font-size:13px;color:var(--mute);margin-left:4px}
+.gdc span{font-size:14px;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.gdc:hover .im img{opacity:.92}
+@media(max-width:860px){
+ .bkp .bk{grid-template-columns:1fr;gap:0}
+ .bkp .bk article{display:grid;grid-template-columns:36% minmax(0,1fr);column-gap:18px;text-align:left;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+ .bkp .bk article:first-child{border-top:0;padding-top:0}
+ .bkp .bk article>*{grid-column:2}
+ .bkp .bk .cv{grid-column:1;grid-row:1/span 8;width:100%;max-width:none;margin:0}
+ .bkp .bk .d{margin-top:0}
+ .bkp .bk h3{font-size:15px;margin:2px 0 4px}
+ .bkp .bk .lks,.bkp .bk .bb{justify-content:flex-start}
+ .bkp .bk .lks a{font-size:13px}
+ .bkp .bk .buy{padding-top:10px}.bkp .bk .buy>div:first-child{border-top:0;padding-top:0}
+ .bkp .bk .bh{margin-bottom:2px}
+ .bkp .bk .bb a{font-size:13px}
+ .gdc{grid-template-columns:1fr;gap:18px}
+ .gdc .im{padding:22px 16px}
+}
+.sknf{margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
+.sknf .nh{font-size:15px;font-weight:500;margin:0 0 12px}
+.sknf .nr{display:flex;gap:8px;max-width:460px;border:0!important;padding:0!important;margin:0!important}
+.sknf input{flex:1;min-width:0;height:44px;border:.5px solid #a6a6a6;border-radius:0;padding:0 14px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.sknf input:focus{outline:none;border-color:var(--ink)}
+.sknf button{height:44px;padding:0 22px;border:0;background:#5f5f5f;color:#fff;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.sknf button:disabled{opacity:.6}
+.sknf .nn{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+#silk>.wrap>.sknf{display:none}
+#skz{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#fff;overflow:hidden}
+#skz::backdrop{background:#fff}
+#skz .zv{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#skz .zv img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+#skz .zx{position:absolute;top:10px;right:12px;z-index:3;font-size:30px;line-height:1;width:44px;height:44px;border:0;background:rgba(255,255,255,.85);border-radius:50%;cursor:pointer;color:var(--ink)}
+#skz .zb{position:absolute;left:0;right:0;bottom:18px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+#skz .zb>*{pointer-events:auto}
+#skz .zt{font-size:13.5px;background:rgba(255,255,255,.9);padding:4px 12px;border-radius:999px}
+#skz .skface{margin:0;background:rgba(255,255,255,.95)}
+#skz .zh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:rgba(26,26,26,.78);color:#fff;font-size:14px;padding:12px 18px;border-radius:10px;pointer-events:none;transition:opacity .5s;text-align:center;line-height:1.6}
+#skz .zh.off{opacity:0}
+#skz .zz{position:absolute;right:16px;bottom:18px;z-index:3;display:flex;gap:6px}
+#skz .zz button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+@media(max-width:760px){
+ .skhero{grid-template-columns:1fr;gap:28px;padding:28px 20px 36px;margin:0 -20px}
+ .skhimg{order:0}.skhtxt{text-align:center}.skhtxt .skk{justify-content:center}.skhtxt .skk::after{content:'';width:32px;height:1px;background:var(--mute)}
+ .skhtxt h1{font-size:38px}.skhtxt .sksw,.sklk{justify-content:center}
+ .skd,.skpack,.skbuy{margin-top:64px}.skd h2,.skpack h2,.skbuy h2{font-size:26px}
+ .skstage{padding:20px 14px;margin:0 -20px}.skarr{display:none}
+ .sktw{grid-template-columns:1fr;gap:28px}.sktw .hang{width:46%;margin:0 auto}
+ .skstrip img{width:auto;height:64px;max-width:none}
+ .skor{grid-template-columns:1fr;gap:28px}
+ .skpk{grid-template-columns:1fr}
+ .skrow{flex-wrap:wrap}
+ #skz .zz{display:none}
+}
+</style>
+<section class="view" id="silk"><div class="wrap pt sk">
+  <button class="back" data-back><span aria-hidden="true">←</span><span lang="en">Back</span><span lang="ko">뒤로</span></button>
+  <div id="skroot"></div>
+  <form id="sknf" class="sknf" name="silk-notify" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="silk-notify"><input type="hidden" name="design" id="sknd">
+    <p hidden><label>Leave empty <input name="bot-field"></label></p>
+    <p class="nh"><span lang="en">Notify me at launch</span><span lang="ko">출시 알림 받기</span></p>
+    <div class="nr"><input type="email" name="email" id="skne" required autocomplete="email" placeholder="email@example.com" aria-label="Email"><button type="submit" id="sknb"><span lang="en">Notify me</span><span lang="ko">신청</span></button></div>
+    <p class="nn" id="sknm"><span lang="en">Your email will be used only to tell you about this launch.</span><span lang="ko">출시 소식을 전하는 데에만 사용합니다.</span></p>
+  </form>
+</div></section>
+<dialog id="skz" aria-label="Zoom"><div class="zv" id="skzv"><img id="skzi" alt=""></div><button class="zx" id="skzx" aria-label="Close">×</button><div class="zh" id="skzh"></div><div class="zb" id="skzb"></div><div class="zz"><button id="skzm" aria-label="Zoom out">−</button><button id="skzp" aria-label="Zoom in">+</button></div></dialog>
 <footer id="foot"><div>© 2026 ASEUM 아세움</div></footer>
 
 
@@ -550,7 +706,7 @@ html[data-lang=ko] .ct .send{letter-spacing:.08em;font-size:14px}
     <a href="#works"><span lang="en">Paintings</span><span lang="ko">작품</span></a>
     <a href="#exhibitions"><span lang="en">Exhibitions</span><span lang="ko">전시</span></a>
     <a href="#projects"><span lang="en">Projects</span><span lang="ko">프로젝트</span></a>
-    <a href="#books"><span lang="en">Books</span><span lang="ko">책</span></a>
+    <a href="#books"><span lang="en">Books &amp; Goods</span><span lang="ko">책 · 굿즈</span></a>
     <a href="#about"><span lang="en">About</span><span lang="ko">작가 소개</span></a>
     <a href="#contact"><span lang="en">Contact</span><span lang="ko">문의</span></a>
   </div>
@@ -630,11 +786,11 @@ const nW=n=>n+(n===1?' work':' works');
 const yrs=a=>{const y=[...new Set(a.map(w=>w.y).filter(Boolean))].sort();return y.length?(y[0]+(y.length>1?'–'+y.at(-1):'')):''};
 
 // ---------- routing with back ----------
-const SIMPLE=['home','works','books','projects','exhibitions','about','contact'];
+const SIMPLE=['home','works','books','projects','exhibitions','about','contact','silk'];
 let depth=0,curSeries=null;
 let curView='home';
 function updMeta(v){v=v||curView;curView=v;
-  const NM={home:['ASEUM 아세움 — Painter | Official Website'],works:['Paintings — ASEUM','작품 — 아세움'],books:['Books — ASEUM','책 — 아세움'],projects:['Projects — ASEUM','프로젝트 — 아세움'],exhibitions:['Exhibitions & CV — ASEUM','전시 이력 — 아세움'],about:['About ASEUM (Park Kyo-eun)','작가 소개 — 아세움(박교은)'],contact:['Contact — ASEUM','문의 — 아세움']};
+  const NM={home:['ASEUM 아세움 — Painter | Official Website'],works:['Paintings — ASEUM','작품 — 아세움'],books:['Books & Goods — ASEUM','책 · 굿즈 — 아세움'],silk:['Silk Editions — Cat as Nature — ASEUM','실크 에디션 — 묘위자연 — 아세움'],projects:['Projects — ASEUM','프로젝트 — 아세움'],exhibitions:['Exhibitions & CV — ASEUM','전시 이력 — 아세움'],about:['About ASEUM (Park Kyo-eun)','작가 소개 — 아세움(박교은)'],contact:['Contact — ASEUM','문의 — 아세움']};
   if(v==='series'){const s=S.series.find(x=>x.id===curSeries);if(s)setMeta(T(s.en,s.ko)+' — ASEUM '+T('paintings','작품'),T(s.note_en,s.note_ko)||'')}
   else{const n=NM[v]||NM.home;setMeta(n.length>1?T(n[0],n[1]):n[0])}
 }
@@ -721,7 +877,7 @@ function renderSeries(){
   list=inSeries(s.id);
   $('stitle').textContent=T(s.en,s.ko);
   $('smeta').textContent=T(`${nW(list.length)} · ${yrs(list)}`,`작품 ${list.length}점 · ${yrs(list)}`);
-  const nt=T(s.note_en,s.note_ko);$('snote').hidden=!nt;$('snote').innerHTML=nt?paras(nt):'';
+  const nt=T(s.note_en,s.note_ko);$('snote').hidden=!nt;$('snote').innerHTML=nt?paras(nt):'';{const ed=skEd(),k=ed&&s.id==='nature'?`<p class="sklink"><a href="#silk">${T('View Silk Editions →','실크 에디션 보기 →')}</a></p>`:'';if(k){$('snote').hidden=false;$('snote').innerHTML+=k}}
   $('wgrid').innerHTML=list.map((w,j)=>`<button class="wk" data-j="${j}"><div class="im"><img src="${esc(thumb(w))}" alt="${esc(T(w.alten||w.en,w.altko||w.ko))}" loading="lazy"></div><b>${esc(T(w.en,w.ko))}</b><small>${esc(w.y||'')}</small></button>`).join('');
   const chIds=CH.flatMap(c=>c.ids),l=[...chIds.map(i=>S.series.find(x=>x.id===i)).filter(Boolean),...seriesList().filter(x=>!chIds.includes(x.id))].filter(x=>inSeries(x.id).length),k=l.findIndex(x=>x.id===s.id);
   const p=l[(k-1+l.length)%l.length],n=l[(k+1)%l.length];
@@ -731,7 +887,7 @@ function show(j){
   if(!list.length)return;cur=(j+list.length)%list.length;const w=list[cur];
   const dv=$('dvid');dv.pause();
   if(w.vid){$('dimg').hidden=true;$('dimg').removeAttribute('src');dv.hidden=false;dv.poster=w.img||'';dv.src=w.vid;dv.muted=true;dv.play().catch(()=>{})}
-  else{dv.hidden=true;dv.removeAttribute('src');dv.load();$('dimg').hidden=false;$('dimg').src=big(w);$('dimg').alt=T(w.alten||w.en,w.altko||w.ko)}
+  else{dv.hidden=true;dv.removeAttribute('src');dv.load();const im=$('dimg');im.hidden=false;const nu=big(w);if(im.getAttribute('src')!==nu){im.style.opacity=0;im.onload=im.onerror=()=>{im.style.opacity=''};im.src=nu;if(im.complete&&im.naturalWidth)im.style.opacity=''}$('dimg').alt=T(w.alten||w.en,w.altko||w.ko)}
   $('dt').textContent=T(w.en,w.ko);$('dm').textContent=w.capt??cap(w);$('dpos').textContent=`${cur+1} / ${list.length}`;$('lp').hidden=$('ln').hidden=list.length<2;$('dpos').style.visibility=list.length<2?'hidden':'';
   let a='';
   if(w.id&&!w.capt){
@@ -819,7 +975,11 @@ $('pjl').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)retu
   if(b.dataset.mp4){const v=document.createElement('video');v.className='pvv';v.src=b.dataset.mp4;v.poster=b.dataset.poster||'';v.controls=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.muted=true;v.setAttribute('playsinline','');b.replaceWith(v);v.play().catch(()=>{});return}
   const d=document.createElement('div');d.className='vf';
   d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?rel=0&autoplay=1" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(d)});
-function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));
+function renderGoods(){const eds=(S.editions||[]).filter(e=>!e.hidden&&(e.combos||[]).length).sort((a,b)=>(a.order??0)-(b.order??0));
+  $('bkc2').hidden=$('bkidx').hidden=!eds.length;$('gdn').textContent=eds.length?T('Silk scarves & twillies','실크 스카프 · 트윌리'):'';
+  $('gdl').innerHTML=eds.map(ed=>`<a class="gdc" href="#silk"><div class="im"><img src="${esc(skSm(ed.cover||ed.combos[0].fold))}" alt="${esc(T(ed.title_en,ed.title_ko))}" loading="lazy">${okUrl(ed.combos[0].twilly_hang)?`<img class="hg" src="${esc(skSm(ed.combos[0].twilly_hang))}" alt="" loading="lazy">`:''}</div><div class="tx"><small>SILK EDITIONS</small><h3>${esc(T(ed.title_en,ed.title_ko))}</h3><p>${esc(T(ed.sub_en,ed.sub_ko))}</p><div class="sw">${ed.combos.map(c=>`<i style="background:linear-gradient(135deg,${esc(c.color_a||'#ddd')} 50%,${esc(c.color_b||'#999')} 50%)" title="${esc(T(c.name_en,c.name_ko))}"></i>`).join('')}<em>${T(ed.combos.length+' designs · scarf and twilly in each',ed.combos.length+'가지 디자인 · 각각 스카프와 트윌리')}</em></div><span>${T('View the edition →','에디션 보기 →')}</span></div></a>`).join('')}
+$('bkidx').addEventListener('click',e=>{const t=e.target.closest('[data-bk]');if(!t)return;e.preventDefault();const el=$(t.dataset.bk);if(el)el.scrollIntoView({behavior:'smooth'})});
+function renderBooks(){const l=[...S.books].filter(x=>!x.hidden).sort((a,b)=>(a.order??0)-(b.order??0));$('bkn').textContent=T(l.length+(l.length>1?' books':' book'),l.length+'권');
   $('bkl').innerHTML=l.map(x=>{const t=esc(T(x.title_en,x.title_ko));
     const lk=[];if(x.originals&&S.series.some(s=>s.id===x.originals))lk.push(`<a class="lnk" href="#s-${esc(x.originals)}">${T('Original paintings →','원화 보기 →')}</a>`);
     if(okUrl(x.video))lk.push(`<a class="lnk" href="${esc(x.video)}" target="_blank" rel="noopener">${T('Watch the video ↗','책 영상 보기 ↗')}</a>`);
@@ -839,8 +999,8 @@ function renderAbout(){const a=S.about||{};
   const st=T(a.statement_en,a.statement_ko);if(st)$('stmt').innerHTML=paras(st);
   let A=(a.awards||[]).slice().sort((x,y)=>(+y.year||0)-(+x.year||0));if(A.some(x=>x.selected))A=A.filter(x=>x.selected);
   $('aw').innerHTML=A.map(x=>`<li><b>${esc(x.year)}</b><span>${esc(T(x.text_en,x.text_ko))}</span></li>`).join('');
-  const cv=[];if(okUrl(a.cv_ko))cv.push(`<a href="${esc(a.cv_ko)}" target="_blank" rel="noopener" download>${T('CV (Korean, PDF)','이력서 (한국어 PDF)')} ↓</a>`);
-  if(okUrl(a.cv_en))cv.push(`<a href="${esc(a.cv_en)}" target="_blank" rel="noopener" download>${T('CV (English, PDF)','이력서 (영문 PDF)')} ↓</a>`);
+  const cv=[];if(okUrl(a.cv_ko))cv.push(`<a href="${esc(a.cv_ko)}" target="_blank" rel="noopener" download>${T('Korean (PDF)','국문 PDF')} ↓</a>`);
+  if(okUrl(a.cv_en))cv.push(`<a href="${esc(a.cv_en)}" target="_blank" rel="noopener" download>${T('English (PDF)','영문 PDF')} ↓</a>`);
   $('cvdl').hidden=!cv.length;$('cvl').innerHTML=cv.join('');
   $('csns').innerHTML=snsHtml();
   const em=(S.links&&S.links.email)||MAIL;$('mlink').textContent=em;$('mlink').href='mailto:'+em;$('mwrite').href='mailto:'+em;
@@ -858,7 +1018,7 @@ function selList(){return S.sel.filter(x=>!x.hidden).sort((a,b)=>((!!b.featured)
 let galList=[],gcur=0;
 function gshow(k){const n=galList.length;gcur=(k+n)%n;const w=galList[gcur],im=$('gimg'),v=$('gvid');v.pause();
   if(w.vid){im.hidden=true;im.removeAttribute('src');v.hidden=false;v.poster=w.img||'';v.src=w.vid;v.muted=true;v.play().catch(()=>{})}
-  else{v.hidden=true;v.removeAttribute('src');v.load();im.hidden=false;im.src=big(w);im.alt=T(w.en,w.ko)}
+  else{v.hidden=true;v.removeAttribute('src');v.load();im.hidden=false;{const nu=big(w);if(im.getAttribute('src')!==nu){im.style.opacity=0;im.onload=im.onerror=()=>{im.style.opacity=''};im.src=nu;if(im.complete&&im.naturalWidth)im.style.opacity=''}}im.alt=T(w.en,w.ko)}
   $('gt').textContent=T(w.en,w.ko);$('gs').textContent=w.capt||'';$('gpos').textContent=`${gcur+1} / ${n}`;
   $('gg').querySelectorAll('.gi').forEach((b,i)=>b.classList.toggle('on',i===gcur))}
 function openGal(items){if(items.length<2){list=items;show(0);return}
@@ -900,15 +1060,115 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=$('cf'),b
     $('sent').innerHTML=T('Sorry, the message could not be sent. Please try again, or email ','전송에 실패했습니다. 다시 시도하시거나 이메일로 보내 주세요: ')+`<a href="mailto:${MAIL}">${MAIL}</a>`;
   }finally{btn.disabled=false}});
 
+/* SILK EDITIONS */
+const SK={ci:0,face:'front',tab:'scarf'};
+const skSm=u=>{if(!okUrl(u))return '';const m=/^\/img\/silk\/(.+)\.webp$/.exec(u);if(m)return '/img/silk/'+m[1]+'-m.webp';return imgAt(u,900)};
+const skBig=u=>{if(!okUrl(u))return '';if(/^\/uploads\//.test(u))return imgAt(u,2400);return u};
+function skEd(){return (S.editions||[]).filter(e=>!e.hidden&&(e.combos||[]).length).sort((a,b)=>(a.order??0)-(b.order??0))[0]}
+function skSw(ed){return `<div class="sksw" role="group" aria-label="${T('Pairing','양면 조합')}">${ed.combos.map((c,i)=>`<button type="button" data-ci="${i}" aria-pressed="${i===SK.ci}"><i style="background:linear-gradient(135deg,${esc(c.color_a||'#ddd')} 50%,${esc(c.color_b||'#999')} 50%)"></i><small class="skno">${String(i+1).padStart(2,'0')}</small>${esc(T(c.name_en,c.name_ko))}</button>`).join('')}</div>`}
+function skFaceLbl(c,f){return f==='front'?{k:T('Front','앞면'),n:T(c.front_en,c.front_ko),col:c.front_color||''}:{k:T('Back','뒷면'),n:T(c.back_en,c.back_ko),col:c.back_color||''}}
+function renderSilk(){const ed=skEd(),r=$('skroot'),nf=$('sknf');if(!r)return;if(nf)r.parentNode.appendChild(nf);if(!ed){r.innerHTML='';return}
+  if(SK.ci>=ed.combos.length)SK.ci=0;const c=ed.combos[SK.ci];
+  const szS=T(ed.size_scarf_en,ed.size_scarf_ko)||'90 × 90 cm',szT=T(ed.size_twilly_en,ed.size_twilly_ko)||'5 × 86 cm';
+  let h=`<div class="skhero"><div class="skhimg"><button type="button" data-z="fold" aria-label="${T('Enlarge','크게 보기')}"><img src="${esc(skSm(c.fold||c.scarf_front))}" alt="${esc(T(c.name_en,c.name_ko))}"></button>${okUrl(c.twilly_hang)?`<button type="button" class="hg" data-z="hang" aria-label="${T('Enlarge twilly','트윌리 크게 보기')}"><img src="${esc(skSm(c.twilly_hang))}" alt="${esc(T('Twilly','트윌리'))}"></button>`:''}</div>
+  <div class="skhtxt"><p class="skk">SILK EDITIONS</p><h1>${esc(T(ed.title_en,ed.title_ko))}</h1><p class="sksub">${esc(T(ed.sub_en,ed.sub_ko))}</p><p class="skline">${esc(T(c.line_en,c.line_ko))}</p>${skSw(ed)}
+  <div class="sklk"><a href="#silk" data-go="skd">${T('Explore the edition','에디션 살펴보기')}</a><a href="#silk" data-go="skb">${T('How to buy','구매 안내')}</a></div></div></div>`;
+  h+=`<section class="skd" id="skd"><p class="skk">DESIGN ${String(SK.ci+1).padStart(2,'0')}</p><h2>${esc(T(c.head_en,c.head_ko)||T(c.name_en,c.name_ko))}</h2><div class="sktabs" role="tablist">${[['scarf',T('Scarf','스카프')],['twilly',T('Twilly','트윌리')],['orig',T('Original paintings','원화')]].map(([k,t])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${SK.tab===k}">${t}</button>`).join('')}</div><div id="skp">`;
+  if(SK.tab==='scarf'){const f=skFaceLbl(c,SK.face);
+    h+=`<div class="skface" role="group"><button type="button" data-f="front" aria-pressed="${SK.face==='front'}">${T('Front','앞면')}</button><button type="button" data-f="back" aria-pressed="${SK.face==='back'}">${T('Back','뒷면')}</button></div>
+    <div class="skstage" id="skst"><button type="button" class="skarr l" data-f="${SK.face==='front'?'back':'front'}" aria-label="${T('Other side','다른 면')}">‹</button><button type="button" class="skimg" data-z="scarf"><img id="skimg" src="${esc(skSm(SK.face==='front'?c.scarf_front:c.scarf_back))}" alt="${esc(f.n)}"></button><button type="button" class="skarr r" data-f="${SK.face==='front'?'back':'front'}" aria-label="${T('Other side','다른 면')}">›</button></div>
+    <div class="skdots"><span class="${SK.face==='front'?'on':''}"></span><span class="${SK.face==='back'?'on':''}"></span></div>
+    <p class="skcap"><b><small>${f.k}</small>${esc(f.n)}</b><span>${esc(f.col)}${f.col?' · ':''}${esc(szS)}</span></p>
+    <p class="skhint">${T('Swipe the scarf to see the other side · tap to enlarge','그림을 옆으로 밀면 반대쪽 면이 보여요 · 누르면 크게 볼 수 있어요')}</p>`}
+  else if(SK.tab==='twilly'){const a=skFaceLbl(c,'front'),b=skFaceLbl(c,'back');
+    h+=`<div class="sktw">${okUrl(c.twilly_hang)?`<button type="button" class="hang" data-z="hang"><img src="${esc(skSm(c.twilly_hang))}" alt="${esc(T('Twilly','트윌리'))}" loading="lazy"></button>`:'<div></div>'}<div>
+    ${[['twf',c.twilly_front,a],['twb',c.twilly_back,b]].map(([z,u,l])=>`<figure><div class="skstrip"><button type="button" data-z="${z}"><img src="${esc(skSm(u))}" alt="${esc(l.n)}" loading="lazy"></button></div><figcaption><b><small style="color:var(--mute);font-weight:400;margin-right:8px">${l.k}</small>${esc(l.n)}</b><span>${esc(szT)}</span></figcaption></figure>`).join('')}
+    <p class="skhint">${T('On a phone, slide each twilly sideways to follow it end to end · tap to enlarge','폰에서는 띠를 옆으로 밀어 끝까지 볼 수 있어요 · 누르면 크게 볼 수 있어요')}</p></div></div>`}
+  else{const ws=[c.original_front,c.original_back].map(id=>S.works.find(w=>w.id===id&&!w.hidden)).filter(Boolean);
+    h+=`<div class="skor">${ws.map((w,i)=>`<figure><button type="button" data-z="o${i}"><img src="${esc(imgAt(w.img,900))}" alt="${esc(T(w.en,w.ko))}" loading="lazy"></button><figcaption>${i?T('Back','뒷면'):T('Front','앞면')} · <b>〈${esc(T(w.en,w.ko))}〉</b> ${esc(T(w.szen,w.sz)||'')}${w.y?' · '+w.y:''}<br><a href="#w-${esc(w.id)}">${T('View the painting →','작품 보기 →')}</a></figcaption></figure>`).join('')}</div>`}
+  h+=`</div></section>`;
+  const pk=(ed.pack_images||[]).filter(okUrl);
+  if(pk.length||T(ed.pack_en,ed.pack_ko))h+=`<section class="skpack"><h2>${T('Packaging','포장')}</h2>${pk.length?`<div class="skpk">${pk.map((u,i)=>`<button type="button" data-z="p${i}"><img src="${esc(skSm(u))}" alt="${T('Packaging','포장')}" loading="lazy"></button>`).join('')}</div>`:''}<p>${esc(T(ed.pack_en,ed.pack_ko))}</p>${T(ed.pack_note_en,ed.pack_note_ko)?`<p class="n">${esc(T(ed.pack_note_en,ed.pack_note_ko))}</p>`:''}</section>`;
+  const st=(u,s)=>s==='on'&&safeHref(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${T('Buy on Naver','네이버에서 구매하기')} ↗</a>`:`<em>${s==='soldout'?T('Sold out','품절'):T('Coming soon','출시 예정')}</em>`;
+  h+=`<section class="skbuy" id="skb"><p class="skk">ASEUM EDITIONS</p><h2>${T('How to buy','구매 안내')}</h2>${skSw(ed)}
+  <div class="skrow"><div><b>${T('Double-sided silk scarf','양면 실크 스카프')}</b><small>${esc(szS)}</small></div>${st(c.scarf_url,c.scarf_status)}</div>
+  <div class="skrow"><div><b>${T('Double-sided silk twilly','양면 실크 트윌리')}</b><small>${esc(szT)}</small></div>${st(c.twilly_url,c.twilly_status)}</div>
+  ${(c.scarf_status!=='on'||c.twilly_status!=='on')&&T(ed.buy_note_en,ed.buy_note_ko)?`<p class="n">${esc(T(ed.buy_note_en,ed.buy_note_ko))}</p>`:''}</section>
+  <div class="skend"><a href="#books">← ${T('Books & Goods','책 · 굿즈')}</a><a href="#s-nature">${T('Cat as Nature paintings →','묘위자연 연작 보기 →')}</a></div>`;
+  r.innerHTML=h;
+  if(nf&&(c.scarf_status!=='on'||c.twilly_status!=='on')){const b=$('skb'),n=b&&b.querySelector('p.n');if(b){b.insertBefore(nf,n?n.nextSibling:null);$('sknd').value=c.name_ko||''}}
+}
+function skSet(o){const y=scrollY;Object.assign(SK,o);renderSilk();window.scrollTo(0,y)}
+$('skroot').addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const ed=skEd();if(!ed)return;const c=ed.combos[SK.ci];
+  if(t.dataset.ci!=null){skSet({ci:+t.dataset.ci})}
+  else if(t.dataset.tab){skSet({tab:t.dataset.tab})}
+  else if(t.dataset.f){skFlip(t.dataset.f)}
+  else if(t.dataset.go){e.preventDefault();const el=$(t.dataset.go);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}
+  else if(t.dataset.z){if(skSwiped){skSwiped=false;return}const z=t.dataset.z,a=skFaceLbl(c,'front'),b=skFaceLbl(c,'back');let L2=[],i=0;
+    if(z==='fold')L2=[{u:c.fold||c.scarf_front,t:T(c.name_en,c.name_ko)}];
+    else if(z==='scarf'){L2=[{u:c.scarf_front,t:a.k+' · '+a.n,f:a.k},{u:c.scarf_back,t:b.k+' · '+b.n,f:b.k}];i=SK.face==='back'?1:0}
+    else if(z==='hang')L2=[{u:c.twilly_hang,t:T('Twilly','트윌리')}];
+    else if(z==='twf'||z==='twb'){L2=[{u:c.twilly_front,t:a.k+' · '+a.n,f:a.k},{u:c.twilly_back,t:b.k+' · '+b.n,f:b.k}];i=z==='twb'?1:0}
+    else if(z[0]==='o'){const ws=[c.original_front,c.original_back].map(id=>S.works.find(w=>w.id===id)).filter(Boolean);L2=ws.map(w=>({u:w.img,t:'〈'+T(w.en,w.ko)+'〉',f:T(w.en,w.ko)}));i=+z.slice(1)}
+    else if(z[0]==='p'){L2=(ed.pack_images||[]).filter(okUrl).map(u=>({u,t:T('Packaging','포장')}));i=+z.slice(1)}
+    skZoom(L2,i)}
+});
+$('sknf').addEventListener('submit',async e=>{e.preventDefault();const f=$('sknf'),btn=$('sknb'),m=$('sknm');btn.disabled=true;
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw new Error(r.status);
+    $('skne').value='';m.style.color='var(--ink)';m.textContent=T('Thank you. We will let you know when it launches.','감사합니다. 출시되면 가장 먼저 알려 드리겠습니다.')}
+  catch(err){m.style.color='#b3261e';m.textContent=T('Sorry, something went wrong. Please try again.','신청에 실패했습니다. 잠시 후 다시 시도해 주세요.')}
+  finally{btn.disabled=false}});
+function skFlip(f){if(f===SK.face)return;const im=$('skimg');if(im){im.style.opacity=0;setTimeout(()=>skSet({face:f}),160)}else skSet({face:f})}
+let skSwiped=false;
+(()=>{let x0=null,y0=0;const r=$('skroot');
+  r.addEventListener('pointerdown',e=>{if(!e.target.closest('#skst'))return;x0=e.clientX;y0=e.clientY;skSwiped=false});
+  r.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){skSwiped=true;skFlip(SK.face==='front'?'back':'front');setTimeout(()=>skSwiped=false,350)}});
+  r.addEventListener('pointercancel',()=>{x0=null});
+})();
+/* zoom viewer: pinch, drag, double-tap, wheel */
+const ZM={L:[],i:0,s:1,x:0,y:0,min:1,pts:new Map(),last:null,tap:0};
+function skZoom(L2,i){ZM.L=L2.filter(o=>okUrl(o.u));if(!ZM.L.length)return;ZM.i=Math.min(i,ZM.L.length-1);const d=$('skz');if(!d.open){d.showModal();pushLayer('skz')}skZLoad();
+  const hn=$('skzh');let seen=0;try{seen=+sessionStorage.getItem('skzh')||0}catch(e){}
+  if(seen<2){hn.innerHTML=matchMedia('(pointer:coarse)').matches?T('Pinch with two fingers to zoom<br>Drag to move · double-tap to zoom','두 손가락으로 벌리면 확대돼요<br>끌어서 움직이고, 두 번 누르면 확대·축소'):T('Scroll or use + − to zoom · drag to move','스크롤하거나 + − 로 확대 · 끌어서 이동');hn.classList.remove('off');setTimeout(()=>hn.classList.add('off'),2600);try{sessionStorage.setItem('skzh',seen+1)}catch(e){}}else hn.classList.add('off')}
+function skZLoad(){const o=ZM.L[ZM.i],im=$('skzi');im.style.opacity=0;im.onload=()=>{skZFit();im.style.opacity=1};im.src=skBig(o.u);im.alt=o.t;
+  $('skzb').innerHTML=(ZM.L.length>1&&ZM.L.every(x=>x.f)?`<div class="skface">${ZM.L.map((x,k)=>`<button type="button" data-zi="${k}" aria-pressed="${k===ZM.i}">${esc(x.f)}</button>`).join('')}</div>`:'')+`<div class="zt">${esc(o.t)}</div>`;
+  if(im.complete&&im.naturalWidth){skZFit();im.style.opacity=1}}
+function skZFit(){const im=$('skzi'),v=$('skzv'),W=v.clientWidth,H=v.clientHeight,pad=W<700?12:48,bot=W<700?96:80;
+  const s=Math.min((W-pad*2)/im.naturalWidth,(H-pad-bot)/im.naturalHeight);ZM.min=s;ZM.s=s;ZM.x=(W-im.naturalWidth*s)/2;ZM.y=(H-bot-im.naturalHeight*s)/2+pad/2;skZApply()}
+function skZApply(){const im=$('skzi'),v=$('skzv'),W=v.clientWidth,H=v.clientHeight,w=im.naturalWidth*ZM.s,h=im.naturalHeight*ZM.s;
+  ZM.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,ZM.x));ZM.y=h<=H?(h<=H-90?(H-90-h)/2:(H-h)/2):Math.min(0,Math.max(H-h,ZM.y));
+  im.style.transform=`translate(${ZM.x}px,${ZM.y}px) scale(${ZM.s})`}
+function skZTo(ns,cx,cy){ns=Math.max(ZM.min,Math.min(ZM.min*8,ns));const k=ns/ZM.s;ZM.x=cx-(cx-ZM.x)*k;ZM.y=cy-(cy-ZM.y)*k;ZM.s=ns;skZApply()}
+(()=>{const v=$('skzv');
+  v.addEventListener('pointerdown',e=>{v.setPointerCapture(e.pointerId);ZM.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});ZM.last=null;
+    if(ZM.pts.size===1){const n=Date.now();if(n-ZM.tap<300){const r=v.getBoundingClientRect();skZTo(ZM.s>ZM.min*1.05?ZM.min:ZM.min*2.6,e.clientX-r.left,e.clientY-r.top);ZM.tap=0}else ZM.tap=n}});
+  v.addEventListener('pointermove',e=>{if(!ZM.pts.has(e.pointerId))return;const p=ZM.pts.get(e.pointerId),r=v.getBoundingClientRect();
+    if(ZM.pts.size===1){ZM.x+=e.clientX-p.x;ZM.y+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;skZApply();return}
+    p.x=e.clientX;p.y=e.clientY;const [a,b]=[...ZM.pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2-r.left,cy=(a.y+b.y)/2-r.top;
+    if(ZM.last){skZTo(ZM.s*d/ZM.last.d,cx,cy);ZM.x+=cx-ZM.last.cx;ZM.y+=cy-ZM.last.cy;skZApply()}ZM.last={d,cx,cy}});
+  const up=e=>{ZM.pts.delete(e.pointerId);ZM.last=null};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  v.addEventListener('wheel',e=>{e.preventDefault();const r=v.getBoundingClientRect();skZTo(ZM.s*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  $('skzp').onclick=()=>skZTo(ZM.s*1.4,v.clientWidth/2,v.clientHeight/2);$('skzm').onclick=()=>skZTo(ZM.s/1.4,v.clientWidth/2,v.clientHeight/2);
+  $('skzb').addEventListener('click',e=>{const b=e.target.closest('[data-zi]');if(b){ZM.i=+b.dataset.zi;skZLoad()}});
+  $('skzx').onclick=()=>$('skz').close();$('skz').addEventListener('close',()=>{layerClosed('skz')});
+  addEventListener('resize',()=>{if($('skz').open)skZFit()});
+  addEventListener('hashchange',()=>{if($('skz').open){LAY.length=0;$('skz').close()}});
+})();
+/* chip scroll-spy */
+function chipSpy(){$$('.view.on .chidx').forEach(ul=>{const as=[...ul.querySelectorAll('a')];if(!as.length)return;const hd=($('hdr')||{}).offsetHeight||64;document.documentElement.style.setProperty('--hdh',hd+'px');
+  let cur=as[0];as.forEach(a=>{const id=a.dataset.ch!=null?'ch'+a.dataset.ch:a.dataset.bk;const el=id&&$(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<hd+ul.offsetHeight+40)cur=a});
+  as.forEach(a=>a.classList.toggle('on',a===cur));ul.classList.toggle('stuck',ul.getBoundingClientRect().top<=hd+1);ul.classList.toggle('more',ul.scrollLeft+ul.clientWidth<ul.scrollWidth-4);if(!ul._sp){ul._sp=1;ul.addEventListener('scroll',()=>ul.classList.toggle('more',ul.scrollLeft+ul.clientWidth<ul.scrollWidth-4),{passive:true})}
+  if(cur&&ul.scrollWidth>ul.clientWidth){const l=cur.offsetLeft-ul.offsetLeft,r=l+cur.offsetWidth;if(l<ul.scrollLeft||r>ul.scrollLeft+ul.clientWidth*.8)ul.scrollTo({left:l-20,behavior:'smooth'})}})}
+addEventListener('scroll',()=>requestAnimationFrame(chipSpy),{passive:true});addEventListener('resize',chipSpy);addEventListener('hashchange',()=>setTimeout(chipSpy,80));
 function renderAll(){
   document.documentElement.lang=L;document.documentElement.dataset.lang=L;
   $$('.lg button[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
   $('glb').setAttribute('aria-pressed',!!XL[L]);$('glbl').textContent=XL[L]||'';
   if(okUrl(S.photo))$('homeimg').src=S.photo;
-  renderMenus();renderIndex();renderEx();renderSel();renderNow();renderNews();renderProjects();renderBooks();renderAbout();
+  renderMenus();renderIndex();renderEx();renderSel();renderNow();renderNews();renderProjects();renderBooks();renderGoods();renderAbout();renderSilk();
   if($('series').classList.contains('on'))renderSeries();
   if($('dlg').open&&list.length)show(Math.min(cur,list.length-1));
-  applyStatic();
+  applyStatic();setTimeout(chipSpy,50);
 }
 function setLang(l){L=l;try{localStorage.setItem('aseum-lang',L)}catch(e){}
   try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
@@ -927,7 +1187,7 @@ fetch('/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()
   S.ex=(d.exhibitions||[]).map(e=>({id:e.id,y:+e.year,ko:e.text_ko,en:e.text_en,kind:e.kind||'group',order:+e.order||0,sel:!!e.selected,video:e.video||'',vko:e.video_label_ko||'',ven:e.video_label_en||''}));
   S.sel=d.selected||[];
   S.photo=d.home&&d.home.photo||null;
-  S.now=d.now||[];S.news=d.news||[];S.projects=d.projects||[];S.books=d.books||[];S.home=d.home||{};S.about=d.about||{};S.links=d.links||{};I18N=d.i18n||{};
+  S.now=d.now||[];S.news=d.news||[];S.projects=d.projects||[];S.books=d.books||[];S.editions=d.editions||[];S.home=d.home||{};S.about=d.about||{};S.links=d.links||{};I18N=d.i18n||{};
   renderAll();route();
 }).catch(()=>{$('loaderr').hidden=false});
 renderAll();route();
