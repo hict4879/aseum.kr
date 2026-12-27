@@ -77,5 +77,57 @@
       "twilly_url": "",
       "twilly_status": "soon"
     }
-  ]
+  ],
+  "styling": [
+    {
+      "image": "/img/silk/look-1.webp",
+      "caption_ko": "스카프",
+      "caption_en": "Scarf",
+      "design": 1
+    },
+    {
+      "image": "/img/silk/look-5.webp",
+      "caption_ko": "스카프",
+      "caption_en": "Scarf",
+      "design": 1
+    },
+    {
+      "image": "/img/silk/look-3.webp",
+      "caption_ko": "트윌리",
+      "caption_en": "Twilly",
+      "design": 1
+    },
+    {
+      "image": "/img/silk/look-7.webp",
+      "caption_ko": "트윌리",
+      "caption_en": "Twilly",
+      "design": 1
+    },
+    {
+      "image": "/img/silk/look-2.webp",
+      "caption_ko": "스카프",
+      "caption_en": "Scarf",
+      "design": 2
+    },
+    {
+      "image": "/img/silk/look-6.webp",
+      "caption_ko": "스카프",
+      "caption_en": "Scarf",
+      "design": 2
+    },
+    {
+      "image": "/img/silk/look-4.webp",
+      "caption_ko": "트윌리",
+      "caption_en": "Twilly",
+      "design": 2
+    },
+    {
+      "image": "/img/silk/look-8.webp",
+      "caption_ko": "트윌리",
+      "caption_en": "Twilly",
+      "design": 2
+    }
+  ],
+  "styling_note_ko": "AI-generated models",
+  "styling_note_en": "AI-generated models"
 }

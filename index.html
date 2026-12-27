@@ -684,6 +684,14 @@ html[data-lang=ko] .ct .send{letter-spacing:.08em;font-size:14px}
 #silk>.wrap>.sknf{display:none}
 .skswm{display:none}
 @media(max-width:760px){.skswm{display:block;margin-top:-8px}.skswm .sksw{justify-content:center;margin:0}.skhtxt .sksw{display:none}}
+.skstg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px}
+.skstg figure{margin:0}.skstg button{border:0;padding:0;background:#f3f1ec;cursor:zoom-in;display:block;width:100%;aspect-ratio:4/5;overflow:hidden}
+.skstg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.skstg button:hover img{transform:scale(1.02)}
+.skstg figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:760px){.skstg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.skstg figcaption{font-size:11.5px;margin-top:8px}}
+.sksty{max-width:880px;margin:96px auto 0}.sksty h2{font-size:30px;font-weight:400;margin:0 0 22px}.sksty p.n{font-size:10.5px;color:#9a9a9a;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 0}
+@media(max-width:760px){.sksty{margin-top:64px}.sksty h2{font-size:26px}}
 #skz{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#fff;overflow:hidden}
 #skz::backdrop{background:#fff}
 #skz .zv{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
@@ -1113,7 +1121,7 @@ const skBig=u=>{if(!okUrl(u))return '';if(/^\/uploads\//.test(u))return imgAt(u,
 function skEd(){return (S.editions||[]).filter(e=>!e.hidden&&(e.combos||[]).length).sort((a,b)=>(a.order??0)-(b.order??0))[0]}
 function skSw(ed){return `<div class="sksw" role="group" aria-label="${T('Pairing','양면 조합')}">${ed.combos.map((c,i)=>`<button type="button" data-ci="${i}" aria-pressed="${i===SK.ci}"><i style="background:linear-gradient(135deg,${esc(c.color_a||'#ddd')} 50%,${esc(c.color_b||'#999')} 50%)"></i><small class="skno">${String(i+1).padStart(2,'0')}</small>${esc(T(c.name_en,c.name_ko))}</button>`).join('')}</div>`}
 function skFaceLbl(c,f){return f==='front'?{k:T('Front','앞면'),n:T(c.front_en,c.front_ko),col:c.front_color||''}:{k:T('Back','뒷면'),n:T(c.back_en,c.back_ko),col:c.back_color||''}}
-function renderSilk(){const ed=skEd(),r=$('skroot'),nf=$('sknf');if(!r)return;if(nf)r.parentNode.appendChild(nf);if(!ed){r.innerHTML='';return}
+function renderSilk(){const ed=skEd(),r=$('skroot'),nf=$('sknf');if(!r)return;if(SK.tab==='look')SK.tab='scarf';if(nf)r.parentNode.appendChild(nf);if(!ed){r.innerHTML='';return}
   if(SK.ci>=ed.combos.length)SK.ci=0;const c=ed.combos[SK.ci];
   const szS=T(ed.size_scarf_en,ed.size_scarf_ko)||'90 × 90 cm',szT=T(ed.size_twilly_en,ed.size_twilly_ko)||'5 × 86 cm';
   let h=`<div class="skhero"><div class="skhimg"><button type="button" data-z="fold" aria-label="${T('Enlarge','크게 보기')}"><img src="${esc(skSm(c.fold||c.scarf_front))}"${skSS(c.fold||c.scarf_front,'(max-width:760px) 72vw, 520px')} alt="${esc(T(c.name_en,c.name_ko))}"></button>${okUrl(c.twilly_hang)?`<button type="button" class="hg" data-z="hang" aria-label="${T('Enlarge twilly','트윌리 크게 보기')}"><img src="${esc(skSm(c.twilly_hang))}" alt="${esc(T('Twilly','트윌리'))}"></button>`:''}</div><div class="skswm">${skSw(ed)}</div>
@@ -1133,6 +1141,8 @@ function renderSilk(){const ed=skEd(),r=$('skroot'),nf=$('sknf');if(!r)return;if
   else{const ws=[c.original_front,c.original_back].map(id=>S.works.find(w=>w.id===id&&!w.hidden)).filter(Boolean);
     h+=`<div class="skor">${ws.map((w,i)=>`<figure><button type="button" data-z="o${i}"><img src="${esc(imgAt(w.img,900))}" alt="${esc(T(w.en,w.ko))}" loading="lazy"></button><figcaption>${i?T('Back','뒷면'):T('Front','앞면')} · <b>〈${esc(T(w.en,w.ko))}〉</b> ${esc(T(w.szen,w.sz)||'')}${w.y?' · '+w.y:''}<br><a href="#w-${esc(w.id)}">${T('View the painting →','작품 보기 →')}</a></figcaption></figure>`).join('')}</div>`}
   h+=`</div></section>`;
+  {const sty=(ed.styling||[]).map((x,k)=>({...x,k})).filter(x=>okUrl(x.image)&&(x.design||1)-1===SK.ci);
+  if(sty.length)h+=`<section class="sksty"><p class="skk">LOOKBOOK</p><div class="skstg">${sty.map(x=>`<figure><button type="button" data-z="y${x.k}"><img src="${esc(/^\/img\/silk\/look-\d+\.webp$/.test(x.image)?x.image.replace('.webp','-m.webp'):imgAt(x.image,900))}" alt="${esc(T(x.caption_en,x.caption_ko))}" loading="lazy"></button><figcaption>${esc(T(x.caption_en,x.caption_ko))}</figcaption></figure>`).join('')}</div>${T(ed.styling_note_en,ed.styling_note_ko)?`<p class="n">${esc(T(ed.styling_note_en,ed.styling_note_ko))}</p>`:''}</section>`}
   const pk=(ed.pack_images||[]).filter(okUrl);
   if(pk.length||T(ed.pack_en,ed.pack_ko))h+=`<section class="skpack"><h2>${T('Packaging','포장')}</h2>${pk.length?`<div class="skpk">${pk.map((u,i)=>`<button type="button" data-z="p${i}"><img src="${esc(skSm(u))}" alt="${T('Packaging','포장')}" loading="lazy"></button>`).join('')}</div>`:''}<p>${esc(T(ed.pack_en,ed.pack_ko))}</p>${T(ed.pack_note_en,ed.pack_note_ko)?`<p class="n">${esc(T(ed.pack_note_en,ed.pack_note_ko))}</p>`:''}</section>`;
   const st=(u,s)=>s==='on'&&safeHref(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${T('Buy on Naver','네이버에서 구매하기')} ↗</a>`:`<em>${s==='soldout'?T('Sold out','품절'):T('Coming soon','출시 예정')}</em>`;
@@ -1156,6 +1166,7 @@ $('skroot').addEventListener('click',e=>{const t=e.target.closest('button,a');if
     else if(z==='hang')L2=[{u:c.twilly_hang,t:T('Twilly','트윌리')}];
     else if(z==='twf'||z==='twb'){L2=[{u:c.twilly_front,t:a.k+' · '+a.n,f:a.k},{u:c.twilly_back,t:b.k+' · '+b.n,f:b.k}];i=z==='twb'?1:0}
     else if(z[0]==='o'){const ws=[c.original_front,c.original_back].map(id=>S.works.find(w=>w.id===id)).filter(Boolean);L2=ws.map(w=>({u:w.img,t:'〈'+T(w.en,w.ko)+'〉',f:T(w.en,w.ko)}));i=+z.slice(1)}
+    else if(z[0]==='y'){const all=(ed.styling||[]).map((x,k)=>({...x,k})).filter(x=>okUrl(x.image)&&(x.design||1)-1===SK.ci);L2=all.map(x=>({u:x.image,t:T(x.caption_en,x.caption_ko)}));i=Math.max(0,all.findIndex(x=>x.k===+z.slice(1)))}
     else if(z[0]==='p'){L2=(ed.pack_images||[]).filter(okUrl).map(u=>({u,t:T('Packaging','포장')}));i=+z.slice(1)}
     skZoom(L2,i)}
 });

@@ -362,6 +362,18 @@ collections:
           - { label: 스카프 판매 상태, name: scarf_status, widget: select, default: soon, options: [{ label: 출시 예정, value: soon }, { label: 판매 중, value: on }, { label: 품절, value: soldout }] }
           - { label: 트윌리 네이버 상품 주소, name: twilly_url, widget: string, required: false }
           - { label: 트윌리 판매 상태, name: twilly_status, widget: select, default: soon, options: [{ label: 출시 예정, value: soon }, { label: 판매 중, value: on }, { label: 품절, value: soldout }] }
+      - label: 스타일링 사진
+        name: styling
+        widget: list
+        required: false
+        summary: "{{fields.caption_ko}}"
+        fields:
+          - { label: 사진, name: image, widget: image }
+          - { label: 디자인 번호, name: design, widget: number, value_type: int, default: 1, hint: "1 = 첫 번째 조합, 2 = 두 번째 조합" }
+          - { label: 설명 (한글), name: caption_ko, widget: string, required: false, hint: "예: 스카프" }
+          - { label: 설명 (영어), name: caption_en, widget: string, required: false }
+      - { label: 스타일링 안내 (한글), name: styling_note_ko, widget: string, required: false, hint: "실물 촬영 사진으로 바꾸면 비워 두세요." }
+      - { label: 스타일링 안내 (영어), name: styling_note_en, widget: string, required: false }
       - { label: 포장 사진, name: pack_images, widget: list, required: false, field: { label: 사진, name: image, widget: image } }
       - { label: 포장 설명 (한글), name: pack_ko, widget: text, required: false }
       - { label: 포장 설명 (영어), name: pack_en, widget: text, required: false }
