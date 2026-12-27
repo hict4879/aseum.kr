@@ -269,7 +269,7 @@ collections:
       - { label: 사이트에서 숨기기, name: hidden, widget: boolean, default: false, required: false }
 
   - name: books
-    label: 책
+    label: 아트숍 · 도서
     label_singular: 책
     folder: content/books
     extension: json
@@ -283,6 +283,8 @@ collections:
       - { label: 책 소개 영상, name: video, widget: string, required: false, hint: "유튜브 등 영상 주소. 넣으면 '책 이야기 영상 ↗'이 생겨요." }
       - { label: 책 제목 (한글), name: title_ko, widget: string }
       - { label: 책 제목 (영어), name: title_en, widget: string, required: false }
+      - { label: 작가 역할 (한글), name: role_ko, widget: string, required: false, hint: "예: 글 · 그림 — 프로젝트 '출판'에 표시돼요." }
+      - { label: 작가 역할 (영어), name: role_en, widget: string, required: false }
       - { label: 출간일, name: date, widget: string, required: false, hint: "예: 2026.08.08" }
       - { label: 표지 사진, name: cover, widget: image }
       - { label: 소개 (한글), name: text_ko, widget: text, required: false }
@@ -306,7 +308,7 @@ collections:
       - { label: 사이트에서 숨기기, name: hidden, widget: boolean, default: false, required: false }
 
   - name: editions
-    label: 굿즈 · 에디션
+    label: 아트숍 · 에디션
     label_singular: 에디션
     description: 실크 스카프 같은 굿즈를 고쳐요. 네이버 상품 주소를 넣고 '판매 중'으로 바꾸면 구매 버튼이 생겨요. 그 전에는 '출시 예정'으로 보여요.
     folder: content/editions
