@@ -8,10 +8,10 @@
   "size_scarf_en": "90 × 90 cm",
   "size_twilly_ko": "5 × 86 cm",
   "size_twilly_en": "5 × 86 cm",
-  "pack_ko": "스카프는 은박 로고의 정사각 상자에, 트윌리는 리본 고리가 달린 서랍형 상자에 담아 드립니다.",
-  "pack_en": "Each scarf arrives in a square box with a silver-foil logo; each twilly in a slim drawer box with a ribbon pull.",
-  "pack_note_ko": "포장 이미지는 제작 전 예시로, 실제 제품과 조금 다를 수 있습니다.",
-  "pack_note_en": "Packaging images are previews made before production and may differ slightly from the final product.",
+  "pack_ko": "",
+  "pack_en": "",
+  "pack_note_ko": "패키지 디자인은 제작 과정에서 변경될 수 있습니다.",
+  "pack_note_en": "Packaging design may change during production.",
   "pack_images": [
     "/img/silk/pack-1.webp",
     "/img/silk/pack-2.webp"
@@ -129,5 +129,6 @@
     }
   ],
   "styling_note_ko": "AI-generated models",
-  "styling_note_en": "AI-generated models"
+  "styling_note_en": "AI-generated models",
+  "notify": false
 }
