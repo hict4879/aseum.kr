@@ -130,5 +130,6 @@
   ],
   "styling_note_ko": "AI-generated models",
   "styling_note_en": "AI-generated models",
-  "notify": false
+  "notify": false,
+  "series_link": false
 }

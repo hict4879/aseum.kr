@@ -928,7 +928,7 @@ function renderSeries(){
   list=inSeries(s.id);
   $('stitle').textContent=T(s.en,s.ko);
   $('smeta').textContent=T(`${nW(list.length)} · ${yrs(list)}`,`작품 ${list.length}점 · ${yrs(list)}`);
-  const nt=T(s.note_en,s.note_ko);$('snote').hidden=!nt;$('snote').innerHTML=nt?paras(nt):'';{const ed=skEd(),k=ed&&s.id==='nature'?`<p class="sklink"><a href="#silk">${T('View Silk Editions →','실크 에디션 보기 →')}</a></p>`:'';if(k){$('snote').hidden=false;$('snote').innerHTML+=k}}
+  const nt=T(s.note_en,s.note_ko);$('snote').hidden=!nt;$('snote').innerHTML=nt?paras(nt):'';{const ed=skEd(),k=ed&&ed.series_link!==false&&s.id==='nature'?`<p class="sklink"><a href="#silk">${T('View Silk Editions →','실크 에디션 보기 →')}</a></p>`:'';if(k){$('snote').hidden=false;$('snote').innerHTML+=k}}
   $('wgrid').innerHTML=list.map((w,j)=>`<button class="wk" data-j="${j}"><div class="im"><img src="${esc(thumb(w))}" alt="${esc(T(w.alten||w.en,w.altko||w.ko))}" loading="lazy"></div><b>${esc(T(w.en,w.ko))}</b><small>${esc(w.y||'')}</small></button>`).join('');
   const chIds=CH.flatMap(c=>c.ids),l=[...chIds.map(i=>S.series.find(x=>x.id===i)).filter(Boolean),...seriesList().filter(x=>!chIds.includes(x.id))].filter(x=>inSeries(x.id).length),k=l.findIndex(x=>x.id===s.id);
   const p=l[(k-1+l.length)%l.length],n=l[(k+1)%l.length];
